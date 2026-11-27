@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Doğukan Bozkurt | Müzik & Bağlama Akademisi</title>
+  <meta name="description" content="Sakarya Üniversitesi Devlet Konservatuarı mezunu Doğukan Bozkurt ile yüz yüze ve online bağlama, solfej, nota, şelpe ve konservatuar hazırlık dersleri." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:url" content="https://dogukanbozkurt.com/" />
+  <meta property="og:title" content="Doğukan Bozkurt | Müzik & Bağlama Akademisi" />
+  <meta property="og:description" content="Anadolu'nun tezene tavrıyla akademik bağlama eğitimi, çalışma araçları, ders programı ve öğrenci-eğitmen portalı." />
+  <meta property="og:image" content="https://dogukanbozkurt.com/logo.jpg" />
   <link rel="icon" type="image/jpeg" href="./logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,48 +19,48 @@
     :root,
     html[data-theme="dark"] {
       --bg: #0b0806;
-      --surface: rgba(26, 19, 14, 0.78);
+      --surface: rgba(26, 19, 14, 0.82);
       --surface-solid: #18120e;
-      --surface-2: rgba(38, 28, 21, 0.85);
+      --surface-2: rgba(38, 28, 21, 0.88);
       --surface-3: #2e221a;
-      --wood-grad: linear-gradient(145deg, rgba(44, 30, 20, 0.88), rgba(22, 15, 11, 0.92));
+      --wood-grad: linear-gradient(145deg, rgba(42, 29, 20, 0.9), rgba(20, 14, 10, 0.94));
       --gold: #d4944c;
       --gold-light: #f3c48b;
       --gold-dark: #9c5d1e;
-      --gold-glow: rgba(212, 148, 76, 0.18);
+      --gold-glow: rgba(212, 148, 76, 0.16);
       --ok: #2eb872;
       --warn: #f59e0b;
       --danger: #ef4444;
       --text: #f7f1ea;
-      --muted: #b3a190;
-      --border: rgba(243, 196, 139, 0.16);
-      --border-strong: rgba(212, 148, 76, 0.46);
-      --header-bg: rgba(11, 8, 6, 0.88);
-      --shadow: 0 20px 48px rgba(0, 0, 0, 0.52);
-      --card-hover-glow: 0 24px 54px rgba(212, 148, 76, 0.18);
+      --muted: #b6a594;
+      --border: rgba(243, 196, 139, 0.15);
+      --border-strong: rgba(212, 148, 76, 0.42);
+      --header-bg: rgba(11, 8, 6, 0.9);
+      --shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
+      --card-hover-glow: 0 22px 48px rgba(212, 148, 76, 0.15);
     }
 
     html[data-theme="light"] {
       --bg: #f3ece1;
-      --surface: rgba(255, 252, 247, 0.84);
+      --surface: rgba(255, 252, 247, 0.88);
       --surface-solid: #ffffff;
-      --surface-2: rgba(235, 225, 210, 0.88);
-      --surface-3: #dfd1bc;
-      --wood-grad: linear-gradient(145deg, rgba(252, 246, 238, 0.94), rgba(238, 226, 208, 0.92));
+      --surface-2: rgba(238, 229, 216, 0.92);
+      --surface-3: #e1d3be;
+      --wood-grad: linear-gradient(145deg, rgba(253, 248, 241, 0.96), rgba(240, 229, 213, 0.94));
       --gold: #9a5216;
       --gold-light: #753908;
       --gold-dark: #b86924;
-      --gold-glow: rgba(154, 82, 22, 0.14);
+      --gold-glow: rgba(154, 82, 22, 0.13);
       --ok: #15803d;
       --warn: #b45309;
       --danger: #b91c1c;
       --text: #1c130c;
       --muted: #614e3e;
-      --border: rgba(120, 72, 32, 0.16);
-      --border-strong: rgba(154, 82, 22, 0.4);
-      --header-bg: rgba(243, 236, 225, 0.9);
-      --shadow: 0 16px 38px rgba(38, 24, 12, 0.09);
-      --card-hover-glow: 0 20px 44px rgba(154, 82, 22, 0.15);
+      --border: rgba(120, 72, 32, 0.15);
+      --border-strong: rgba(154, 82, 22, 0.38);
+      --header-bg: rgba(243, 236, 225, 0.92);
+      --shadow: 0 14px 34px rgba(38, 24, 12, 0.08);
+      --card-hover-glow: 0 18px 40px rgba(154, 82, 22, 0.13);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -63,187 +70,206 @@
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
       background-image:
-        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c88a4b' stroke-width='0.6' stroke-opacity='0.1'%3E%3Cpath d='M40 0L80 40L40 80L0 40Z'/%3E%3Cpath d='M40 14L66 40L40 66L14 40Z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");
+        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c88a4b' stroke-width='0.6' stroke-opacity='0.09'%3E%3Cpath d='M40 0L80 40L40 80L0 40Z'/%3E%3Cpath d='M40 14L66 40L40 66L14 40Z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");
       background-attachment: fixed;
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.62;
       min-height: 100vh;
       position: relative;
       overflow-x: hidden;
-      transition: background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1), color 0.45s ease;
+      transition: background-color 0.45s ease, color 0.35s ease;
     }
 
     .stage-ambient-layer {
       position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden;
     }
     .ambient-orb {
-      position: absolute; border-radius: 50%; filter: blur(88px); will-change: transform; transition: opacity 0.6s ease;
+      position: absolute; border-radius: 50%; filter: blur(92px); will-change: transform;
     }
-    .ambient-orb.orb-1 { width: 520px; height: 520px; top: -90px; left: 5%; background: radial-gradient(circle, rgba(212, 148, 76, 0.24), transparent 70%); animation: orbDrift1 18s ease-in-out infinite alternate; }
-    .ambient-orb.orb-2 { width: 600px; height: 600px; top: 38%; right: -120px; background: radial-gradient(circle, rgba(156, 93, 30, 0.18), transparent 72%); animation: orbDrift2 22s ease-in-out infinite alternate; }
-    .ambient-orb.orb-3 { width: 460px; height: 460px; bottom: -80px; left: 25%; background: radial-gradient(circle, rgba(243, 196, 139, 0.14), transparent 70%); animation: orbDrift3 20s ease-in-out infinite alternate; }
-    @keyframes orbDrift1 { 0% { margin-left: 0; margin-top: 0; } 100% { margin-left: 48px; margin-top: 34px; } }
-    @keyframes orbDrift2 { 0% { margin-right: 0; margin-top: 0; } 100% { margin-right: 54px; margin-top: -38px; } }
-    @keyframes orbDrift3 { 0% { margin-left: 0; margin-bottom: 0; } 100% { margin-left: -40px; margin-bottom: 30px; } }
+    .ambient-orb.orb-1 { width: 500px; height: 500px; top: -100px; left: 5%; background: radial-gradient(circle, rgba(212, 148, 76, 0.2), transparent 70%); animation: orbDrift1 18s ease-in-out infinite alternate; }
+    .ambient-orb.orb-2 { width: 560px; height: 560px; top: 40%; right: -120px; background: radial-gradient(circle, rgba(156, 93, 30, 0.15), transparent 72%); animation: orbDrift2 22s ease-in-out infinite alternate; }
+    .ambient-orb.orb-3 { width: 440px; height: 440px; bottom: -90px; left: 25%; background: radial-gradient(circle, rgba(243, 196, 139, 0.12), transparent 70%); animation: orbDrift3 20s ease-in-out infinite alternate; }
+    @keyframes orbDrift1 { 0% { margin-left: 0; margin-top: 0; } 100% { margin-left: 42px; margin-top: 30px; } }
+    @keyframes orbDrift2 { 0% { margin-right: 0; margin-top: 0; } 100% { margin-right: 48px; margin-top: -32px; } }
+    @keyframes orbDrift3 { 0% { margin-left: 0; margin-bottom: 0; } 100% { margin-left: -36px; margin-bottom: 26px; } }
 
     h1, h2, .serif-title { font-family: "Cormorant Garamond", Georgia, serif; }
 
+    /* YENİ SADE BAĞLAMA & TEL TİTREŞİMİ BAŞLANGIÇ ANİMASYONU */
     #preloader {
       position: fixed; inset: 0; z-index: 9999;
-      background: radial-gradient(circle at center, #1e130c 0%, #090604 100%); color: #f5e6d3;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-      transition: opacity 0.5s ease, visibility 0.5s ease;
+      background: radial-gradient(circle at center, #1b110a 0%, #080504 100%);
+      color: #f5e6d3;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
     }
     #preloader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    .ozan-scene { position: relative; width: 210px; height: 210px; display: grid; place-items: center; }
-    .sound-wave-ring {
-      position: absolute; width: 118px; height: 118px; border-radius: 50%;
-      border: 1.5px solid rgba(243, 196, 139, 0.55); box-shadow: 0 0 18px rgba(212, 148, 76, 0.25);
-      opacity: 0; pointer-events: none; animation: waveRipple 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    .lute-intro-box {
+      position: relative; width: 170px; height: 170px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 148, 76, 0.14), transparent 72%);
     }
-    .sound-wave-ring.w2 { animation-delay: 0.7s; }
-    .sound-wave-ring.w3 { animation-delay: 1.4s; }
-    @keyframes waveRipple { 0% { transform: scale(0.72); opacity: 0.85; } 100% { transform: scale(1.75); opacity: 0; } }
-    .ozan-svg { width: 175px; height: 175px; position: relative; z-index: 2; animation: ozanSway 2.2s ease-in-out infinite; }
-    .strum-arm { transform-origin: 96px 118px; animation: tezeneVur 0.3s ease-in-out infinite alternate; }
-    .floating-note { position: absolute; z-index: 3; font-size: 1.3rem; color: #f3c48b; opacity: 0; animation: noteFloat 2s ease-out infinite; }
-    .floating-note.n1 { top: 20px; right: 18px; animation-delay: 0s; }
-    .floating-note.n2 { top: 8px; left: 24px; animation-delay: 0.65s; }
-    .floating-note.n3 { top: 50px; right: 4px; animation-delay: 1.25s; }
-    @keyframes tezeneVur { 0% { transform: rotate(-9deg); } 100% { transform: rotate(12deg); } }
-    @keyframes ozanSway { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-    @keyframes noteFloat { 0% { transform: translateY(12px); opacity: 0; } 40% { opacity: 0.95; } 100% { transform: translateY(-30px); opacity: 0; } }
-    .loader-bar { width: 190px; height: 4px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
-    .loader-bar span { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #9c5d1e, #f3c48b); animation: loadBar 1.4s ease forwards; }
+    .pulse-ring {
+      position: absolute; inset: 12px; border-radius: 50%;
+      border: 1px solid rgba(243, 196, 139, 0.35);
+      animation: ringPulse 1.8s ease-out infinite;
+    }
+    .pulse-ring.delay { animation-delay: 0.9s; }
+    @keyframes ringPulse {
+      0% { transform: scale(0.84); opacity: 0.85; }
+      100% { transform: scale(1.28); opacity: 0; }
+    }
+    .lute-svg {
+      width: 118px; height: 118px; position: relative; z-index: 2;
+      filter: drop-shadow(0 8px 22px rgba(212, 148, 76, 0.25));
+      animation: gentleFloat 2s ease-in-out infinite;
+    }
+    .string-vibrate {
+      transform-origin: center;
+      animation: stringBuzz 0.14s ease-in-out infinite alternate;
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes stringBuzz {
+      0% { transform: translateX(-0.8px); }
+      100% { transform: translateX(0.8px); }
+    }
+    .intro-brand-text {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.5rem; font-weight: 700; letter-spacing: 0.6px; color: #f3c48b;
+    }
+    .intro-sub-text {
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 2.2px;
+      color: #b6a594; margin-top: -10px;
+    }
+    .loader-bar { width: 176px; height: 3px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
+    .loader-bar span { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #9c5d1e, #f3c48b); animation: loadBar 1.25s ease forwards; }
     @keyframes loadBar { to { width: 100%; } }
 
-    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 22px; }
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 22px; }
 
     header {
       position: sticky; top: 0; z-index: 100; background: var(--header-bg);
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border);
-      transition: background-color 0.55s ease, border-color 0.45s ease;
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid var(--border);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 80px; gap: 14px; flex-wrap: wrap; padding: 8px 0; }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 14px; flex-wrap: wrap; padding: 8px 0; }
 
-    .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; color: var(--text); cursor: pointer; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); cursor: pointer; }
     .brand-logo-wrap {
-      width: 50px; height: 50px; border-radius: 13px; background: #0d0907;
+      width: 48px; height: 48px; border-radius: 12px; background: #0d0907;
       border: 1.5px solid var(--gold); display: grid; place-items: center; font-weight: 800; color: var(--gold-light);
-      overflow: hidden; flex-shrink: 0; box-shadow: 0 4px 16px rgba(212, 148, 76, 0.25);
+      overflow: hidden; flex-shrink: 0; box-shadow: 0 4px 14px rgba(212, 148, 76, 0.22);
     }
     .brand-logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brand-title { font-family: "Cormorant Garamond", serif; font-size: 1.4rem; font-weight: 700; display: block; line-height: 1.1; }
-    .brand-sub { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.4px; color: var(--gold); font-weight: 700; }
+    .brand-title { font-family: "Cormorant Garamond", serif; font-size: 1.38rem; font-weight: 700; display: block; line-height: 1.1; }
+    .brand-sub { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.3px; color: var(--gold); font-weight: 700; }
 
     .nav-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .portal-switch { display: flex; gap: 5px; background: var(--surface-2); padding: 5px; border-radius: 14px; border: 1px solid var(--border); }
+    .portal-switch { display: flex; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 13px; border: 1px solid var(--border); }
     .tab-btn {
-      position: relative; padding: 9px 16px; border-radius: 10px; border: none; background: transparent;
-      color: var(--muted); font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.25s ease;
+      position: relative; padding: 8px 15px; border-radius: 9px; border: none; background: transparent;
+      color: var(--muted); font-weight: 700; font-size: 0.84rem; cursor: pointer; transition: all 0.22s ease;
     }
-    .tab-btn.active { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #fff; box-shadow: 0 4px 14px rgba(212, 148, 76, 0.35); }
+    .tab-btn.active { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #fff; box-shadow: 0 4px 12px rgba(212, 148, 76, 0.3); }
     .nav-badge-dot {
-      display: none; position: absolute; top: 5px; right: 6px; min-width: 16px; height: 16px; padding: 0 4px;
+      display: none; position: absolute; top: 4px; right: 5px; min-width: 16px; height: 16px; padding: 0 4px;
       border-radius: 999px; background: var(--danger); color: #fff; font-size: 0.65rem; font-weight: 800;
       align-items: center; justify-content: center; line-height: 1;
     }
     .nav-badge-dot.show { display: inline-flex; }
 
     .incoming-msg-alert {
-      display: none; margin-top: 14px; padding: 14px 18px; border-radius: 14px;
-      background: linear-gradient(135deg, rgba(212, 148, 76, 0.22), rgba(46, 184, 114, 0.14));
-      border: 1.5px solid var(--gold); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
-      align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      display: none; margin-top: 14px; padding: 13px 18px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(212, 148, 76, 0.18), rgba(46, 184, 114, 0.12));
+      border: 1px solid var(--gold); align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .incoming-msg-alert.show { display: flex; animation: fadeUp 0.3s ease; }
+    .incoming-msg-alert.show { display: flex; animation: fadeUp 0.25s ease; }
 
     .theme-toggle-btn {
-      display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px;
-      border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface);
-      color: var(--text); font-weight: 700; font-size: 0.8rem; cursor: pointer;
-      backdrop-filter: blur(12px); transition: all 0.3s ease;
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px;
+      border-radius: 11px; border: 1px solid var(--border-strong); background: var(--surface);
+      color: var(--text); font-weight: 700; font-size: 0.78rem; cursor: pointer; transition: all 0.25s ease;
     }
-    .theme-toggle-btn:hover { border-color: var(--gold); box-shadow: 0 0 18px var(--gold-glow); }
+    .theme-toggle-btn:hover { border-color: var(--gold); }
 
-    .page-view { display: none; padding: 30px 0 72px; animation: fadeUp 0.35s ease; }
+    .page-view { display: none; padding: 30px 0 72px; animation: fadeUp 0.3s ease; }
     .page-view.active { display: block; }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 20px; border-radius: 12px; border: 1px solid transparent;
+      padding: 11px 19px; border-radius: 11px; border: 1px solid transparent;
       background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #fff;
-      font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; transition: all 0.25s ease;
+      font-weight: 700; font-size: 0.87rem; text-decoration: none; cursor: pointer; transition: all 0.22s ease;
     }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(212, 148, 76, 0.35); }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 7px 18px rgba(212, 148, 76, 0.28); }
     .btn-ghost { background: var(--surface-2); color: var(--text); border-color: var(--border); }
     .btn-ghost:hover { border-color: var(--gold); }
     .btn-ok { background: linear-gradient(135deg, #2eb872, #15803d); color: #fff; }
     .btn-warn { background: linear-gradient(135deg, #f59e0b, #b45309); color: #fff; }
     .btn-danger { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; }
     .btn-sm { padding: 7px 13px; font-size: 0.79rem; border-radius: 9px; }
-    .btn-lg { padding: 14px 26px; font-size: 1rem; width: 100%; box-shadow: 0 6px 18px rgba(212, 148, 76, 0.25); }
+    .btn-lg { padding: 13px 24px; font-size: 0.96rem; width: 100%; }
 
-    .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 38px; align-items: center; margin-bottom: 44px; }
+    .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; margin-bottom: 44px; }
     .eyebrow {
       display: inline-block; padding: 6px 14px; border-radius: 999px;
       background: var(--gold-glow); border: 1px solid var(--border-strong);
-      color: var(--gold-light); font-size: 0.76rem; font-weight: 700; text-transform: uppercase; margin-bottom: 14px;
+      color: var(--gold-light); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 14px;
     }
-    h1 { font-size: clamp(2.2rem, 4.3vw, 3.5rem); line-height: 1.1; margin-bottom: 16px; }
+    h1 { font-size: clamp(2.2rem, 4.2vw, 3.4rem); line-height: 1.1; margin-bottom: 15px; }
     h1 em { font-style: italic; color: var(--gold); }
-    .lead { color: var(--muted); font-size: 1.02rem; margin-bottom: 24px; }
+    .lead { color: var(--muted); font-size: 1rem; margin-bottom: 22px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .portrait-card {
       background: var(--wood-grad); backdrop-filter: blur(16px);
-      border: 1px solid var(--border-strong); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid var(--border-strong); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow);
     }
-    .portrait-card:hover { transform: translateY(-3px); box-shadow: var(--card-hover-glow); }
-    .portrait-media { position: relative; height: 410px; background: var(--surface-2); }
+    .portrait-media { position: relative; height: 400px; background: var(--surface-2); }
     .portrait-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; display: block; }
     .portrait-fallback { display: none; height: 100%; padding: 26px; flex-direction: column; background: var(--surface-2); }
     .portrait-fallback.active { display: flex; }
-    .portrait-foot { padding: 16px 20px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: var(--surface); }
+    .portrait-foot { padding: 15px 18px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: var(--surface); }
     .social-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pill { padding: 6px 13px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 0.78rem; font-weight: 700; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 4px; }
+    .pill { padding: 6px 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 0.78rem; font-weight: 700; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 4px; }
     .pill:hover { border-color: var(--gold); color: var(--gold-light); }
     .pill-wa { border-color: rgba(46, 184, 114, 0.4); color: var(--ok); background: rgba(46, 184, 114, 0.08); }
-    .pill-wa:hover { border-color: var(--ok); color: #fff; background: var(--ok); box-shadow: 0 4px 12px rgba(46, 184, 114, 0.3); }
+    .pill-wa:hover { border-color: var(--ok); color: #fff; background: var(--ok); }
 
-    .section-block { margin-top: 52px; padding-top: 44px; position: relative; }
+    .section-block { margin-top: 50px; padding-top: 40px; position: relative; }
     .section-block::before {
       content: "❖ ── ✦ ── ❖"; position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
-      background: var(--bg); padding: 0 16px; color: var(--gold); font-size: 0.82rem; letter-spacing: 3px; z-index: 2;
-      transition: background-color 0.55s ease;
+      background: var(--bg); padding: 0 14px; color: var(--gold); font-size: 0.8rem; letter-spacing: 3px; z-index: 2;
     }
     .section-block::after {
       content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
       background: linear-gradient(90deg, transparent, var(--border-strong), var(--gold), var(--border-strong), transparent);
     }
 
-    .section-head { margin-bottom: 22px; }
-    .section-title { font-size: clamp(1.65rem, 2.8vw, 2.15rem); line-height: 1.15; }
-    .section-sub { color: var(--muted); font-size: 0.91rem; margin-top: 4px; }
+    .section-head { margin-bottom: 20px; }
+    .section-title { font-size: clamp(1.6rem, 2.7vw, 2.1rem); line-height: 1.15; }
+    .section-sub { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 
     .card {
-      background: var(--wood-grad); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: var(--shadow);
+      background: var(--wood-grad); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: 17px; padding: 20px; box-shadow: var(--shadow);
       position: relative; overflow: hidden;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease, background 0.55s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .card:hover { transform: translateY(-3px); border-color: var(--border-strong); box-shadow: var(--card-hover-glow); }
-    .card h3 { font-size: 1.04rem; margin-bottom: 6px; }
+    .card:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: var(--card-hover-glow); }
+    .card h3 { font-size: 1.03rem; margin-bottom: 6px; }
     .card p { color: var(--muted); font-size: 0.88rem; }
 
-    .ribbon-card { padding-top: 26px; }
-    .ribbon-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+    .ribbon-card { padding-top: 24px; }
+    .ribbon-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
     .ribbon-card.ribbon-emerald::before { background: linear-gradient(90deg, #2eb872, #6ee7b7); }
     .ribbon-card.ribbon-amber::before { background: linear-gradient(90deg, #f59e0b, #fcd34d); }
     .ribbon-card.ribbon-crimson::before { background: linear-gradient(90deg, #e11d48, #fda4af); }
@@ -254,166 +280,171 @@
       color: var(--gold-light); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 8px;
     }
 
-    .tuner-studio { text-align: center; padding: 18px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); margin-top: 10px; }
-    .tuner-big-note { font-family: "Cormorant Garamond", serif; font-size: 2.8rem; font-weight: 700; color: var(--gold); line-height: 1; }
-    .tuner-sub-info { font-size: 0.85rem; color: var(--muted); margin-top: 5px; font-weight: 600; }
-    .tuner-gauge { width: 100%; height: 10px; background: var(--surface-3); border-radius: 999px; margin: 14px 0 10px; position: relative; overflow: hidden; }
+    /* METOT KARTI & SSS */
+    .method-card {
+      display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 22px; align-items: center;
+      padding: 24px; border-radius: 18px; background: var(--wood-grad); border: 1px solid var(--border-strong); box-shadow: var(--shadow);
+    }
+    .method-highlights { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .method-chip {
+      padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--gold-light);
+    }
+    .method-box-side {
+      padding: 18px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+
+    .faq-list { display: grid; gap: 10px; }
+    .faq-item {
+      border-radius: 14px; background: var(--wood-grad); border: 1px solid var(--border); overflow: hidden;
+    }
+    .faq-trigger {
+      width: 100%; background: transparent; border: none; color: var(--text);
+      padding: 15px 18px; text-align: left; font-weight: 700; font-size: 0.92rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer;
+    }
+    .faq-trigger span.faq-icon { color: var(--gold); font-size: 1.1rem; transition: transform 0.2s ease; }
+    .faq-item.open .faq-trigger span.faq-icon { transform: rotate(45deg); }
+    .faq-panel {
+      display: none; padding: 0 18px 16px; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); padding-top: 12px;
+    }
+    .faq-item.open .faq-panel { display: block; }
+
+    .tuner-studio { text-align: center; padding: 16px; border-radius: 13px; background: var(--surface-2); border: 1px solid var(--border); margin-top: 10px; }
+    .tuner-big-note { font-family: "Cormorant Garamond", serif; font-size: 2.7rem; font-weight: 700; color: var(--gold); line-height: 1; }
+    .tuner-sub-info { font-size: 0.84rem; color: var(--muted); margin-top: 5px; font-weight: 600; }
+    .tuner-gauge { width: 100%; height: 10px; background: var(--surface-3); border-radius: 999px; margin: 13px 0 10px; position: relative; overflow: hidden; }
     .tuner-gauge-needle { width: 18px; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--ok)); position: absolute; top: 0; left: calc(50% - 9px); transition: left 0.1s ease; }
 
     .usul-beats { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
     .beat-dot {
-      flex: 1; min-width: 40px; padding: 8px 4px; border-radius: 8px;
+      flex: 1; min-width: 40px; padding: 7px 4px; border-radius: 8px;
       background: var(--surface-2); border: 1px solid var(--border); text-align: center;
-      font-size: 0.73rem; font-weight: 700; color: var(--muted); transition: transform 0.14s ease;
+      font-size: 0.72rem; font-weight: 700; color: var(--muted); transition: transform 0.14s ease;
     }
-    .beat-dot.active-dum { background: var(--gold); color: #fff; animation: beatSurge 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
-    .beat-dot.active-tek { background: var(--ok); color: #fff; animation: beatSurge 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
-    @keyframes beatSurge { 0% { transform: translateY(0) scale(1); } 45% { transform: translateY(-5px) scale(1.07); } 100% { transform: translateY(0) scale(1); } }
+    .beat-dot.active-dum { background: var(--gold); color: #fff; animation: beatSurge 0.22s ease; }
+    .beat-dot.active-tek { background: var(--ok); color: #fff; animation: beatSurge 0.22s ease; }
+    @keyframes beatSurge { 0% { transform: translateY(0) scale(1); } 45% { transform: translateY(-4px) scale(1.06); } 100% { transform: translateY(0) scale(1); } }
 
-    .schedule-grid { display: grid; grid-template-columns: repeat(7, minmax(135px, 1fr)); gap: 10px; overflow-x: auto; }
-    .day-col { background: var(--surface); backdrop-filter: blur(12px); border: 1px solid var(--border); border-radius: 14px; padding: 12px; transition: border-color 0.25s ease; }
-    .day-col:hover { border-color: var(--border-strong); }
-    .day-col h4 { font-size: 0.88rem; margin-bottom: 8px; text-align: center; color: var(--gold); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-    .slot-pill { display: flex; justify-content: space-between; align-items: center; gap: 4px; padding: 7px 9px; border-radius: 8px; font-size: 0.74rem; font-weight: 700; margin-bottom: 6px; border: 1px solid var(--border); }
+    .schedule-grid { display: grid; grid-template-columns: repeat(7, minmax(132px, 1fr)); gap: 10px; overflow-x: auto; }
+    .day-col { background: var(--surface); backdrop-filter: blur(12px); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .day-col h4 { font-size: 0.86rem; margin-bottom: 8px; text-align: center; color: var(--gold); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    .slot-pill { display: flex; justify-content: space-between; align-items: center; gap: 4px; padding: 7px 9px; border-radius: 8px; font-size: 0.73rem; font-weight: 700; margin-bottom: 6px; border: 1px solid var(--border); }
     .slot-pill.free { background: rgba(46, 184, 114, 0.13); color: var(--ok); cursor: pointer; }
     .slot-pill.busy { background: rgba(239, 68, 68, 0.12); color: var(--danger); opacity: 0.82; }
     .slot-del-btn { background: transparent; border: none; color: var(--muted); font-weight: 800; font-size: 0.78rem; cursor: pointer; padding: 0 3px; line-height: 1; }
     .slot-del-btn:hover { color: var(--danger); }
 
+    /* SADELEŞTİRİLMİŞ PORTAL YAPISI */
     .portal-banner {
       display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
-      background: var(--wood-grad); backdrop-filter: blur(16px); border: 1px solid var(--border-strong); border-radius: 18px; padding: 18px 22px; margin-bottom: 24px;
+      background: var(--wood-grad); border: 1px solid var(--border-strong); border-radius: 16px; padding: 16px 20px; margin-bottom: 20px;
     }
 
-    .portal-grid { display: grid; grid-template-columns: 360px 1fr; gap: 24px; align-items: start; }
+    .portal-grid { display: grid; grid-template-columns: 310px 1fr; gap: 20px; align-items: start; }
 
     .sub-nav {
-      display: flex; gap: 10px; flex-wrap: wrap; background: var(--surface); backdrop-filter: blur(12px);
-      padding: 10px; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 20px;
+      display: flex; gap: 8px; flex-wrap: wrap; background: var(--surface);
+      padding: 8px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 18px;
     }
     .sub-tab-btn {
-      flex: 1; text-align: center; min-width: 150px;
-      padding: 12px 18px; border-radius: 12px; border: 1px solid transparent;
-      background: transparent; color: var(--muted); font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: all 0.2s ease;
+      flex: 1; text-align: center; min-width: 140px;
+      padding: 10px 14px; border-radius: 10px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.2s ease;
     }
-    .sub-tab-btn.active { background: var(--gold-glow); color: var(--gold-light); border-color: var(--border-strong); box-shadow: 0 4px 16px rgba(212, 148, 76, 0.12); }
+    .sub-tab-btn.active { background: var(--gold-glow); color: var(--gold-light); border-color: var(--border-strong); }
     .sub-pane { display: none; }
-    .sub-pane.active { display: block; animation: paneSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
-    @keyframes paneSlideIn { 0% { opacity: 0; transform: translateX(10px) translateY(4px); } 100% { opacity: 1; transform: translateX(0) translateY(0); } }
+    .sub-pane.active { display: block; animation: fadeUp 0.25s ease; }
 
     .live-stage-card {
-      background: radial-gradient(circle at 12% 20%, rgba(46, 184, 114, 0.24), transparent 55%), var(--wood-grad);
-      border: 2px solid var(--ok); border-radius: 18px; padding: 18px 20px; margin-bottom: 20px; animation: liveBreath 2.6s ease-in-out infinite;
+      background: radial-gradient(circle at 12% 20%, rgba(46, 184, 114, 0.2), transparent 55%), var(--wood-grad);
+      border: 1.5px solid var(--ok); border-radius: 16px; padding: 16px 18px; margin-bottom: 18px;
     }
-    @keyframes liveBreath {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(46, 184, 114, 0.35), 0 14px 34px rgba(46, 184, 114, 0.14); }
-      50% { box-shadow: 0 0 0 7px rgba(46, 184, 114, 0), 0 16px 40px rgba(46, 184, 114, 0.28); }
-    }
-    .live-stage-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-    .live-pulse-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--ok); margin-right: 6px; animation: dotPulse 1.6s ease-in-out infinite; }
-    @keyframes dotPulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 6px var(--ok); } 50% { transform: scale(1.35); box-shadow: 0 0 14px var(--ok); } }
-    .prep-checklist { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 12px; border-top: 1px solid rgba(46, 184, 114, 0.28); }
+    .live-stage-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .live-pulse-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: 6px; }
+    .prep-checklist { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 10px; border-top: 1px solid rgba(46, 184, 114, 0.24); }
     .prep-item {
-      display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px;
-      background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(46, 184, 114, 0.25); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 9px;
+      background: rgba(0, 0, 0, 0.2); border: 1px solid rgba(46, 184, 114, 0.22); font-size: 0.77rem; font-weight: 600; cursor: pointer;
     }
-    .prep-item input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--ok); cursor: pointer; }
+    .prep-item input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--ok); cursor: pointer; }
 
-    .pdf-link-list { display: grid; gap: 12px; margin-top: 16px; }
+    .pdf-link-list { display: grid; gap: 10px; margin-top: 12px; }
     .pdf-link-card {
-      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
-      padding: 16px 20px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border-strong);
-      position: relative; overflow: hidden; transition: transform 0.2s ease, border-color 0.2s ease;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 14px 16px; border-radius: 13px; background: var(--surface-2); border: 1px solid var(--border);
     }
-    .pdf-link-card:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 8px 24px rgba(212, 148, 76, 0.12); }
-    .pdf-link-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--gold), var(--gold-light)); }
 
     .renewal-alert-card {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), var(--surface));
-      border: 2px solid var(--warn); border-radius: 16px; padding: 16px 20px; margin-bottom: 20px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), var(--surface));
+      border: 1.5px solid var(--warn); border-radius: 15px; padding: 15px 18px; margin-bottom: 18px;
       display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
 
-    .badge-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
+    .badge-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
     .skill-badge {
-      padding: 14px 18px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--surface-2); font-size: 0.9rem; display: flex; justify-content: space-between; align-items: center; opacity: 0.65; transition: all 0.25s ease;
+      padding: 12px 15px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--surface-2); font-size: 0.86rem; display: flex; justify-content: space-between; align-items: center; opacity: 0.65;
     }
-    .skill-badge.earned { opacity: 1; border-color: var(--ok); background: rgba(46, 184, 114, 0.12); font-weight: 700; box-shadow: 0 6px 20px rgba(46, 184, 114, 0.18); }
-    .skill-badge.badge-just-unlocked { animation: badgeUnlockPop 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
-    @keyframes badgeUnlockPop {
-      0% { transform: scale(0.92); box-shadow: 0 0 0 0 rgba(46, 184, 114, 0.85); background: rgba(46, 184, 114, 0.42); }
-      55% { transform: scale(1.04); box-shadow: 0 0 26px rgba(46, 184, 114, 0.65); }
-      100% { transform: scale(1); box-shadow: 0 6px 20px rgba(46, 184, 114, 0.18); background: rgba(46, 184, 114, 0.12); }
-    }
+    .skill-badge.earned { opacity: 1; border-color: var(--ok); background: rgba(46, 184, 114, 0.12); font-weight: 700; }
 
-    .progress-track { width: 100%; height: 14px; background: var(--surface-3); border-radius: 999px; overflow: hidden; margin: 10px 0; border: 1px solid var(--border); box-shadow: inset 0 2px 6px rgba(0,0,0,0.4); }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--ok)); transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+    .progress-track { width: 100%; height: 12px; background: var(--surface-3); border-radius: 999px; overflow: hidden; margin: 10px 0; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--ok)); transition: width 0.35s ease; }
 
-    .form-stack { display: grid; gap: 16px; }
+    .form-stack { display: grid; gap: 14px; }
     .field { display: flex; flex-direction: column; gap: 6px; }
-    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    label { font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    label { font-size: 0.83rem; font-weight: 700; color: var(--muted); }
 
     input, select, textarea {
       background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-      padding: 12px 16px; border-radius: 12px; font-size: 0.95rem; font-family: inherit; width: 100%;
+      padding: 11px 14px; border-radius: 11px; font-size: 0.92rem; font-family: inherit; width: 100%;
     }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 2px rgba(212, 148, 76, 0.2); }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 2px rgba(212, 148, 76, 0.18); }
 
     .password-wrapper { position: relative; display: flex; align-items: center; }
-    .password-wrapper input { width: 100%; padding-right: 48px; }
+    .password-wrapper input { width: 100%; padding-right: 44px; }
     .eye-btn {
-      position: absolute; right: 12px; background: none; border: none;
-      cursor: pointer; font-size: 1.2rem; color: var(--muted); opacity: 0.7; padding: 0; display: grid; place-items: center;
+      position: absolute; right: 10px; background: none; border: none;
+      cursor: pointer; font-size: 1.05rem; color: var(--muted); padding: 0;
     }
-    .eye-btn:hover { opacity: 1; color: var(--gold-light); }
 
     .timeline-feed {
-      display: grid; gap: 16px; max-height: 550px; overflow-y: auto;
-      padding-left: 20px; padding-right: 8px; border-left: 3px solid var(--border-strong); margin-left: 8px;
+      display: grid; gap: 12px; max-height: 440px; overflow-y: auto; padding-right: 4px;
     }
     .msg-item {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
-      position: relative; transition: border-color 0.2s ease, transform 0.2s ease;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 13px; padding: 14px 16px;
     }
-    .msg-item:hover { border-color: var(--border-strong); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
-    .timeline-feed .msg-item::before {
-      content: ""; position: absolute; left: -27px; top: 20px; width: 12px; height: 12px; border-radius: 50%;
-      background: var(--gold); border: 3px solid var(--bg); box-shadow: 0 0 10px var(--gold);
-    }
-    .timeline-feed .msg-item.from-ogrenci::before { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
-    .msg-item.from-hoca { border-left: 5px solid var(--gold); }
-    .msg-item.from-ogrenci { border-left: 5px solid var(--ok); }
-    .msg-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; align-items: center; }
-    .date-chip { padding: 4px 10px; border-radius: 999px; background: var(--gold-glow); color: var(--gold-light); font-weight: 700; font-size: 0.75rem; }
-    .msg-body { font-size: 0.95rem; color: var(--text); white-space: pre-wrap; line-height: 1.6; }
+    .msg-item.from-hoca { border-left: 4px solid var(--gold); }
+    .msg-item.from-ogrenci { border-left: 4px solid var(--ok); }
+    .msg-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; flex-wrap: wrap; align-items: center; }
+    .date-chip { padding: 3px 9px; border-radius: 999px; background: var(--gold-glow); color: var(--gold-light); font-weight: 700; font-size: 0.72rem; }
+    .msg-body { font-size: 0.9rem; color: var(--text); white-space: pre-wrap; line-height: 1.55; }
 
-    .hoca-sidebar { display: flex; flex-direction: column; gap: 16px; }
-    .student-list-container { max-height: 700px; overflow-y: auto; padding-right: 8px; display: flex; flex-direction: column; gap: 10px; }
+    .hoca-sidebar { display: flex; flex-direction: column; gap: 14px; }
+    .student-list-container { max-height: 560px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
     .student-pill {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 14px 16px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); cursor: pointer; font-size: 0.9rem;
-      transition: all 0.25s ease;
+      padding: 12px 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); cursor: pointer; font-size: 0.88rem;
+      transition: all 0.2s ease;
     }
-    .student-pill:hover { border-color: var(--border-strong); transform: translateX(4px); }
-    .student-pill.active { border-color: var(--gold); background: var(--gold-glow); box-shadow: 0 4px 16px rgba(212, 148, 76, 0.15); }
+    .student-pill:hover { border-color: var(--border-strong); }
+    .student-pill.active { border-color: var(--gold); background: var(--gold-glow); }
 
-    .status-pill { padding: 4px 10px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; background: var(--surface-3); color: var(--gold-light); }
+    .status-pill { padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: var(--surface-3); color: var(--gold-light); }
     .status-pill.done { color: var(--ok); background: rgba(46, 184, 114, 0.16); }
     .status-pill.warn { color: var(--warn); background: rgba(245, 158, 11, 0.16); }
 
     .confirm-delete-box {
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(239, 68, 68, 0.12);
-      border: 1.5px solid var(--danger);
+      padding: 13px 15px; border-radius: 12px;
+      background: rgba(239, 68, 68, 0.12); border: 1.5px solid var(--danger);
     }
 
-    footer { border-top: 1px solid var(--border); padding: 40px 0 60px; color: var(--muted); font-size: 0.9rem; background: var(--header-bg); backdrop-filter: blur(14px); }
+    footer { border-top: 1px solid var(--border); padding: 36px 0 54px; color: var(--muted); font-size: 0.88rem; background: var(--header-bg); }
 
     @media (max-width: 980px) {
-      .hero, .portal-grid, .grid-2, .grid-3, .badge-grid, .prep-checklist { grid-template-columns: 1fr; }
+      .hero, .portal-grid, .grid-2, .grid-3, .badge-grid, .prep-checklist, .method-card { grid-template-columns: 1fr; }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
       .sub-tab-btn { min-width: 100%; }
     }
@@ -430,39 +461,35 @@
     <div class="ambient-orb orb-3" id="ambientOrb3"></div>
   </div>
 
+  <!-- SADE BAĞLAMA & TİTREŞEN TEL BAŞLANGIÇ ANİMASYONU -->
   <div id="preloader">
-    <div class="ozan-scene">
-      <span class="sound-wave-ring"></span>
-      <span class="sound-wave-ring w2"></span>
-      <span class="sound-wave-ring w3"></span>
-      <span class="floating-note n1">♪</span>
-      <span class="floating-note n2">♫</span>
-      <span class="floating-note n3">♩</span>
-      <svg class="ozan-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="100" cy="108" r="74" fill="rgba(212, 148, 76, 0.14)" />
-        <path d="M52 178 C52 132, 148 132, 148 178 Z" fill="#3a2314" stroke="#d99b52" stroke-width="2"/>
-        <path d="M78 138 L100 178 L122 138" fill="#efe2d0"/>
-        <circle cx="100" cy="76" r="24" fill="#e5b887"/>
-        <path d="M72 66 C74 46, 126 46, 128 66 Z" fill="#2b1a0f" stroke="#c88a4b" stroke-width="1.5"/>
-        <path d="M68 66 Q100 60 135 68" stroke="#180e08" stroke-width="5" stroke-linecap="round" fill="none"/>
-        <circle cx="91" cy="74" r="2.2" fill="#24150b"/>
-        <circle cx="109" cy="74" r="2.2" fill="#24150b"/>
-        <path d="M82 86 Q100 79 118 86 Q110 94 100 88 Q90 94 82 86 Z" fill="#4a3728"/>
-        <ellipse cx="78" cy="134" rx="28" ry="20" transform="rotate(-18 78 134)" fill="#b86b28" stroke="#f5d1a7" stroke-width="2"/>
-        <ellipse cx="74" cy="135" rx="18" ry="12" transform="rotate(-18 74 135)" fill="#8c4a15"/>
-        <line x1="98" y1="126" x2="174" y2="86" stroke="#d99b52" stroke-width="7" stroke-linecap="round"/>
-        <circle cx="170" cy="82" r="2.5" fill="#f5d1a7"/>
-        <circle cx="176" cy="89" r="2.5" fill="#f5d1a7"/>
-        <line x1="62" y1="140" x2="172" y2="85" stroke="#fff5e6" stroke-width="1.1" opacity="0.85"/>
-        <line x1="64" y1="144" x2="173" y2="88" stroke="#fff5e6" stroke-width="1.1" opacity="0.85"/>
-        <circle cx="145" cy="101" r="7" fill="#e5b887"/>
-        <g class="strum-arm">
-          <path d="M64 112 Q72 126 82 134" stroke="#52321d" stroke-width="11" stroke-linecap="round" fill="none"/>
-          <circle cx="83" cy="135" r="6.5" fill="#e5b887"/>
+    <div class="lute-intro-box">
+      <span class="pulse-ring"></span>
+      <span class="pulse-ring delay"></span>
+      <svg class="lute-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="tekneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#d4944c" />
+            <stop offset="100%" stop-color="#6e380e" />
+          </linearGradient>
+        </defs>
+        <!-- Sap -->
+        <line x1="34" y1="106" x2="112" y2="28" stroke="#f3c48b" stroke-width="5.5" stroke-linecap="round" />
+        <!-- Burgu başı -->
+        <circle cx="114" cy="26" r="5" fill="#d4944c" stroke="#f7f1ea" stroke-width="1.2" />
+        <!-- Tekne gövde -->
+        <ellipse cx="52" cy="88" rx="30" ry="21" transform="rotate(-38 52 88)" fill="url(#tekneGrad)" stroke="#f3c48b" stroke-width="2" />
+        <!-- Kafes / ses deliği -->
+        <circle cx="48" cy="92" r="8" fill="#180e08" stroke="#f3c48b" stroke-width="1.3" />
+        <!-- Titreşen teller -->
+        <g class="string-vibrate">
+          <line x1="27" y1="101" x2="110" y2="25" stroke="#fff7eb" stroke-width="1" opacity="0.9" />
+          <line x1="30" y1="105" x2="113" y2="28" stroke="#f3c48b" stroke-width="1" opacity="0.8" />
         </g>
       </svg>
     </div>
-    <div style="font-family:'Cormorant Garamond',serif; font-size:1.45rem; font-weight:700; color:#f3c48b;">DOĞUKAN BOZKURT</div>
+    <div class="intro-brand-text">Doğukan Bozkurt</div>
+    <div class="intro-sub-text">Müzik & Bağlama Akademisi</div>
     <div class="loader-bar"><span></span></div>
   </div>
 
@@ -470,7 +497,7 @@
     <div class="container nav">
       <div class="brand" data-go="vitrin">
         <div class="brand-logo-wrap">
-          <img id="brandLogoImg" src="./logo.jpg" alt="Logo" onerror="handleLogoError(this)" />
+          <img id="brandLogoImg" src="./logo.jpg" alt="Doğukan Bozkurt Logo" onerror="handleLogoError(this)" />
           <span id="brandLogoFallback" style="display:none; font-size:1rem; font-weight:800;">DB</span>
         </div>
         <div>
@@ -482,8 +509,8 @@
       <div class="nav-controls">
         <div class="portal-switch" role="tablist">
           <button class="tab-btn active" data-go="vitrin">Ana Sayfa</button>
-          <button class="tab-btn" data-go="ogrenci">Öğrenci Girişi <span class="nav-badge-dot" id="stuNavBadge">0</span></button>
-          <button class="tab-btn" data-go="hoca">Hoca Girişi <span class="nav-badge-dot" id="hocaNavBadge">0</span></button>
+          <button class="tab-btn" data-go="ogrenci">Öğrenci <span class="nav-badge-dot" id="stuNavBadge">0</span></button>
+          <button class="tab-btn" data-go="hoca">Eğitmen <span class="nav-badge-dot" id="hocaNavBadge">0</span></button>
         </div>
         <button type="button" id="globalThemeBtn" class="theme-toggle-btn"><span id="themeIcon">☀️</span><span id="themeLabel">Açık Tema</span></button>
       </div>
@@ -558,6 +585,34 @@
         </div>
       </div>
 
+      <!-- METOT TANITIM KARTI -->
+      <div class="section-block">
+        <div class="section-head">
+          <span class="tag">Eğitim Kaynağı</span>
+          <h2 class="section-title">Bağlama Eğitim Metodu</h2>
+        </div>
+        <div class="method-card">
+          <div>
+            <span class="tag">Doğukan Bozkurt Metodu</span>
+            <h3 style="font-size: 1.25rem; margin-bottom: 8px;">Bağlama Düzeni Temel & Orta Seviye — Repertuvar & Parmak Etüdü</h3>
+            <p style="color: var(--muted); font-size: 0.9rem;">
+              Ders sürecinde takip edilen sistemli etütler, tezene yönleri ve seçkin repertuvar eserlerini içeren eğitim dokümanı. Öğrenciler portal üzerinden tam erişim sağlarken, ders planına dair ön inceleme için doğrudan açabilir veya indirebilirsiniz.
+            </p>
+            <div class="method-highlights">
+              <span class="method-chip">Temel & Orta Seviye</span>
+              <span class="method-chip">Tezene & Etüt Çalışmaları</span>
+              <span class="method-chip">Repertuvar Seçkisi</span>
+            </div>
+          </div>
+          <div class="method-box-side">
+            <strong style="font-size: 0.92rem; color: var(--gold-light);">dogukanbaglamametodu.pdf</strong>
+            <span style="font-size: 0.8rem; color: var(--muted);">Ders müfredatında aktif kullanılan PDF metot dosyası</span>
+            <a href="./dogukanbaglamametodu.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Metodu Görüntüle →</a>
+            <a href="./dogukanbaglamametodu.pdf" download class="btn btn-ghost btn-sm">PDF İndir ↓</a>
+          </div>
+        </div>
+      </div>
+
       <div class="section-block">
         <div class="section-head">
           <span class="tag">Çalışma Araçları</span>
@@ -607,6 +662,53 @@
           <p class="section-sub">Yeşil "Müsait" saatlere tıklayarak başvuru formuna seçebilirsiniz.</p>
         </div>
         <div class="schedule-grid" id="publicScheduleGrid"></div>
+      </div>
+
+      <!-- SIKÇA SORULAN SORULAR (SSS) -->
+      <div class="section-block">
+        <div class="section-head">
+          <span class="tag">Bilgilendirme</span>
+          <h2 class="section-title">Sıkça Sorulan Sorular</h2>
+          <p class="section-sub">Ders süreci, seviye ve kayıt adımları hakkında merak edilenler.</p>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-trigger" onclick="toggleFaq(this)">
+              <span>Daha önce hiç bağlama çalmadım veya nota bilmiyorum, başlayabilir miyim?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              Evet. Dersler sıfırdan başlayanlar için tutuş, tezene yönleri, temel nota ve usul çalışmalarıyla adım adım planlanır; seviyeye göre birebir ilerlenir.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" onclick="toggleFaq(this)">
+              <span>Dersler yüz yüze mi yoksa online olarak mı yapılıyor?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              İhtiyacınıza ve uygunluğa göre yüz yüze veya online birebir özel ders olarak planlanmaktadır. Başvuru sırasında tercih ettiğiniz paketi ve notunuzu iletebilirsiniz.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" onclick="toggleFaq(this)">
+              <span>Güzel Sanatlar Lisesi veya Devlet Konservatuarı hazırlık desteği var mı?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              Evet. Solfej, dikte, ritim, kulak eğitimi ve çalgı icrası başlıklarında özel yetenek sınavlarına yönelik düzenli hazırlık programı uygulanır.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" onclick="toggleFaq(this)">
+              <span>Kayıt ve öğrenci paneli girişi nasıl işliyor?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              Başvuru formunu doldurduktan sonra WhatsApp üzerinden ders planı ve ödeme onayı yapılır; ardından eğitmen tarafından size özel öğrenci kullanıcı adı ve şifresi tanımlanır.
+            </div>
+          </div>
+        </div>
       </div>
 
       <div id="basvuru-bolumu" class="section-block">
@@ -661,9 +763,9 @@
       </div>
     </section>
 
-    <!-- ÖĞRENCİ PANELİ -->
+    <!-- SADELEŞTİRİLMİŞ ÖĞRENCİ PANELİ -->
     <section id="view-ogrenci" class="page-view">
-      <div id="studentAuthScreen" class="card ribbon-card form-stack" style="max-width: 440px; margin: 20px auto;">
+      <div id="studentAuthScreen" class="card ribbon-card form-stack" style="max-width: 420px; margin: 24px auto;">
         <span class="tag" style="width:fit-content;">Öğrenci Portalı</span>
         <h3>Öğrenci Girişi</h3>
         <p style="font-size: 0.84rem;">Kullanıcı adı ve şifrenizle giriş yapın.</p>
@@ -688,16 +790,16 @@
         <div class="portal-banner">
           <div>
             <span class="tag">Öğrenci Portalı</span>
-            <h2 class="section-title" style="font-size: 1.8rem;" id="memberWelcomeTitle">Hoş Geldiniz</h2>
-            <p id="memberCourseInfo" style="font-size:0.95rem; color:var(--muted);"></p>
+            <h2 class="section-title" style="font-size: 1.7rem;" id="memberWelcomeTitle">Hoş Geldiniz</h2>
+            <p id="memberCourseInfo" style="font-size:0.88rem; color:var(--muted);"></p>
           </div>
-          <button type="button" id="studentLogoutBtn" class="btn btn-ghost">Çıkış Yap</button>
+          <button type="button" id="studentLogoutBtn" class="btn btn-ghost btn-sm">Çıkış Yap</button>
         </div>
 
-        <div id="firstLoginSetupCard" class="card ribbon-card ribbon-amber" style="display:none; margin-bottom:24px;">
+        <div id="firstLoginSetupCard" class="card ribbon-card ribbon-amber" style="display:none; margin-bottom:18px;">
           <h3>İlk Giriş: Kendi Şifrenizi Belirleyin</h3>
           <p style="font-size:0.84rem; margin-bottom:10px;">Hesabınıza özel yeni şifrenizi buradan ayarlayabilirsiniz:</p>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; max-width:440px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; max-width:420px;">
             <div class="password-wrapper" style="flex:1;">
               <input type="password" id="firstSetPassInput" placeholder="Yeni şifreniz" />
               <button type="button" class="eye-btn" onclick="togglePassword('firstSetPassInput')">👁️</button>
@@ -712,7 +814,7 @@
               <span class="tag" style="color:var(--ok);"><span class="live-pulse-dot"></span>Canlı Online Ders Sahnesi Aktif</span>
               <h3>Doğukan Bozkurt ile Canlı Dersiniz Hazır</h3>
             </div>
-            <a id="studentLiveRoomLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ok btn-lg" style="width:fit-content;">Canlı Derse Katıl →</a>
+            <a id="studentLiveRoomLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ok btn-sm">Canlı Derse Katıl →</a>
           </div>
           <div class="prep-checklist">
             <label class="prep-item"><input type="checkbox" /> Bağlama akordu kontrol edildi</label>
@@ -727,32 +829,81 @@
             <h3>Bu Ayki Ders Paketiniz Tamamlandı</h3>
             <p style="font-size:0.84rem; color:var(--muted);">Yeni kur planlaması ve aylık ödeme için WhatsApp'tan iletişime geçebilirsiniz.</p>
           </div>
-          <a id="studentRenewalWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ok">WhatsApp ile Kur Yenile →</a>
+          <a id="studentRenewalWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ok btn-sm">WhatsApp ile Kur Yenile →</a>
         </div>
 
-        <!-- DERS HATIRLATMA, DERSE HAZIRLIK & İPTAL/ERTELEME TALEBİ -->
-        <div class="grid-2" style="margin-bottom: 24px;">
-          <div class="card ribbon-card ribbon-emerald">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-              <h3>⏰ Ders Hatırlatma & Derse Hazırlık</h3>
-              <span class="status-pill" id="stuNextLessonBadge">Ders Saati Belirlenmedi</span>
+        <!-- ÖZET SATIRI: KUR & HAFTALIK ÇALIŞMA -->
+        <div class="grid-2" style="margin-bottom: 18px;">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3>Aylık Kur Durumu</h3>
+              <span id="studentCourseRemainingBadge" class="status-pill">4 Ders Kaldı</span>
             </div>
-            <p id="stuNextLessonText" style="font-size:0.88rem; margin: 8px 0 12px;">Sıradaki ders saatiniz hocanız tarafından güncellendiğinde burada görünür.</p>
-            <form id="studentReadinessForm" class="form-stack" style="gap:10px;">
-              <input type="text" id="studentReadyNoteInput" placeholder="Hazırlık notu (örn: Etüt 1 ve 2 hazır, tezene hızlandı)" />
-              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <div class="progress-track"><div class="progress-fill" id="studentCourseLessonBar"></div></div>
+            <span id="studentCourseLessonText" style="font-size:0.88rem; font-weight:700;">0 / 4 Ders</span>
+          </div>
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3>Haftalık Çalışma Süresi</h3>
+              <span id="studentPracticeText" class="status-pill">0 / 180 dk</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="studentPracticeBar"></div></div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input type="number" id="studentPracticeInput" min="0" max="2000" placeholder="Dakika (örn: 60)" style="padding: 8px 12px;" />
+              <button type="button" id="savePracticeMinsBtn" class="btn btn-sm">Kaydet</button>
+            </div>
+            <span id="practiceSaveStatus" style="font-size:0.78rem; color:var(--ok); font-weight:700; display:block; margin-top:4px;"></span>
+          </div>
+        </div>
+
+        <!-- SADE 3 SEKME: DERS & MATERYAL | MESAJ & TALEP | GELİŞİM & AYAR -->
+        <div class="sub-nav">
+          <button type="button" class="sub-tab-btn active" data-stu-tab="pane-stu-pdf">📘 Ders & Materyal</button>
+          <button type="button" class="sub-tab-btn" data-stu-tab="pane-stu-odev">💬 Mesaj & Ders Talebi</button>
+          <button type="button" class="sub-tab-btn" data-stu-tab="pane-stu-rozet">🏅 Gelişim & Ayarlar</button>
+        </div>
+
+        <div id="pane-stu-pdf" class="sub-pane active">
+          <div class="card form-stack">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding-bottom:12px; border-bottom:1px solid var(--border);">
+              <div>
+                <span class="status-pill" id="stuNextLessonBadge">Saat Belirlenmedi</span>
+                <p id="stuNextLessonText" style="font-size:0.86rem; margin-top:6px;">Sıradaki ders saatiniz güncellendiğinde burada görünür.</p>
+              </div>
+              <span id="stuReadyStatusBadge" class="status-pill warn">Henüz Hazır İşaretlenmedi</span>
+            </div>
+
+            <form id="studentReadinessForm" class="form-stack" style="gap:8px;">
+              <input type="text" id="studentReadyNoteInput" placeholder="Derse hazırlık notu (örn: Etüt 1 hazır, tezene hızlandı)" />
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button type="submit" class="btn btn-ok btn-sm">✓ Derse Hazırım</button>
                 <button type="button" id="studentClearReadyBtn" class="btn btn-ghost btn-sm" style="display:none;">Hazırlığı Kaldır</button>
-                <span id="stuReadyStatusBadge" class="status-pill">Henüz Hazır İşaretlenmedi</span>
               </div>
             </form>
-          </div>
 
-          <div class="card ribbon-card ribbon-amber">
-            <h3>📅 Ders İptal / Erteleme Talebi</h3>
-            <p style="font-size:0.88rem; margin-bottom:10px;">Derse katılamayacaksanız veya saat değişikliği istiyorsanız hocanıza talep iletin.</p>
+            <hr style="border:none; border-top:1px solid var(--border);" />
+
+            <h3>PDF Nota & Metot Bağlantıları</h3>
+            <div class="pdf-link-list" id="studentPdfDrawer"></div>
+
+            <h3 style="margin-top:8px;">Video Ders Arşivi</h3>
+            <div class="pdf-link-list" id="studentVideoDrawer"></div>
+          </div>
+        </div>
+
+        <div id="pane-stu-odev" class="sub-pane">
+          <div class="card form-stack">
+            <h3>Hocaya Mesaj veya Ödev Notu Gönder</h3>
+            <form id="studentMsgForm" class="form-stack">
+              <textarea id="studentMsgInput" rows="3" placeholder="Hocam verdiğiniz ödevi çalıştım, bir sorum var..." required></textarea>
+              <button type="submit" class="btn btn-sm" style="width:fit-content;">Mesaj Gönder</button>
+            </form>
+
+            <hr style="border:none; border-top:1px solid var(--border);" />
+
+            <h3>Ders İptal / Erteleme Talebi</h3>
             <form id="studentRescheduleForm" class="form-stack" style="gap:10px;">
-              <div class="field-row" style="gap:10px;">
+              <div class="field-row">
                 <select id="rescheduleTypeInput">
                   <option value="Saat Erteleme Talebi">Saat Erteleme Talebi</option>
                   <option value="Ders İptal Talebi">Ders İptal Talebi</option>
@@ -762,105 +913,44 @@
               <input type="text" id="rescheduleReasonInput" placeholder="İptal veya erteleme sebebiniz..." required />
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button type="submit" class="btn btn-warn btn-sm">Talebi Gönder</button>
-                <button type="button" id="rescheduleWaBtn" class="btn btn-ghost btn-sm">WhatsApp'tan da Bildir</button>
+                <button type="button" id="rescheduleWaBtn" class="btn btn-ghost btn-sm">WhatsApp'tan Bildir</button>
               </div>
             </form>
-          </div>
-        </div>
-
-        <!-- ÖĞRENCİ ÖZET BİLGİLERİ -->
-        <div class="grid-2" style="margin-bottom: 24px;">
-          <div class="card ribbon-card">
-            <h3>Aylık Kur Sayacı</h3>
-            <div class="progress-track"><div class="progress-fill" id="studentCourseLessonBar"></div></div>
-            <div style="display:flex; justify-content:space-between; font-size:0.9rem; font-weight:700;">
-              <span id="studentCourseLessonText">0 / 4 Ders</span>
-              <span id="studentCourseRemainingBadge" style="color:var(--gold);">4 Ders Kaldı</span>
-            </div>
-          </div>
-          <div class="card ribbon-card ribbon-emerald">
-            <h3>Haftalık Çalışma Süresi (dk)</h3>
-            <div class="progress-track"><div class="progress-fill" id="studentPracticeBar"></div></div>
-            <div style="display:flex; justify-content:space-between; font-size:0.9rem; font-weight:700; margin-bottom:10px;">
-              <span id="studentPracticeText">0 / 180 dk</span>
-            </div>
-            <div style="display:flex; gap:8px; align-items:center;">
-              <input type="number" id="studentPracticeInput" min="0" max="2000" placeholder="Örn: 60" style="padding: 8px 12px;"/>
-              <button type="button" id="savePracticeMinsBtn" class="btn" style="padding: 8px 16px;">Kaydet</button>
-            </div>
-            <span id="practiceSaveStatus" style="font-size:0.78rem; color:var(--ok); font-weight:700; display:block; margin-top:4px;"></span>
-          </div>
-        </div>
-
-        <!-- ANA İÇERİK SEKME MENÜSÜ -->
-        <div class="sub-nav">
-          <button type="button" class="sub-tab-btn active" data-stu-tab="pane-stu-pdf">📘 Eğitim Materyalleri</button>
-          <button type="button" class="sub-tab-btn" data-stu-tab="pane-stu-odev">💬 Mesajlar & Ödevler</button>
-          <button type="button" class="sub-tab-btn" data-stu-tab="pane-stu-rozet">🏅 Gelişim Tablosu</button>
-          <button type="button" class="sub-tab-btn" data-stu-tab="pane-stu-ayarlar">⚙️ Profil & Ayarlar</button>
-        </div>
-
-        <div id="pane-stu-pdf" class="sub-pane active">
-          <div class="card ribbon-card">
-            <h3 style="font-size:1.3rem;">PDF Nota & Metot Bağlantıları</h3>
-            <div class="pdf-link-list" id="studentPdfDrawer"></div>
-
-            <hr style="border:none; border-top:1px solid var(--border); margin: 30px 0;" />
-
-            <h3 style="font-size:1.3rem;">🎬 Video Ders Arşivi</h3>
-            <div class="pdf-link-list" id="studentVideoDrawer"></div>
-          </div>
-        </div>
-
-        <div id="pane-stu-odev" class="sub-pane">
-          <div class="card ribbon-card ribbon-emerald form-stack">
-            <h3 style="font-size:1.25rem;">İptal & Erteleme Taleplerim</h3>
-            <div class="timeline-feed" id="studentRescheduleFeed" style="max-height:240px;"></div>
+            <div class="timeline-feed" id="studentRescheduleFeed" style="max-height:190px;"></div>
 
             <hr style="border:none; border-top:1px solid var(--border);" />
 
-            <h3 style="font-size:1.3rem;">Doğukan Hoca ile Mesajlaşma</h3>
-            <form id="studentMsgForm" class="form-stack">
-              <textarea id="studentMsgInput" rows="4" placeholder="Hocam verdiğiniz ödevi çalıştım, bir sorum var veya şu gün ders talep ediyorum..." required></textarea>
-              <button type="submit" class="btn btn-lg">Hocaya Mesaj Gönder</button>
-            </form>
-
-            <hr style="border:none; border-top:1px solid var(--border);" />
-            <h3 style="font-size:1.2rem;">Ders Arşivi & Geçmiş Mesajlar</h3>
+            <h3>Mesaj & Ödev Geçmişi</h3>
             <div class="timeline-feed" id="studentFeed"></div>
           </div>
         </div>
 
         <div id="pane-stu-rozet" class="sub-pane">
-          <div class="card ribbon-card ribbon-amber">
-            <h3 style="font-size:1.3rem;">Gelişim Tablosu (Doğukan Hoca Onaylı)</h3>
-            <p style="font-size:0.95rem;">Derslerde tamamladığınız aşamalar Doğukan Hoca tarafından onaylandıkça burada aktifleşir:</p>
+          <div class="card form-stack">
+            <h3>Gelişim Tablosu</h3>
             <div class="badge-grid" id="studentBadgesGrid"></div>
-          </div>
-        </div>
 
-        <div id="pane-stu-ayarlar" class="sub-pane">
-          <div class="card ribbon-card ribbon-crimson form-stack" style="max-width: 500px;">
-            <h3 style="font-size:1.3rem;">Hesap Ayarları</h3>
-            <div class="field">
-              <label>Şifremi Değiştir</label>
-              <div class="password-wrapper">
+            <hr style="border:none; border-top:1px solid var(--border); margin: 10px 0;" />
+
+            <h3>Şifre Değiştir</h3>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; max-width:440px;">
+              <div class="password-wrapper" style="flex:1;">
                 <input type="password" id="studentChangePassInput" placeholder="Yeni şifreniz" />
                 <button type="button" class="eye-btn" onclick="togglePassword('studentChangePassInput')">👁️</button>
               </div>
+              <button type="button" id="studentChangePassBtn" class="btn btn-sm">Güncelle</button>
             </div>
-            <button type="button" id="studentChangePassBtn" class="btn">Şifreyi Güncelle</button>
-            <span id="studentPassStatus" style="font-size:0.85rem; color:var(--ok); font-weight:700;"></span>
+            <span id="studentPassStatus" style="font-size:0.84rem; color:var(--ok); font-weight:700;"></span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- HOCA PANELİ -->
+    <!-- SADELEŞTİRİLMİŞ EĞİTMEN PANELİ -->
     <section id="view-hoca" class="page-view">
-      <div id="hocaLockBox" class="card ribbon-card form-stack" style="max-width: 420px; margin: 20px auto;">
+      <div id="hocaLockBox" class="card ribbon-card form-stack" style="max-width: 400px; margin: 24px auto;">
         <span class="tag" style="width:fit-content;">Eğitmen Girişi</span>
-        <h3>Hoca Girişi</h3>
+        <h3>Eğitmen Paneli</h3>
         <form id="hocaPinForm" class="form-stack">
           <div class="field">
             <label for="hocaPinInput">Eğitmen Şifresi</label>
@@ -878,19 +968,18 @@
         <div class="portal-banner">
           <div>
             <span class="tag">Eğitmen Kontrol Paneli</span>
-            <h2 class="section-title" style="font-size: 1.8rem;">Öğrenci & Ders Yönetimi</h2>
+            <h2 class="section-title" style="font-size: 1.7rem;">Ders & Öğrenci Yönetimi</h2>
           </div>
-          <div style="display:flex; gap:12px; flex-wrap:wrap;">
-            <button type="button" id="exportDataBtn" class="btn btn-ghost">Yedek İndir</button>
-            <button type="button" id="hocaLogoutBtn" class="btn btn-ghost">Çıkış Yap</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" id="exportDataBtn" class="btn btn-ghost btn-sm">Yedek İndir</button>
+            <button type="button" id="hocaLogoutBtn" class="btn btn-ghost btn-sm">Çıkış Yap</button>
           </div>
         </div>
 
         <div class="portal-grid">
           <div class="hoca-sidebar">
-            <div class="card ribbon-card form-stack" style="height: 100%;">
-              <h3 style="font-size:1.2rem;">Kayıtlı Öğrenciler</h3>
-              <p style="font-size:0.85rem; color:var(--muted);">Seçmek için satıra tıklayın:</p>
+            <div class="card form-stack">
+              <h3>Öğrenciler</h3>
               <div class="student-list-container" id="hocaStudentList"></div>
             </div>
           </div>
@@ -898,75 +987,60 @@
           <div>
             <div class="sub-nav">
               <button type="button" class="sub-tab-btn active" data-hoca-tab="pane-hoca-odev">💬 Mesaj & Materyal</button>
-              <button type="button" class="sub-tab-btn" data-hoca-tab="pane-hoca-kur">🎯 Kur & Onay</button>
-              <button type="button" class="sub-tab-btn" data-hoca-tab="pane-hoca-takvim">📅 Takvim Yönetimi</button>
-              <button type="button" class="sub-tab-btn" data-hoca-tab="pane-hoca-ekle">⚙️ Ayarlar & Öğrenci Ekle</button>
+              <button type="button" class="sub-tab-btn" data-hoca-tab="pane-hoca-kur">🎯 Ders & Öğrenci</button>
+              <button type="button" class="sub-tab-btn" data-hoca-tab="pane-hoca-takvim">📅 Başvuru & Takvim</button>
+              <button type="button" class="sub-tab-btn" data-hoca-tab="pane-hoca-ekle">⚙️ Kayıt & Ayar</button>
             </div>
 
             <div id="pane-hoca-odev" class="sub-pane active">
-              <div class="card ribbon-card form-stack">
+              <div class="card form-stack">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                  <h3 style="font-size:1.4rem;">Aktif Öğrenci: <span id="selectedStudentTitle" style="color:var(--gold);">Tüm Öğrenciler</span></h3>
-                  <span class="status-pill" id="selectedStudentCourse" style="font-size:0.9rem;">Genel</span>
+                  <h3>Seçili: <span id="selectedStudentTitle" style="color:var(--gold);">Tüm Öğrenciler</span></h3>
+                  <span class="status-pill" id="selectedStudentCourse">Genel</span>
+                </div>
+
+                <form id="hocaReplyForm" class="form-stack">
+                  <div class="field-row">
+                    <select id="hocaCardType">
+                      <option value="Hoca Mesajı / Ödev">Hoca Mesajı / Ödev</option>
+                      <option value="Ders Notu">Ders Notu</option>
+                      <option value="Genel Duyuru">Genel Duyuru</option>
+                    </select>
+                    <input type="text" id="hocaResourceLink" placeholder="Ek Link (opsiyonel)" />
+                  </div>
+                  <textarea id="hocaReplyInput" rows="4" placeholder="Seçili öğrenciye mesaj veya ödev yazın..." required></textarea>
+                  <button type="submit" class="btn btn-ok btn-sm" style="width:fit-content;">Mesaj Gönder</button>
+                </form>
+
+                <hr style="border:none; border-top:1px solid var(--border);" />
+
+                <div class="grid-2">
+                  <form id="hocaAddPdfForm" class="msg-item form-stack" style="gap:8px;">
+                    <strong>📘 PDF Materyal Ekle</strong>
+                    <input type="text" id="hocaPdfTitle" placeholder="PDF Başlığı" required />
+                    <input type="text" id="hocaPdfUrl" placeholder="PDF Linki veya ./dosya.pdf" required />
+                    <button type="submit" class="btn btn-sm">Ekle</button>
+                  </form>
+                  <form id="hocaAddVideoForm" class="msg-item form-stack" style="gap:8px;">
+                    <strong>🎬 Video Ders Ekle</strong>
+                    <input type="text" id="hocaVideoTitle" placeholder="Video Başlığı" required />
+                    <input type="url" id="hocaVideoUrl" placeholder="YouTube Linki" required />
+                    <button type="submit" class="btn btn-sm">Ekle</button>
+                  </form>
                 </div>
 
                 <hr style="border:none; border-top:1px solid var(--border);" />
 
-                <form id="hocaReplyForm" class="form-stack">
-                  <div class="field-row">
-                    <div class="field">
-                      <label for="hocaCardType">Mesaj / Ödev Türü</label>
-                      <select id="hocaCardType">
-                        <option value="Hoca Mesajı / Ödev">Hoca Mesajı / Ödev</option>
-                        <option value="Ders Notu">Ders Notu</option>
-                        <option value="Genel Duyuru">Genel Duyuru</option>
-                      </select>
-                    </div>
-                    <div class="field">
-                      <label for="hocaResourceLink">Ek Link / Referans (İsteğe Bağlı)</label>
-                      <input type="text" id="hocaResourceLink" placeholder="https://..." />
-                    </div>
-                  </div>
-                  <div class="field">
-                    <label for="hocaReplyInput">Öğrenciye Mesaj veya Ödev Yaz</label>
-                    <textarea id="hocaReplyInput" rows="5" placeholder="Seçili öğrenciye mesajınızı veya ödevinizi detaylıca yazın..." required></textarea>
-                  </div>
-                  <button type="submit" class="btn btn-lg" style="background: linear-gradient(135deg, #2eb872, #15803d);">📩 Öğrenciye Mesaj Gönder</button>
-                </form>
-
-                <hr style="border:none; border-top:1px solid var(--border); margin: 20px 0;" />
-
-                <div class="grid-2">
-                  <div class="msg-item">
-                    <strong>📘 Yeni PDF Ekle</strong>
-                    <form id="hocaAddPdfForm" class="form-stack" style="margin-top:10px;">
-                      <input type="text" id="hocaPdfTitle" placeholder="PDF Başlığı" required />
-                      <input type="text" id="hocaPdfUrl" placeholder="PDF Linki" required />
-                      <button type="submit" class="btn">Ekle</button>
-                    </form>
-                  </div>
-                  <div class="msg-item">
-                    <strong>🎬 Yeni Video Ekle</strong>
-                    <form id="hocaAddVideoForm" class="form-stack" style="margin-top:10px;">
-                      <input type="text" id="hocaVideoTitle" placeholder="Video Başlığı" required />
-                      <input type="url" id="hocaVideoUrl" placeholder="YouTube Linki" required />
-                      <button type="submit" class="btn">Ekle</button>
-                    </form>
-                  </div>
-                </div>
-
-                <hr style="border:none; border-top:1px solid var(--border); margin: 20px 0;" />
-
-                <h3 style="font-size:1.2rem;">Ders Arşivi & Geçmiş Mesajlar</h3>
+                <h3>Mesaj & Ödev Arşivi</h3>
                 <div class="timeline-feed" id="hocaFeed"></div>
               </div>
             </div>
 
             <div id="pane-hoca-kur" class="sub-pane">
-              <div class="card ribbon-card ribbon-emerald form-stack">
-                <div id="hocaNoStudentWarn" class="msg-item" style="border-color:var(--warn); background:rgba(245,158,11,0.1);">
-                  <strong>Öğrenci seçilmedi:</strong> Kur, hazırlık, erteleme talepleri veya silme işlemi yapmak için sol listeden bir öğrenci seçin.
-                  <div style="margin-top:12px; max-width:340px;">
+              <div class="card form-stack">
+                <div id="hocaNoStudentWarn" class="msg-item" style="border-color:var(--warn);">
+                  <strong>Öğrenci seçilmedi:</strong> İşlem yapmak için sol listeden bir öğrenci seçin.
+                  <div style="margin-top:10px; max-width:320px;">
                     <select id="hocaQuickSelectDropdown">
                       <option value="">— Öğrenci seçin —</option>
                     </select>
@@ -976,39 +1050,39 @@
                 <div id="hocaStudentToolsCard" style="display:none;" class="form-stack">
                   <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
                     <div>
-                      <h3 id="hocaToolsStudentName" style="font-size:1.3rem;">Öğrenci Yönetimi</h3>
-                      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+                      <h3 id="hocaToolsStudentName" style="font-size:1.25rem;">Öğrenci</h3>
+                      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
                         <span class="status-pill" id="hocaStuPhonePill">Tel: -</span>
                         <span class="status-pill" id="hocaStuReadyPill">Hazırlık: Bekliyor</span>
                       </div>
                     </div>
-                    <button type="button" id="hocaDeleteSelectedStudentBtn" class="btn btn-danger">Öğrenciyi Sil</button>
+                    <button type="button" id="hocaDeleteSelectedStudentBtn" class="btn btn-danger btn-sm">Öğrenciyi Sil</button>
                   </div>
 
                   <div id="hocaDeleteConfirmBox" class="confirm-delete-box" style="display:none;">
-                    <p id="hocaDeleteConfirmText" style="font-size:0.9rem; font-weight:700; color:var(--text); margin-bottom:10px;"></p>
-                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                      <button type="button" id="hocaConfirmDeleteBtn" class="btn btn-danger btn-sm">Evet, Silmeyi Onaylıyorum</button>
+                    <p id="hocaDeleteConfirmText" style="font-size:0.88rem; font-weight:700; margin-bottom:10px;"></p>
+                    <div style="display:flex; gap:8px;">
+                      <button type="button" id="hocaConfirmDeleteBtn" class="btn btn-danger btn-sm">Evet, Sil</button>
                       <button type="button" id="hocaCancelDeleteBtn" class="btn btn-ghost btn-sm">Vazgeç</button>
                     </div>
                   </div>
 
                   <div class="msg-item">
-                    <strong>Sıradaki Ders Hatırlatma Saati</strong>
-                    <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
-                      <input type="text" id="hocaNextLessonInput" placeholder="Örn: Çarşamba 19:00" style="flex:1; min-width:200px;" />
-                      <button type="button" id="hocaSaveNextLessonBtn" class="btn btn-sm">Saati Güncelle</button>
+                    <strong>Sıradaki Ders Saati</strong>
+                    <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+                      <input type="text" id="hocaNextLessonInput" placeholder="Örn: Çarşamba 19:00" style="flex:1; min-width:180px;" />
+                      <button type="button" id="hocaSaveNextLessonBtn" class="btn btn-sm">Kaydet</button>
                     </div>
                   </div>
 
                   <div class="msg-item">
-                    <strong>Öğrenci İptal / Erteleme Talepleri</strong>
-                    <div id="hocaStudentRescheduleList" style="display:grid; gap:10px; margin-top:10px;"></div>
+                    <strong>İptal & Erteleme Talepleri</strong>
+                    <div id="hocaStudentRescheduleList" style="display:grid; gap:8px; margin-top:8px;"></div>
                   </div>
 
                   <div class="msg-item">
-                    <strong>Öğrenci Branş & Kur Paketi Düzenle</strong>
-                    <div class="field-row" style="margin-top:12px;">
+                    <strong>Branş & Kur Paketi</strong>
+                    <div class="field-row" style="margin-top:8px;">
                       <select id="editStuCourseSelect">
                         <option>Bağlama Düzeni</option>
                         <option>Bağlama Bozuk Düzen</option>
@@ -1020,34 +1094,34 @@
                         <option>Konservatuara Hazırlık</option>
                       </select>
                       <div style="display:flex; gap:8px;">
-                        <input type="number" id="editStuPkgInput" min="1" max="24" title="Toplam Kur Ders Sayısı" />
-                        <button type="button" id="saveStuMetaBtn" class="btn">Kaydet</button>
+                        <input type="number" id="editStuPkgInput" min="1" max="24" />
+                        <button type="button" id="saveStuMetaBtn" class="btn btn-sm">Kaydet</button>
                       </div>
                     </div>
                   </div>
 
                   <div class="grid-2">
                     <div class="msg-item">
-                      <strong>Aylık Ders / Kur Sayacı</strong>
-                      <p id="hocaCourseCounterLabel" style="font-size:1.1rem; margin:10px 0; font-weight:700; color:var(--gold);">0 / 4 Ders</p>
+                      <strong>Kur Sayacı</strong>
+                      <p id="hocaCourseCounterLabel" style="font-size:1rem; margin:8px 0; font-weight:700; color:var(--gold);">0 / 4 Ders İşlendi</p>
                       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                        <button type="button" id="hocaIncLessonBtn" class="btn">+1 Ders İşlendi</button>
-                        <button type="button" id="hocaDecLessonBtn" class="btn btn-ghost">-1</button>
-                        <button type="button" id="hocaResetCourseBtn" class="btn btn-ghost" style="width:100%;">Yeni Kura Sıfırla</button>
+                        <button type="button" id="hocaIncLessonBtn" class="btn btn-sm">+1 Ders</button>
+                        <button type="button" id="hocaDecLessonBtn" class="btn btn-ghost btn-sm">-1</button>
+                        <button type="button" id="hocaResetCourseBtn" class="btn btn-ghost btn-sm">Yeni Kur</button>
                       </div>
                     </div>
                     <div class="msg-item">
-                      <strong>Canlı Online Ders Odası</strong>
-                      <input type="url" id="hocaLiveLinkInput" placeholder="https://meet.google.com/..." style="margin-top:10px;" />
-                      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-                        <button type="button" id="hocaActivateLiveBtn" class="btn btn-ok" style="flex:1;">Dersi Başlat</button>
-                        <button type="button" id="hocaCloseLiveBtn" class="btn btn-ghost">Kapat</button>
+                      <strong>Canlı Ders Bağlantısı</strong>
+                      <input type="url" id="hocaLiveLinkInput" placeholder="https://meet.google.com/..." style="margin-top:8px;" />
+                      <div style="display:flex; gap:8px; margin-top:10px;">
+                        <button type="button" id="hocaActivateLiveBtn" class="btn btn-ok btn-sm">Başlat</button>
+                        <button type="button" id="hocaCloseLiveBtn" class="btn btn-ghost btn-sm">Kapat</button>
                       </div>
                     </div>
                   </div>
 
                   <div class="msg-item">
-                    <strong>Gelişim Tablosu Onayı (Tıklayarak Öğrencide Aktif Edin)</strong>
+                    <strong>Gelişim Onayı</strong>
                     <div class="badge-grid" id="hocaBadgesControlGrid"></div>
                   </div>
                 </div>
@@ -1055,14 +1129,13 @@
             </div>
 
             <div id="pane-hoca-takvim" class="sub-pane">
-              <div class="card ribbon-card ribbon-amber form-stack">
-                <h3 style="font-size:1.3rem;">Gelen Ders Paketi Başvuruları</h3>
-                <div class="feed" id="hocaRequestsFeed" style="max-height: 250px;"></div>
+              <div class="card form-stack">
+                <h3>Gelen Başvurular</h3>
+                <div class="timeline-feed" id="hocaRequestsFeed" style="max-height:220px;"></div>
 
                 <hr style="border:none; border-top:1px solid var(--border);" />
 
-                <h3 style="font-size:1.3rem;">Haftalık Ders Saatlerini Yönet</h3>
-                <p style="font-size:0.9rem;">Saate tıklayarak <strong>Müsait / Dolu</strong> yapabilir, yeni saat ekleyebilir veya <strong>×</strong> ile silebilirsiniz:</p>
+                <h3>Haftalık Ders Saatleri</h3>
                 <form id="hocaAddSlotForm" class="field-row">
                   <select id="slotDaySelect">
                     <option>Pazartesi</option>
@@ -1075,20 +1148,20 @@
                   </select>
                   <div style="display:flex; gap:8px;">
                     <input type="time" id="slotTimeInput" value="20:00" required />
-                    <button type="submit" class="btn">Saat Ekle</button>
+                    <button type="submit" class="btn btn-sm">Saat Ekle</button>
                   </div>
                 </form>
-                <div class="schedule-grid" id="hocaScheduleGrid" style="margin-top: 10px;"></div>
+                <div class="schedule-grid" id="hocaScheduleGrid"></div>
               </div>
             </div>
 
             <div id="pane-hoca-ekle" class="sub-pane">
-              <div class="card ribbon-card ribbon-crimson form-stack">
-                <h3 style="font-size:1.4rem;">Yeni Üye Öğrenci Ekle</h3>
+              <div class="card form-stack">
+                <h3>Yeni Öğrenci Kaydı</h3>
                 <form id="hocaAddStudentForm" class="form-stack">
                   <div class="field-row">
-                    <input type="text" id="newStuName" placeholder="Öğrenci Ad Soyad" required />
-                    <input type="tel" id="newStuPhone" placeholder="Telefon Numarası (05XX...)" />
+                    <input type="text" id="newStuName" placeholder="Ad Soyad" required />
+                    <input type="tel" id="newStuPhone" placeholder="Telefon (05XX...)" />
                   </div>
                   <div class="field-row">
                     <input type="text" id="newStuUser" placeholder="Kullanıcı Adı" required />
@@ -1108,23 +1181,23 @@
                       <option>Güzel Sanatlara Hazırlık</option>
                       <option>Konservatuara Hazırlık</option>
                     </select>
-                    <input type="number" id="newStuPkg" min="1" max="24" value="4" title="Kur Ders Sayısı" placeholder="Aylık Ders Sayısı" />
+                    <input type="number" id="newStuPkg" min="1" max="24" value="4" placeholder="Kur Ders Sayısı" />
                   </div>
-                  <button type="submit" class="btn btn-lg">Sisteme Öğrenciyi Ekle</button>
-                  <span id="hocaAddStuStatus" style="font-size:0.9rem; font-weight:700; color:var(--ok); text-align:center;"></span>
+                  <button type="submit" class="btn btn-sm" style="width:fit-content;">Öğrenciyi Ekle</button>
+                  <span id="hocaAddStuStatus" style="font-size:0.86rem; font-weight:700; color:var(--ok);"></span>
                 </form>
 
-                <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
+                <hr style="border:none; border-top:1px solid var(--border);" />
 
-                <h3 style="font-size:1.3rem;">Hoca Giriş Şifresini Değiştir</h3>
-                <div style="display:flex; gap:12px; flex-wrap:wrap;">
-                  <div class="password-wrapper" style="flex:1; min-width:200px;">
-                    <input type="password" id="newHocaPinInput" placeholder="Yeni hoca şifresi" />
+                <h3>Eğitmen Şifresini Güncelle</h3>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; max-width:440px;">
+                  <div class="password-wrapper" style="flex:1;">
+                    <input type="password" id="newHocaPinInput" placeholder="Yeni eğitmen şifresi" />
                     <button type="button" class="eye-btn" onclick="togglePassword('newHocaPinInput')">👁️</button>
                   </div>
-                  <button type="button" id="saveHocaPinBtn" class="btn">Şifreyi Güncelle</button>
+                  <button type="button" id="saveHocaPinBtn" class="btn btn-sm">Kaydet</button>
                 </div>
-                <span id="hocaPinSaveStatus" style="font-size:0.85rem; color:var(--ok); font-weight:700;"></span>
+                <span id="hocaPinSaveStatus" style="font-size:0.84rem; color:var(--ok); font-weight:700;"></span>
               </div>
             </div>
           </div>
@@ -1188,6 +1261,11 @@
       if (input) { input.type = input.type === "password" ? "text" : "password"; }
     };
 
+    window.toggleFaq = function (btn) {
+      const item = btn.closest(".faq-item");
+      if (item) item.classList.toggle("open");
+    };
+
     const WHATSAPP_NUMBER = "905374394992";
     const DEFAULT_HOCA_PIN = "baglama2026";
     const HOCA_PIN_KEY = "dogukan_hoca_pin_v1";
@@ -1219,9 +1297,9 @@
       const orb1 = document.getElementById("ambientOrb1");
       const orb2 = document.getElementById("ambientOrb2");
       const orb3 = document.getElementById("ambientOrb3");
-      if (orb1) orb1.style.transform = `translate3d(${Math.sin(y * 0.002) * 28}px, ${y * 0.12}px, 0)`;
-      if (orb2) orb2.style.transform = `translate3d(${Math.cos(y * 0.002) * -32}px, ${-y * 0.09}px, 0)`;
-      if (orb3) orb3.style.transform = `translate3d(${Math.sin(y * 0.0018) * 24}px, ${-y * 0.07}px, 0)`;
+      if (orb1) orb1.style.transform = `translate3d(${Math.sin(y * 0.002) * 24}px, ${y * 0.1}px, 0)`;
+      if (orb2) orb2.style.transform = `translate3d(${Math.cos(y * 0.002) * -28}px, ${-y * 0.08}px, 0)`;
+      if (orb3) orb3.style.transform = `translate3d(${Math.sin(y * 0.0018) * 20}px, ${-y * 0.06}px, 0)`;
     }, { passive: true });
 
     function applyTheme(theme) {
@@ -1242,7 +1320,7 @@
       applyTheme(current === "dark" ? "light" : "dark");
     });
 
-    window.addEventListener("load", () => { setTimeout(() => { const pre = document.getElementById("preloader"); if (pre) pre.classList.add("hide"); }, 1450); });
+    window.addEventListener("load", () => { setTimeout(() => { const pre = document.getElementById("preloader"); if (pre) pre.classList.add("hide"); }, 1250); });
 
     document.querySelectorAll("[data-stu-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1367,7 +1445,7 @@
       if (!nextPin) return;
       try { localStorage.setItem(HOCA_PIN_KEY, nextPin); } catch (_) {}
       document.getElementById("newHocaPinInput").value = "";
-      document.getElementById("hocaPinSaveStatus").textContent = "Yeni hoca şifresi kaydedildi ✓";
+      document.getElementById("hocaPinSaveStatus").textContent = "Yeni eğitmen şifresi kaydedildi ✓";
       setTimeout(() => { document.getElementById("hocaPinSaveStatus").textContent = ""; }, 2500);
     });
 
@@ -1460,7 +1538,6 @@
       metroTimer = setInterval(playUsulBeat, Math.round(60000 / bpm)); btn.textContent = "Metronomu Durdur"; status.textContent = `Çalıyor: ${bpm} BPM`;
     });
 
-    // Uygulama Mantığı
     function upsertStudent(name, course, phone = "", mode = "", username = "", password = "", pkgTotal = 4) {
       const cleanUser = (username || name).toLowerCase().replace(/[^a-z0-9ğüşıöç]/gi, "");
       const existing = state.students.find((s) => s.name.toLowerCase() === name.toLowerCase() || (s.username && s.username.toLowerCase() === cleanUser));
@@ -1523,7 +1600,6 @@
       saveState(); renderAll(); document.getElementById("practiceSaveStatus").textContent = "Çalışma süresi kaydedildi ✓"; setTimeout(() => { document.getElementById("practiceSaveStatus").textContent = ""; }, 2200);
     });
 
-    // Öğrenci Derse Hazırlık İşaretleme
     document.getElementById("studentReadinessForm").addEventListener("submit", (e) => {
       e.preventDefault();
       if (!currentStudent) return;
@@ -1545,7 +1621,6 @@
       renderAll();
     });
 
-    // Öğrenci İptal / Erteleme Talebi Gönderme
     document.getElementById("studentRescheduleForm").addEventListener("submit", (e) => {
       e.preventDefault();
       if (!currentStudent) return;
@@ -1617,7 +1692,6 @@
       document.getElementById("hocaAddStuStatus").textContent = `${name} başarıyla eklendi ✓`; setTimeout(() => { document.getElementById("hocaAddStuStatus").textContent = ""; }, 3000);
     });
 
-    // Öğrenci Silme - 1. Adım Onay Kutusunu Aç / 2. Adım Onayla
     document.getElementById("hocaDeleteSelectedStudentBtn").addEventListener("click", () => {
       const found = state.students.find((s) => s.name === selectedHocaStudent);
       if (!found) return;
@@ -1747,14 +1821,13 @@
         const stObj = state.students.find((s) => s.id === currentStudent.id || s.name.toLowerCase() === currentStudent.name.toLowerCase()) || currentStudent; currentStudent = stObj;
         document.getElementById("firstLoginSetupCard").style.display = stObj.passwordSetByStudent ? "none" : "block";
         document.getElementById("memberWelcomeTitle").textContent = `${stObj.name} - ${stObj.course}`;
-        document.getElementById("memberCourseInfo").textContent = `Kullanıcı Adınız: ${stObj.username || "-"}`;
+        document.getElementById("memberCourseInfo").textContent = `Kullanıcı Adı: ${stObj.username || "-"}`;
 
-        // Ders Hatırlatma & Hazırlık Alanı
         const nextLessonStr = (stObj.nextLesson || "").trim();
         document.getElementById("stuNextLessonBadge").textContent = nextLessonStr ? `⏰ ${nextLessonStr}` : "Saat Belirlenmedi";
         document.getElementById("stuNextLessonText").textContent = nextLessonStr
-          ? `Sıradaki dersiniz "${nextLessonStr}" olarak planlandı. Derse başlamadan önce hazırlık durumunuzu güncelleyebilirsiniz.`
-          : "Sıradaki ders saatiniz henüz girilmedi. Dilerseniz hazırlık notunuzu şimdiden kaydedebilirsiniz.";
+          ? `Sıradaki dersiniz "${nextLessonStr}" olarak planlandı.`
+          : "Sıradaki ders saatiniz güncellendiğinde burada görünür.";
 
         const readyBadge = document.getElementById("stuReadyStatusBadge");
         const clearReadyBtn = document.getElementById("studentClearReadyBtn");
@@ -1772,7 +1845,6 @@
           readyNoteInp.value = stObj.readyNote || "";
         }
 
-        // Öğrenci İptal / Erteleme Talepleri Listesi
         const stuReqList = Array.isArray(stObj.rescheduleRequests) ? stObj.rescheduleRequests : [];
         document.getElementById("studentRescheduleFeed").innerHTML = stuReqList.length
           ? stuReqList.map((r) => `
@@ -1787,7 +1859,7 @@
                 <div class="msg-body">${escapeHtml(r.reason)}${r.suggestedTime ? `<br><span style="color:var(--gold-light); font-weight:700;">Yeni Saat Önerisi: ${escapeHtml(r.suggestedTime)}</span>` : ""}</div>
               </div>
             `).join("")
-          : `<p style="color:var(--muted); font-size:0.85rem;">Henüz iptal veya erteleme talebi oluşturmadınız.</p>`;
+          : `<p style="color:var(--muted); font-size:0.84rem;">Henüz iptal veya erteleme talebi yok.</p>`;
 
         const pdfList = Array.isArray(stObj.pdfs) ? stObj.pdfs : []; const videoList = Array.isArray(stObj.videos) ? stObj.videos : []; const earnedList = Array.isArray(stObj.badges) ? stObj.badges : [];
         const liveCard = document.getElementById("studentLiveRoomCard");
@@ -1803,7 +1875,7 @@
         const pInput = document.getElementById("studentPracticeInput"); if (document.activeElement !== pInput) { pInput.value = String(mins); }
         document.getElementById("studentPdfDrawer").innerHTML = pdfList.map((p) => `
           <div class="pdf-link-card">
-            <strong style="font-size:1rem; color:var(--gold-light);">📘 ${escapeHtml(p.title)}</strong>
+            <strong style="font-size:0.94rem; color:var(--gold-light);">📘 ${escapeHtml(p.title)}</strong>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">PDF Aç →</a>
               <a href="${escapeHtml(p.url)}" download class="btn btn-ghost btn-sm">İndir ↓</a>
@@ -1812,15 +1884,15 @@
         `).join("");
         document.getElementById("studentVideoDrawer").innerHTML = videoList.length > 0 ? videoList.map((v) => `
           <div class="pdf-link-card">
-            <strong style="font-size:1rem; color:var(--gold-light);">🎬 ${escapeHtml(v.title)}</strong>
+            <strong style="font-size:0.94rem; color:var(--gold-light);">🎬 ${escapeHtml(v.title)}</strong>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="background:var(--danger); color:#fff; border:none;">Videoyu İzle →</a>
             </div>
           </div>
-        `).join("") : `<p style="font-size:0.9rem; color:var(--muted);">Henüz eklenmiş video ders bulunmuyor.</p>`;
+        `).join("") : `<p style="font-size:0.88rem; color:var(--muted);">Henüz eklenmiş video ders bulunmuyor.</p>`;
         document.getElementById("studentBadgesGrid").innerHTML = SKILL_BADGES.map((b) => {
-          const earned = earnedList.includes(b.id); const popCls = earned && justUnlockedBadgeId === b.id ? "badge-just-unlocked" : "";
-          return `<div class="skill-badge ${earned ? "earned" : ""} ${popCls}"><span>${escapeHtml(b.title)}</span><span>${earned ? "✓ Hoca Onayladı" : "Çalışılıyor"}</span></div>`;
+          const earned = earnedList.includes(b.id);
+          return `<div class="skill-badge ${earned ? "earned" : ""}"><span>${escapeHtml(b.title)}</span><span>${earned ? "✓ Onaylandı" : "Çalışılıyor"}</span></div>`;
         }).join("");
       } else { authScreen.style.display = "grid"; memberWorkspace.style.display = "none"; }
 
@@ -1830,15 +1902,15 @@
           <div class="msg-item ${m.sender === "hoca" ? "from-hoca" : "from-ogrenci"}">
             <div class="msg-meta"><strong>${escapeHtml(m.senderName)} • ${escapeHtml(m.cardType || "")}</strong><span class="date-chip">${escapeHtml(m.time)}</span></div>
             <div class="msg-body">${escapeHtml(m.text)}</div>
-            ${m.link ? `<div style="margin-top:8px;"><a href="${escapeHtml(m.link)}" target="_blank" rel="noopener noreferrer" style="color:var(--gold); font-weight:700; font-size:0.9rem;">Bağlantıyı Aç →</a></div>` : ""}
-            ${m.sender === "hoca" ? `<div style="margin-top:12px;"><button type="button" class="btn btn-ghost btn-sm" data-toggle-done="${escapeHtml(m.id)}">${m.completed ? "Tamamlandı ✓" : "Çalıştım / Tamamla"}</button></div>` : ""}
+            ${m.link ? `<div style="margin-top:8px;"><a href="${escapeHtml(m.link)}" target="_blank" rel="noopener noreferrer" style="color:var(--gold); font-weight:700; font-size:0.88rem;">Bağlantıyı Aç →</a></div>` : ""}
+            ${m.sender === "hoca" ? `<div style="margin-top:10px;"><button type="button" class="btn btn-ghost btn-sm" data-toggle-done="${escapeHtml(m.id)}">${m.completed ? "Tamamlandı ✓" : "Çalıştım / Tamamla"}</button></div>` : ""}
           </div>
-        `).join("") : `<p style="color:var(--muted); font-size:0.85rem;">Henüz mesaj veya ödev kaydı bulunmuyor.</p>`;
+        `).join("") : `<p style="color:var(--muted); font-size:0.84rem;">Henüz mesaj veya ödev kaydı bulunmuyor.</p>`;
       studentFeed.querySelectorAll("[data-toggle-done]").forEach((btn) => { btn.addEventListener("click", () => { const item = state.messages.find((x) => x.id === btn.dataset.toggleDone); if (item) { item.completed = !item.completed; item.readByStudent = true; saveState(); renderAll(); } }); });
 
       const sList = document.getElementById("hocaStudentList");
       sList.innerHTML = [
-        `<div class="student-pill ${selectedHocaStudent === "ALL" ? "active" : ""}" data-select-s="ALL"><span>Tüm Öğrenciler (Genel İletişim)</span><span class="status-pill">Tümü</span></div>`,
+        `<div class="student-pill ${selectedHocaStudent === "ALL" ? "active" : ""}" data-select-s="ALL"><span>Tüm Öğrenciler</span><span class="status-pill">Genel</span></div>`,
         ...state.students.map((s) => {
           const d = s.lessonsDone || 0; const t = s.lessonsTotal || 4;
           const stuUnread = state.messages.filter((m) => m.sender === "ogrenci" && !m.readByHoca && m.senderName.toLowerCase() === s.name.toLowerCase()).length;
@@ -1846,8 +1918,8 @@
           return `
             <div class="student-pill ${selectedHocaStudent === s.name ? "active" : ""}" data-select-s="${escapeHtml(s.name)}">
               <div>
-                <strong>${escapeHtml(s.name)} ${stuUnread > 0 ? `<span class="status-pill done" style="margin-left:4px;">${stuUnread} yeni mesaj</span>` : ""} ${pendingReqCount > 0 ? `<span class="status-pill warn" style="margin-left:4px;">${pendingReqCount} talep</span>` : ""}</strong>
-                <span style="display:block; font-size:0.75rem; color:var(--muted); margin-top:2px;">k.adı: ${escapeHtml(s.username)} • şifre: ${escapeHtml(s.password)} ${s.readyForLesson ? "• <strong style='color:var(--ok);'>Derse Hazır ✓</strong>" : ""}</span>
+                <strong>${escapeHtml(s.name)} ${stuUnread > 0 ? `<span class="status-pill done">${stuUnread} mesaj</span>` : ""} ${pendingReqCount > 0 ? `<span class="status-pill warn">${pendingReqCount} talep</span>` : ""}</strong>
+                <span style="display:block; font-size:0.74rem; color:var(--muted); margin-top:2px;">@${escapeHtml(s.username)} • ${escapeHtml(s.course)} ${s.readyForLesson ? "• <strong style='color:var(--ok);'>Hazır ✓</strong>" : ""}</span>
               </div>
               <span class="status-pill ${d >= t ? "done" : ""}">${d}/${t}</span>
             </div>
@@ -1863,7 +1935,7 @@
 
       document.getElementById("selectedStudentTitle").textContent = selectedHocaStudent === "ALL" ? "Tüm Öğrenciler" : selectedHocaStudent;
       const foundStudent = state.students.find((s) => s.name === selectedHocaStudent);
-      document.getElementById("selectedStudentCourse").textContent = foundStudent ? `${foundStudent.course} (${foundStudent.lessonsDone || 0}/${foundStudent.lessonsTotal || 4} Ders)` : "Genel İşlemler";
+      document.getElementById("selectedStudentCourse").textContent = foundStudent ? `${foundStudent.course} (${foundStudent.lessonsDone || 0}/${foundStudent.lessonsTotal || 4})` : "Genel";
 
       const toolsCard = document.getElementById("hocaStudentToolsCard"); const warnBox = document.getElementById("hocaNoStudentWarn"); const badgeControlGrid = document.getElementById("hocaBadgesControlGrid");
       if (foundStudent) {
@@ -1876,14 +1948,14 @@
           readyPill.textContent = foundStudent.readyNote ? `✓ Hazır: ${foundStudent.readyNote}` : "✓ Derse Hazır";
           readyPill.className = "status-pill done";
         } else {
-          readyPill.textContent = "Hazırlık: Henüz İşaretlenmedi";
+          readyPill.textContent = "Hazırlık: Bekleniyor";
           readyPill.className = "status-pill warn";
         }
 
         const confirmBox = document.getElementById("hocaDeleteConfirmBox");
         if (confirmDeleteStudentId === foundStudent.id) {
           confirmBox.style.display = "block";
-          document.getElementById("hocaDeleteConfirmText").textContent = `"${foundStudent.name}" adlı öğrenciyi kalıcı olarak silmek üzeresin. Onaylıyor musun?`;
+          document.getElementById("hocaDeleteConfirmText").textContent = `"${foundStudent.name}" adlı öğrenciyi silmek istediğinize emin misiniz?`;
         } else {
           confirmBox.style.display = "none";
         }
@@ -1906,13 +1978,13 @@
                   </div>
                 </div>
                 <div class="msg-body">${escapeHtml(r.reason)}${r.suggestedTime ? `<br><span style="color:var(--gold-light); font-weight:700;">Önerilen Saat: ${escapeHtml(r.suggestedTime)}</span>` : ""}</div>
-                <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+                <div style="display:flex; gap:8px; margin-top:8px;">
                   <button type="button" class="btn btn-ok btn-sm" data-req-status="Onaylandı" data-req-id="${escapeHtml(r.id)}">Onayla</button>
                   <button type="button" class="btn btn-ghost btn-sm" data-req-status="Reddedildi" data-req-id="${escapeHtml(r.id)}">Reddet</button>
                 </div>
               </div>
             `).join("")
-          : `<p style="color:var(--muted); font-size:0.85rem;">Bu öğrenciye ait iptal veya erteleme talebi yok.</p>`;
+          : `<p style="color:var(--muted); font-size:0.84rem;">İptal veya erteleme talebi yok.</p>`;
 
         hocaReqContainer.querySelectorAll("[data-req-id]").forEach((btn) => {
           btn.addEventListener("click", () => {
@@ -1941,8 +2013,8 @@
         document.getElementById("hocaCourseCounterLabel").textContent = `${d} / ${t} Ders İşlendi`; document.getElementById("hocaLiveLinkInput").value = foundStudent.liveLink || ""; document.getElementById("editStuCourseSelect").value = foundStudent.course || "Bağlama Düzeni"; document.getElementById("editStuPkgInput").value = t;
         if (!Array.isArray(foundStudent.badges)) foundStudent.badges = [];
         badgeControlGrid.innerHTML = SKILL_BADGES.map((b) => {
-          const earned = foundStudent.badges.includes(b.id); const popCls = earned && justUnlockedBadgeId === b.id ? "badge-just-unlocked" : "";
-          return `<div class="skill-badge ${earned ? "earned" : ""} ${popCls}" style="cursor:pointer;" data-hoca-badge="${b.id}"><span>${escapeHtml(b.title)}</span><span>${earned ? "✓ Onaylandı" : "+ Onayla"}</span></div>`;
+          const earned = foundStudent.badges.includes(b.id);
+          return `<div class="skill-badge ${earned ? "earned" : ""}" style="cursor:pointer;" data-hoca-badge="${b.id}"><span>${escapeHtml(b.title)}</span><span>${earned ? "✓ Onaylandı" : "+ Onayla"}</span></div>`;
         }).join("");
         badgeControlGrid.querySelectorAll("[data-hoca-badge]").forEach((el) => { el.addEventListener("click", () => { const bId = el.dataset.hocaBadge; const idx = foundStudent.badges.indexOf(bId); if (idx >= 0) { foundStudent.badges.splice(idx, 1); justUnlockedBadgeId = null; } else { foundStudent.badges.push(bId); justUnlockedBadgeId = bId; setTimeout(() => { justUnlockedBadgeId = null; }, 900); } saveState(); renderAll(); }); });
       } else { warnBox.style.display = "block"; toolsCard.style.display = "none"; }
@@ -1955,15 +2027,15 @@
             <div style="display:flex; align-items:center; gap:8px;"><span class="date-chip">${m.completed ? "Tamamlandı ✓ • " : ""}${escapeHtml(m.time)}</span><button type="button" class="slot-del-btn" title="Kaydı Sil" data-del-msg="${escapeHtml(m.id)}">×</button></div></div>
             <div class="msg-body">${escapeHtml(m.text)}</div>
           </div>
-        `).join("") : `<p style="color:var(--muted); font-size:0.85rem;">Henüz mesaj veya ödev kaydı yok.</p>`;
+        `).join("") : `<p style="color:var(--muted); font-size:0.84rem;">Henüz mesaj veya ödev kaydı yok.</p>`;
       hocaFeed.querySelectorAll("[data-del-msg]").forEach((btn) => { btn.addEventListener("click", () => { state.messages = state.messages.filter((x) => x.id !== btn.dataset.delMsg); saveState(); renderAll(); }); });
 
       const reqFeed = document.getElementById("hocaRequestsFeed");
       reqFeed.innerHTML = state.requests.length ? state.requests.map((r) => `
           <div class="msg-item"><div class="msg-meta"><strong>${escapeHtml(r.studentName)} ${r.phone ? "(" + escapeHtml(r.phone) + ")" : ""} • ${escapeHtml(r.course)}</strong><span class="status-pill ${r.status === "Onaylandı" ? "done" : ""}">${escapeHtml(r.status)}</span></div>
-            <div class="msg-body">${escapeHtml(r.slot)} — ${escapeHtml(r.topic)}</div><div style="margin-top:10px;"><button type="button" class="btn btn-sm" data-approve="${escapeHtml(r.id)}">Öğrenci Kaydını Onayla & Ekle</button></div>
+            <div class="msg-body">${escapeHtml(r.slot)} — ${escapeHtml(r.topic)}</div><div style="margin-top:8px;"><button type="button" class="btn btn-sm" data-approve="${escapeHtml(r.id)}">Kaydı Onayla & Ekle</button></div>
           </div>
-        `).join("") : `<p style="color:var(--muted); font-size:0.85rem;">Henüz başvuru yok.</p>`;
+        `).join("") : `<p style="color:var(--muted); font-size:0.84rem;">Henüz başvuru yok.</p>`;
       reqFeed.querySelectorAll("[data-approve]").forEach((btn) => { btn.addEventListener("click", () => { const item = state.requests.find((x) => x.id === btn.dataset.approve); if (item) { item.status = "Onaylandı"; const stu = upsertStudent(item.studentName, item.course, item.phone || "", item.slot); selectedHocaStudent = stu.name; saveState(); renderAll(); } }); });
     }
 
