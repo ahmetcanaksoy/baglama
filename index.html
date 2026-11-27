@@ -95,58 +95,35 @@
 
     h1, h2, .serif-title { font-family: "Cormorant Garamond", Georgia, serif; }
 
-    /* YENİ SADE BAĞLAMA & TEL TİTREŞİMİ BAŞLANGIÇ ANİMASYONU */
+    /* PROFESYONEL BAĞLAMA ÇALAN OZAN BAŞLANGIÇ ANİMASYONU */
     #preloader {
       position: fixed; inset: 0; z-index: 9999;
-      background: radial-gradient(circle at center, #1b110a 0%, #080504 100%);
+      background: radial-gradient(circle at center, #22150c 0%, #080504 100%);
       color: #f5e6d3;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      transition: opacity 0.48s ease, visibility 0.48s ease;
     }
     #preloader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    .lute-intro-box {
-      position: relative; width: 170px; height: 170px;
-      display: grid; place-items: center;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(212, 148, 76, 0.14), transparent 72%);
+    .ozan-scene { position: relative; width: 205px; height: 205px; display: grid; place-items: center; }
+    .sound-wave-ring {
+      position: absolute; width: 116px; height: 116px; border-radius: 50%;
+      border: 1.5px solid rgba(243, 196, 139, 0.5); box-shadow: 0 0 18px rgba(212, 148, 76, 0.22);
+      opacity: 0; pointer-events: none; animation: waveRipple 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
     }
-    .pulse-ring {
-      position: absolute; inset: 12px; border-radius: 50%;
-      border: 1px solid rgba(243, 196, 139, 0.35);
-      animation: ringPulse 1.8s ease-out infinite;
-    }
-    .pulse-ring.delay { animation-delay: 0.9s; }
-    @keyframes ringPulse {
-      0% { transform: scale(0.84); opacity: 0.85; }
-      100% { transform: scale(1.28); opacity: 0; }
-    }
-    .lute-svg {
-      width: 118px; height: 118px; position: relative; z-index: 2;
-      filter: drop-shadow(0 8px 22px rgba(212, 148, 76, 0.25));
-      animation: gentleFloat 2s ease-in-out infinite;
-    }
-    .string-vibrate {
-      transform-origin: center;
-      animation: stringBuzz 0.14s ease-in-out infinite alternate;
-    }
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
-    }
-    @keyframes stringBuzz {
-      0% { transform: translateX(-0.8px); }
-      100% { transform: translateX(0.8px); }
-    }
-    .intro-brand-text {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.5rem; font-weight: 700; letter-spacing: 0.6px; color: #f3c48b;
-    }
-    .intro-sub-text {
-      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 2.2px;
-      color: #b6a594; margin-top: -10px;
-    }
-    .loader-bar { width: 176px; height: 3px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
-    .loader-bar span { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #9c5d1e, #f3c48b); animation: loadBar 1.25s ease forwards; }
+    .sound-wave-ring.w2 { animation-delay: 0.66s; }
+    .sound-wave-ring.w3 { animation-delay: 1.32s; }
+    @keyframes waveRipple { 0% { transform: scale(0.74); opacity: 0.85; } 100% { transform: scale(1.7); opacity: 0; } }
+    .ozan-svg { width: 172px; height: 172px; position: relative; z-index: 2; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45)); animation: ozanSway 2.1s ease-in-out infinite; }
+    .strum-arm { transform-origin: 96px 118px; animation: tezeneVur 0.28s ease-in-out infinite alternate; }
+    .floating-note { position: absolute; z-index: 3; font-size: 1.25rem; color: #f3c48b; opacity: 0; animation: noteFloat 1.9s ease-out infinite; }
+    .floating-note.n1 { top: 20px; right: 20px; animation-delay: 0s; }
+    .floating-note.n2 { top: 10px; left: 26px; animation-delay: 0.62s; }
+    .floating-note.n3 { top: 48px; right: 6px; animation-delay: 1.2s; }
+    @keyframes tezeneVur { 0% { transform: rotate(-10deg); } 100% { transform: rotate(13deg); } }
+    @keyframes ozanSway { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @keyframes noteFloat { 0% { transform: translateY(10px); opacity: 0; } 40% { opacity: 0.95; } 100% { transform: translateY(-28px); opacity: 0; } }
+    .loader-bar { width: 184px; height: 3.5px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
+    .loader-bar span { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #9c5d1e, #f3c48b); animation: loadBar 1.35s ease forwards; }
     @keyframes loadBar { to { width: 100%; } }
 
     .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 22px; }
@@ -225,6 +202,15 @@
     .lead { color: var(--muted); font-size: 1rem; margin-bottom: 22px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
+    .visitor-highlights {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px;
+    }
+    .visitor-mini-box {
+      padding: 12px 14px; border-radius: 13px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .visitor-mini-box strong { display: block; font-size: 0.86rem; color: var(--gold-light); }
+    .visitor-mini-box span { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
     .portrait-card {
       background: var(--wood-grad); backdrop-filter: blur(16px);
       border: 1px solid var(--border-strong); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow);
@@ -280,7 +266,6 @@
       color: var(--gold-light); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 8px;
     }
 
-    /* METOT KARTI & SSS */
     .method-card {
       display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 22px; align-items: center;
       padding: 24px; border-radius: 18px; background: var(--wood-grad); border: 1px solid var(--border-strong); box-shadow: var(--shadow);
@@ -336,7 +321,6 @@
     .slot-del-btn { background: transparent; border: none; color: var(--muted); font-weight: 800; font-size: 0.78rem; cursor: pointer; padding: 0 3px; line-height: 1; }
     .slot-del-btn:hover { color: var(--danger); }
 
-    /* SADELEŞTİRİLMİŞ PORTAL YAPISI */
     .portal-banner {
       display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
       background: var(--wood-grad); border: 1px solid var(--border-strong); border-radius: 16px; padding: 16px 20px; margin-bottom: 20px;
@@ -444,7 +428,7 @@
     footer { border-top: 1px solid var(--border); padding: 36px 0 54px; color: var(--muted); font-size: 0.88rem; background: var(--header-bg); }
 
     @media (max-width: 980px) {
-      .hero, .portal-grid, .grid-2, .grid-3, .badge-grid, .prep-checklist, .method-card { grid-template-columns: 1fr; }
+      .hero, .portal-grid, .grid-2, .grid-3, .badge-grid, .prep-checklist, .method-card, .visitor-highlights { grid-template-columns: 1fr; }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
       .sub-tab-btn { min-width: 100%; }
     }
@@ -461,35 +445,40 @@
     <div class="ambient-orb orb-3" id="ambientOrb3"></div>
   </div>
 
-  <!-- SADE BAĞLAMA & TİTREŞEN TEL BAŞLANGIÇ ANİMASYONU -->
+  <!-- ÇALAN OZAN BAŞLANGIÇ ANİMASYONU -->
   <div id="preloader">
-    <div class="lute-intro-box">
-      <span class="pulse-ring"></span>
-      <span class="pulse-ring delay"></span>
-      <svg class="lute-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="tekneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#d4944c" />
-            <stop offset="100%" stop-color="#6e380e" />
-          </linearGradient>
-        </defs>
-        <!-- Sap -->
-        <line x1="34" y1="106" x2="112" y2="28" stroke="#f3c48b" stroke-width="5.5" stroke-linecap="round" />
-        <!-- Burgu başı -->
-        <circle cx="114" cy="26" r="5" fill="#d4944c" stroke="#f7f1ea" stroke-width="1.2" />
-        <!-- Tekne gövde -->
-        <ellipse cx="52" cy="88" rx="30" ry="21" transform="rotate(-38 52 88)" fill="url(#tekneGrad)" stroke="#f3c48b" stroke-width="2" />
-        <!-- Kafes / ses deliği -->
-        <circle cx="48" cy="92" r="8" fill="#180e08" stroke="#f3c48b" stroke-width="1.3" />
-        <!-- Titreşen teller -->
-        <g class="string-vibrate">
-          <line x1="27" y1="101" x2="110" y2="25" stroke="#fff7eb" stroke-width="1" opacity="0.9" />
-          <line x1="30" y1="105" x2="113" y2="28" stroke="#f3c48b" stroke-width="1" opacity="0.8" />
+    <div class="ozan-scene">
+      <span class="sound-wave-ring"></span>
+      <span class="sound-wave-ring w2"></span>
+      <span class="sound-wave-ring w3"></span>
+      <span class="floating-note n1">♪</span>
+      <span class="floating-note n2">♫</span>
+      <span class="floating-note n3">♩</span>
+      <svg class="ozan-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="108" r="74" fill="rgba(212, 148, 76, 0.15)" />
+        <path d="M52 178 C52 132, 148 132, 148 178 Z" fill="#3a2314" stroke="#d99b52" stroke-width="2"/>
+        <path d="M78 138 L100 178 L122 138" fill="#efe2d0"/>
+        <circle cx="100" cy="76" r="24" fill="#e5b887"/>
+        <path d="M72 66 C74 46, 126 46, 128 66 Z" fill="#2b1a0f" stroke="#c88a4b" stroke-width="1.5"/>
+        <path d="M68 66 Q100 60 135 68" stroke="#180e08" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <circle cx="91" cy="74" r="2.2" fill="#24150b"/>
+        <circle cx="109" cy="74" r="2.2" fill="#24150b"/>
+        <path d="M82 86 Q100 79 118 86 Q110 94 100 88 Q90 94 82 86 Z" fill="#4a3728"/>
+        <ellipse cx="78" cy="134" rx="28" ry="20" transform="rotate(-18 78 134)" fill="#b86b28" stroke="#f5d1a7" stroke-width="2"/>
+        <ellipse cx="74" cy="135" rx="18" ry="12" transform="rotate(-18 74 135)" fill="#8c4a15"/>
+        <line x1="98" y1="126" x2="174" y2="86" stroke="#d99b52" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="170" cy="82" r="2.5" fill="#f5d1a7"/>
+        <circle cx="176" cy="89" r="2.5" fill="#f5d1a7"/>
+        <line x1="62" y1="140" x2="172" y2="85" stroke="#fff5e6" stroke-width="1.1" opacity="0.85"/>
+        <line x1="64" y1="144" x2="173" y2="88" stroke="#fff5e6" stroke-width="1.1" opacity="0.85"/>
+        <circle cx="145" cy="101" r="7" fill="#e5b887"/>
+        <g class="strum-arm">
+          <path d="M64 112 Q72 126 82 134" stroke="#52321d" stroke-width="11" stroke-linecap="round" fill="none"/>
+          <circle cx="83" cy="135" r="6.5" fill="#e5b887"/>
         </g>
       </svg>
     </div>
-    <div class="intro-brand-text">Doğukan Bozkurt</div>
-    <div class="intro-sub-text">Müzik & Bağlama Akademisi</div>
+    <div style="font-family:'Cormorant Garamond',serif; font-size:1.48rem; font-weight:700; color:#f3c48b;">DOĞUKAN BOZKURT</div>
     <div class="loader-bar"><span></span></div>
   </div>
 
@@ -526,7 +515,7 @@
       <button type="button" id="openMsgFromBannerBtn" class="btn btn-sm">Mesajlara Git →</button>
     </div>
 
-    <!-- VİTRİN BÖLÜMÜ -->
+    <!-- VİTRİN BÖLÜMÜ (ZİYARETÇİ ODAKLI AKIŞ) -->
     <section id="view-vitrin" class="page-view active">
       <div class="hero">
         <div>
@@ -538,8 +527,22 @@
             yüz yüze ve online birebir özel müzik eğitimine devam etmektedir.
           </p>
           <div class="hero-actions">
-            <a href="#basvuru-bolumu" class="btn">Ders Paketi & Başvuru</a>
-            <button class="btn btn-ghost" data-go="ogrenci">Öğrenci Girişi</button>
+            <a href="#basvuru-bolumu" class="btn">Hemen Başvur</a>
+            <a href="#calisma-araclari" class="btn btn-ghost">Akort & Metronom Dene</a>
+          </div>
+          <div class="visitor-highlights">
+            <div class="visitor-mini-box">
+              <strong>Birebir Özel Ders</strong>
+              <span>Yüz yüze veya online seviyeye uygun plan</span>
+            </div>
+            <div class="visitor-mini-box">
+              <strong>Sınav & Akademi</strong>
+              <span>Güzel Sanatlar & Konservatuar hazırlık</span>
+            </div>
+            <div class="visitor-mini-box">
+              <strong>Özel Öğrenci Paneli</strong>
+              <span>PDF metot, ödev takibi ve ders hatırlatma</span>
+            </div>
           </div>
         </div>
 
@@ -572,6 +575,7 @@
         <div class="section-head">
           <span class="tag">Eğitim Branşları</span>
           <h2 class="section-title">Ders Alanları</h2>
+          <p class="section-sub">Temel saz eğitiminden şelpe tekniğine ve yetenek sınavlarına kadar kapsamlı müfredat.</p>
         </div>
         <div class="grid-4">
           <div class="card ribbon-card"><span class="tag">01 • Teori</span><h3>Nota</h3><p>Porte, anahtar, tartım kalıpları ve doğru deşifre okuma.</p></div>
@@ -596,7 +600,7 @@
             <span class="tag">Doğukan Bozkurt Metodu</span>
             <h3 style="font-size: 1.25rem; margin-bottom: 8px;">Bağlama Düzeni Temel & Orta Seviye — Repertuvar & Parmak Etüdü</h3>
             <p style="color: var(--muted); font-size: 0.9rem;">
-              Ders sürecinde takip edilen sistemli etütler, tezene yönleri ve seçkin repertuvar eserlerini içeren eğitim dokümanı. Öğrenciler portal üzerinden tam erişim sağlarken, ders planına dair ön inceleme için doğrudan açabilir veya indirebilirsiniz.
+              Ders sürecinde takip edilen sistemli etütler, tezene yönleri ve seçkin repertuvar eserlerini içeren eğitim dokümanı. Ders yaklaşımını incelemek için metodu açabilir veya indirebilirsiniz.
             </p>
             <div class="method-highlights">
               <span class="method-chip">Temel & Orta Seviye</span>
@@ -613,10 +617,11 @@
         </div>
       </div>
 
-      <div class="section-block">
+      <div id="calisma-araclari" class="section-block">
         <div class="section-head">
-          <span class="tag">Çalışma Araçları</span>
+          <span class="tag">Ücretsiz Çalışma Araçları</span>
           <h2 class="section-title">Mikrofonlu Akort Cihazı & Usul Metronomu</h2>
+          <p class="section-sub">Evde çalışırken bağlamanızı akort edebilir ve Türk halk müziği usulleriyle pratik yapabilirsiniz.</p>
         </div>
         <div class="grid-2">
           <div class="card ribbon-card">
@@ -653,15 +658,6 @@
             </div>
           </div>
         </div>
-      </div>
-
-      <div class="section-block">
-        <div class="section-head">
-          <span class="tag">Ders Programı</span>
-          <h2 class="section-title">Haftalık Müsait Ders Saatleri</h2>
-          <p class="section-sub">Yeşil "Müsait" saatlere tıklayarak başvuru formuna seçebilirsiniz.</p>
-        </div>
-        <div class="schedule-grid" id="publicScheduleGrid"></div>
       </div>
 
       <!-- SIKÇA SORULAN SORULAR (SSS) -->
@@ -711,6 +707,7 @@
         </div>
       </div>
 
+      <!-- DERS PAKETİ BAŞVURUSU -->
       <div id="basvuru-bolumu" class="section-block">
         <div class="section-head">
           <span class="tag">Kayıt & Başvuru</span>
@@ -755,11 +752,21 @@
             </div>
             <div class="field">
               <label for="regNote">Seçtiğiniz Gün / Saat veya Notunuz</label>
-              <textarea id="regNote" rows="2" placeholder="Takvimden seçtiğiniz saat veya notunuz..."></textarea>
+              <textarea id="regNote" rows="2" placeholder="Aşağıdaki haftalık programdan seçtiğiniz saat veya notunuz..."></textarea>
             </div>
             <button type="submit" class="btn btn-lg">WhatsApp ile Ödeme & Kayıt Onayına Geç →</button>
           </form>
         </div>
+      </div>
+
+      <!-- HAFTALIK MÜSAİT DERS SAATLERİ (EN ALTA TAŞINDI) -->
+      <div id="ders-programi-bolumu" class="section-block">
+        <div class="section-head">
+          <span class="tag">Ders Programı</span>
+          <h2 class="section-title">Haftalık Müsait Ders Saatleri</h2>
+          <p class="section-sub">Yeşil "Müsait" saatlere tıklayarak başvuru formuna seçebilirsiniz.</p>
+        </div>
+        <div class="schedule-grid" id="publicScheduleGrid"></div>
       </div>
     </section>
 
@@ -832,7 +839,6 @@
           <a id="studentRenewalWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ok btn-sm">WhatsApp ile Kur Yenile →</a>
         </div>
 
-        <!-- ÖZET SATIRI: KUR & HAFTALIK ÇALIŞMA -->
         <div class="grid-2" style="margin-bottom: 18px;">
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -856,7 +862,6 @@
           </div>
         </div>
 
-        <!-- SADE 3 SEKME: DERS & MATERYAL | MESAJ & TALEP | GELİŞİM & AYAR -->
         <div class="sub-nav">
           <button type="button" class="sub-tab-btn active" data-stu-tab="pane-stu-pdf">📘 Ders & Materyal</button>
           <button type="button" class="sub-tab-btn" data-stu-tab="pane-stu-odev">💬 Mesaj & Ders Talebi</button>
@@ -1053,7 +1058,7 @@
                       <h3 id="hocaToolsStudentName" style="font-size:1.25rem;">Öğrenci</h3>
                       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
                         <span class="status-pill" id="hocaStuPhonePill">Tel: -</span>
-                        <span class="status-pill" id="hocaStuReadyPill">Hazırlık: Bekliyor</span>
+                        <span class="status-pill" id="hocaStuReadyPill">Hazırlık: Bekleniyor</span>
                       </div>
                     </div>
                     <button type="button" id="hocaDeleteSelectedStudentBtn" class="btn btn-danger btn-sm">Öğrenciyi Sil</button>
@@ -1112,7 +1117,7 @@
                     </div>
                     <div class="msg-item">
                       <strong>Canlı Ders Bağlantısı</strong>
-                      <input type="url" id="hocaLiveLinkInput" placeholder="https://meet.google.com/..." style="margin-top:8px;" />
+                      <input type="url" id="hocaLiveLinkInput" placeholder="https://meet.jit.si/DogukanBozkurtDers" style="margin-top:8px;" />
                       <div style="display:flex; gap:8px; margin-top:10px;">
                         <button type="button" id="hocaActivateLiveBtn" class="btn btn-ok btn-sm">Başlat</button>
                         <button type="button" id="hocaCloseLiveBtn" class="btn btn-ghost btn-sm">Kapat</button>
@@ -1320,7 +1325,7 @@
       applyTheme(current === "dark" ? "light" : "dark");
     });
 
-    window.addEventListener("load", () => { setTimeout(() => { const pre = document.getElementById("preloader"); if (pre) pre.classList.add("hide"); }, 1250); });
+    window.addEventListener("load", () => { setTimeout(() => { const pre = document.getElementById("preloader"); if (pre) pre.classList.add("hide"); }, 1350); });
 
     document.querySelectorAll("[data-stu-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1471,7 +1476,6 @@
       else { goView("hoca", true); const hocaOdevTab = document.querySelector('[data-hoca-tab="pane-hoca-odev"]'); if (hocaOdevTab) hocaOdevTab.click(); }
     });
 
-    // Akort Ölçer ve Metronom
     let audioCtx = null; let micStream = null; let analyser = null; let tunerRaf = null;
     function ensureAudioCtx() { const AudioCtx = window.AudioContext || window.webkitAudioContext; if (!AudioCtx) return null; if (!audioCtx) audioCtx = new AudioCtx(); if (audioCtx.state === "suspended") audioCtx.resume(); return audioCtx; }
     const NOTE_NAMES = ["Do (C)", "Do# (C#)", "Re (D)", "Re# (D#)", "Mi (E)", "Fa (F)", "Fa# (F#)", "Sol (G)", "Sol# (G#)", "La (A)", "Sib (Bb)", "Si (B)"];
