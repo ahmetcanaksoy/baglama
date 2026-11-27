@@ -95,7 +95,6 @@
 
     h1, h2, .serif-title { font-family: "Cormorant Garamond", Georgia, serif; }
 
-    /* PROFESYONEL BAĞLAMA ÇALAN OZAN BAŞLANGIÇ ANİMASYONU */
     #preloader {
       position: fixed; inset: 0; z-index: 9999;
       background: radial-gradient(circle at center, #22150c 0%, #080504 100%);
@@ -497,9 +496,9 @@
 
       <div class="nav-controls">
         <div class="portal-switch" role="tablist">
-          <button class="tab-btn active" data-go="vitrin">Ana Sayfa</button>
-          <button class="tab-btn" data-go="ogrenci">Öğrenci <span class="nav-badge-dot" id="stuNavBadge">0</span></button>
-          <button class="tab-btn" data-go="hoca">Eğitmen <span class="nav-badge-dot" id="hocaNavBadge">0</span></button>
+          <button type="button" class="tab-btn active" data-go="vitrin">Ana Sayfa</button>
+          <button type="button" class="tab-btn" data-go="ogrenci">Öğrenci <span class="nav-badge-dot" id="stuNavBadge">0</span></button>
+          <button type="button" class="tab-btn" data-go="hoca">Eğitmen <span class="nav-badge-dot" id="hocaNavBadge">0</span></button>
         </div>
         <button type="button" id="globalThemeBtn" class="theme-toggle-btn"><span id="themeIcon">☀️</span><span id="themeLabel">Açık Tema</span></button>
       </div>
@@ -515,7 +514,7 @@
       <button type="button" id="openMsgFromBannerBtn" class="btn btn-sm">Mesajlara Git →</button>
     </div>
 
-    <!-- VİTRİN BÖLÜMÜ (ZİYARETÇİ ODAKLI AKIŞ) -->
+    <!-- VİTRİN BÖLÜMÜ -->
     <section id="view-vitrin" class="page-view active">
       <div class="hero">
         <div>
@@ -589,7 +588,6 @@
         </div>
       </div>
 
-      <!-- METOT TANITIM KARTI -->
       <div class="section-block">
         <div class="section-head">
           <span class="tag">Eğitim Kaynağı</span>
@@ -660,7 +658,6 @@
         </div>
       </div>
 
-      <!-- SIKÇA SORULAN SORULAR (SSS) -->
       <div class="section-block">
         <div class="section-head">
           <span class="tag">Bilgilendirme</span>
@@ -707,7 +704,6 @@
         </div>
       </div>
 
-      <!-- DERS PAKETİ BAŞVURUSU -->
       <div id="basvuru-bolumu" class="section-block">
         <div class="section-head">
           <span class="tag">Kayıt & Başvuru</span>
@@ -759,7 +755,6 @@
         </div>
       </div>
 
-      <!-- HAFTALIK MÜSAİT DERS SAATLERİ (EN ALTA TAŞINDI) -->
       <div id="ders-programi-bolumu" class="section-block">
         <div class="section-head">
           <span class="tag">Ders Programı</span>
@@ -770,7 +765,7 @@
       </div>
     </section>
 
-    <!-- SADELEŞTİRİLMİŞ ÖĞRENCİ PANELİ -->
+    <!-- ÖĞRENCİ PANELİ -->
     <section id="view-ogrenci" class="page-view">
       <div id="studentAuthScreen" class="card ribbon-card form-stack" style="max-width: 420px; margin: 24px auto;">
         <span class="tag" style="width:fit-content;">Öğrenci Portalı</span>
@@ -951,7 +946,7 @@
       </div>
     </section>
 
-    <!-- SADELEŞTİRİLMİŞ EĞİTMEN PANELİ -->
+    <!-- EĞİTMEN PANELİ -->
     <section id="view-hoca" class="page-view">
       <div id="hocaLockBox" class="card ribbon-card form-stack" style="max-width: 400px; margin: 24px auto;">
         <span class="tag" style="width:fit-content;">Eğitmen Girişi</span>
@@ -1240,37 +1235,6 @@
       appId: "1:928618708791:web:f08e7e63d200d42b1324b2"
     };
 
-    let portalRef = null;
-    try {
-      const app = initializeApp(firebaseConfig);
-      const db = getDatabase(app);
-      portalRef = ref(db, 'dogukanPortalData');
-
-      onValue(portalRef, (snapshot) => {
-        const data = snapshot.val();
-        if (data) {
-          state = data;
-          ensureMethodPdfForAllStudents(state);
-          if (authPersist.studentId) {
-            currentStudent = state.students.find(s => s.id === authPersist.studentId) || null;
-          }
-          renderAll();
-        }
-      });
-    } catch (e) {
-      console.warn("Firebase ayarlanmadı veya hata oluştu. Sistem yerel depolama ile çalışıyor.");
-    }
-
-    window.togglePassword = function (inputId) {
-      const input = document.getElementById(inputId);
-      if (input) { input.type = input.type === "password" ? "text" : "password"; }
-    };
-
-    window.toggleFaq = function (btn) {
-      const item = btn.closest(".faq-item");
-      if (item) item.classList.toggle("open");
-    };
-
     const WHATSAPP_NUMBER = "905374394992";
     const DEFAULT_HOCA_PIN = "baglama2026";
     const HOCA_PIN_KEY = "dogukan_hoca_pin_v1";
@@ -1280,77 +1244,13 @@
     const MAIN_METHOD_PDF_TITLE = "Bağlama Düzeni Temel & Orta Seviye - Repertuvar & Parmak Etüdü PDF";
     const MAIN_METHOD_PDF_URL = "./dogukanbaglamametodu.pdf";
 
-    function getHocaPin() { try { return localStorage.getItem(HOCA_PIN_KEY) || DEFAULT_HOCA_PIN; } catch (_) { return DEFAULT_HOCA_PIN; } }
-    function readAuthPersist() {
-      try {
-        const raw = localStorage.getItem(AUTH_PERSIST_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return { view: typeof parsed.view === "string" ? parsed.view : "vitrin", hocaLoggedIn: Boolean(parsed.hocaLoggedIn), studentId: parsed.studentId || null };
-        }
-      } catch (_) {}
-      return { view: "vitrin", hocaLoggedIn: false, studentId: null };
-    }
-    function writeAuthPersist(data) {
-      try { localStorage.setItem(AUTH_PERSIST_KEY, JSON.stringify({ view: data.view || "vitrin", hocaLoggedIn: Boolean(data.hocaLoggedIn), studentId: data.studentId || null })); } catch (_) {}
-    }
-
-    let authPersist = readAuthPersist();
-
-    window.addEventListener("scroll", () => {
-      const y = window.scrollY || 0;
-      const orb1 = document.getElementById("ambientOrb1");
-      const orb2 = document.getElementById("ambientOrb2");
-      const orb3 = document.getElementById("ambientOrb3");
-      if (orb1) orb1.style.transform = `translate3d(${Math.sin(y * 0.002) * 24}px, ${y * 0.1}px, 0)`;
-      if (orb2) orb2.style.transform = `translate3d(${Math.cos(y * 0.002) * -28}px, ${-y * 0.08}px, 0)`;
-      if (orb3) orb3.style.transform = `translate3d(${Math.sin(y * 0.0018) * 20}px, ${-y * 0.06}px, 0)`;
-    }, { passive: true });
-
-    function applyTheme(theme) {
-      document.documentElement.setAttribute("data-theme", theme);
-      document.getElementById("themeIcon").textContent = theme === "dark" ? "☀️" : "🌙";
-      document.getElementById("themeLabel").textContent = theme === "dark" ? "Açık Tema" : "Koyu Tema";
-      try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
-    }
-
-    (function initTheme() {
-      let saved = "dark";
-      try { saved = localStorage.getItem(THEME_KEY) || "dark"; } catch (_) {}
-      applyTheme(saved);
-    })();
-
-    document.getElementById("globalThemeBtn").addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-      applyTheme(current === "dark" ? "light" : "dark");
-    });
-
-    window.addEventListener("load", () => { setTimeout(() => { const pre = document.getElementById("preloader"); if (pre) pre.classList.add("hide"); }, 1350); });
-
-    document.querySelectorAll("[data-stu-tab]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-stu-tab]").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll("#studentMemberWorkspace .sub-pane").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        const targetPane = document.getElementById(btn.dataset.stuTab);
-        targetPane.classList.remove("active"); void targetPane.offsetWidth; targetPane.classList.add("active");
-      });
-    });
-
-    document.querySelectorAll("[data-hoca-tab]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-hoca-tab]").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll("#hocaWorkspace .sub-pane").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        const targetPane = document.getElementById(btn.dataset.hocaTab);
-        targetPane.classList.remove("active"); void targetPane.offsetWidth; targetPane.classList.add("active");
-      });
-    });
-
     const SKILL_BADGES = [
-      { id: "b_mizrap", title: "Temel Mızrap & Tutuş" }, { id: "b_nota", title: "Nota & Bona Okuma" },
-      { id: "b_baglama", title: "Bağlama Düzeni Geçişleri" }, { id: "b_bozuk", title: "Bozuk Düzen Tavrı" },
-      { id: "b_selpe", title: "Şelpe Teknik Hakimiyeti" }, { id: "b_sinav", title: "Solfej & Sınav Hazırlık" }
+      { id: "b_mizrap", title: "Temel Mızrap & Tutuş" },
+      { id: "b_nota", title: "Nota & Bona Okuma" },
+      { id: "b_baglama", title: "Bağlama Düzeni Geçişleri" },
+      { id: "b_bozuk", title: "Bozuk Düzen Tavrı" },
+      { id: "b_selpe", title: "Şelpe Teknik Hakimiyeti" },
+      { id: "b_sinav", title: "Solfej & Sınav Hazırlık" }
     ];
 
     const DEFAULT_SCHEDULE = [
@@ -1393,17 +1293,14 @@
       schedule: structuredClone(DEFAULT_SCHEDULE)
     };
 
-    let state = loadState();
-    let currentStudent = authPersist.studentId ? (state.students.find((s) => s.id === authPersist.studentId) || null) : null;
-    let hocaLoggedIn = Boolean(authPersist.hocaLoggedIn);
-    let selectedHocaStudent = "ALL";
-    let justUnlockedBadgeId = null;
-    let confirmDeleteStudentId = null;
-
-    function persistAuthState() {
-      const activeView = document.querySelector(".page-view.active")?.id?.replace("view-", "") || "vitrin";
-      authPersist = { view: activeView, hocaLoggedIn: Boolean(hocaLoggedIn), studentId: currentStudent ? currentStudent.id : null };
-      writeAuthPersist(authPersist);
+    function normalizeState(rawObj) {
+      const base = rawObj && typeof rawObj === "object" ? rawObj : structuredClone(defaultState);
+      if (!Array.isArray(base.students)) base.students = structuredClone(defaultState.students);
+      if (!Array.isArray(base.messages)) base.messages = [];
+      if (!Array.isArray(base.requests)) base.requests = [];
+      if (!Array.isArray(base.schedule)) base.schedule = structuredClone(DEFAULT_SCHEDULE);
+      ensureMethodPdfForAllStudents(base);
+      return base;
     }
 
     function ensureMethodPdfForAllStudents(stObj) {
@@ -1412,149 +1309,403 @@
         if (!Array.isArray(stu.pdfs)) stu.pdfs = [];
         if (!Array.isArray(stu.videos)) stu.videos = [];
         if (!Array.isArray(stu.rescheduleRequests)) stu.rescheduleRequests = [];
+        if (!Array.isArray(stu.badges)) stu.badges = [];
         if (typeof stu.nextLesson !== "string") stu.nextLesson = "";
         if (typeof stu.readyForLesson !== "boolean") stu.readyForLesson = false;
         if (typeof stu.readyNote !== "string") stu.readyNote = "";
-        const hasMethod = stu.pdfs.some((p) => p.url === MAIN_METHOD_PDF_URL || p.id === "p_main_method");
+        if (typeof stu.lessonsDone !== "number") stu.lessonsDone = 0;
+        if (typeof stu.lessonsTotal !== "number" || stu.lessonsTotal < 1) stu.lessonsTotal = 4;
+        if (typeof stu.practiceMins !== "number") stu.practiceMins = 0;
+        const hasMethod = stu.pdfs.some((p) => p && (p.url === MAIN_METHOD_PDF_URL || p.id === "p_main_method"));
         if (!hasMethod) stu.pdfs.unshift({ id: "p_main_method", title: MAIN_METHOD_PDF_TITLE, url: MAIN_METHOD_PDF_URL });
       });
     }
+
+    function getHocaPin() {
+      try { return localStorage.getItem(HOCA_PIN_KEY) || DEFAULT_HOCA_PIN; } catch (_) { return DEFAULT_HOCA_PIN; }
+    }
+
+    function readAuthPersist() {
+      try {
+        const raw = localStorage.getItem(AUTH_PERSIST_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            view: typeof parsed.view === "string" ? parsed.view : "vitrin",
+            hocaLoggedIn: Boolean(parsed.hocaLoggedIn),
+            studentId: parsed.studentId || null
+          };
+        }
+      } catch (_) {}
+      return { view: "vitrin", hocaLoggedIn: false, studentId: null };
+    }
+
+    function writeAuthPersist(data) {
+      try {
+        localStorage.setItem(AUTH_PERSIST_KEY, JSON.stringify({
+          view: data.view || "vitrin",
+          hocaLoggedIn: Boolean(data.hocaLoggedIn),
+          studentId: data.studentId || null
+        }));
+      } catch (_) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return normalizeState(JSON.parse(raw));
+      } catch (_) {}
+      return normalizeState(structuredClone(defaultState));
+    }
+
+    let authPersist = readAuthPersist();
+    let state = loadState();
+    let currentStudent = authPersist.studentId ? (state.students.find((s) => s.id === authPersist.studentId) || null) : null;
+    let hocaLoggedIn = Boolean(authPersist.hocaLoggedIn);
+    let selectedHocaStudent = "ALL";
+    let confirmDeleteStudentId = null;
+    let portalRef = null;
+
+    function getActiveStudentRecord() {
+      if (!currentStudent) return null;
+      const found = state.students.find((s) => s.id === currentStudent.id || (s.username && currentStudent.username && s.username.toLowerCase() === currentStudent.username.toLowerCase()));
+      currentStudent = found || null;
+      return currentStudent;
+    }
+
+    function getSelectedHocaStudentRecord() {
+      if (!selectedHocaStudent || selectedHocaStudent === "ALL") return null;
+      return state.students.find((s) => s.name === selectedHocaStudent) || null;
+    }
+
+    function saveState() {
+      normalizeState(state);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      if (portalRef) {
+        set(portalRef, state).catch((err) => console.error("Firebase kayıt hatası:", err));
+      }
+    }
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app);
+      portalRef = ref(db, "dogukanPortalData");
+      onValue(portalRef, (snapshot) => {
+        const data = snapshot.val();
+        if (data) {
+          state = normalizeState(data);
+          if (authPersist.studentId) {
+            currentStudent = state.students.find((s) => s.id === authPersist.studentId) || null;
+          }
+          if (selectedHocaStudent !== "ALL" && !state.students.some((s) => s.name === selectedHocaStudent)) {
+            selectedHocaStudent = "ALL";
+          }
+          renderAll();
+        }
+      });
+    } catch (e) {
+      console.warn("Firebase bağlantısı kurulamadı, yerel kayıt kullanılıyor.");
+    }
+
+    window.togglePassword = function (inputId) {
+      const input = document.getElementById(inputId);
+      if (input) input.type = input.type === "password" ? "text" : "password";
+    };
+
+    window.toggleFaq = function (btn) {
+      const item = btn.closest(".faq-item");
+      if (item) item.classList.toggle("open");
+    };
+
+    window.handlePhotoError = function (img) {
+      if (!img.dataset.retried) { img.dataset.retried = "1"; img.src = "./do%C4%9Fukan.jpg.jpeg"; return; }
+      img.style.display = "none";
+      document.getElementById("instructorFallback").classList.add("active");
+    };
+
+    window.handleLogoError = function (img) {
+      const steps = ["./logo.jpg.jpeg", "./logo.png", "./LOGO.JPG"];
+      const idx = parseInt(img.dataset.retryIndex || "0", 10);
+      if (idx < steps.length) { img.dataset.retryIndex = String(idx + 1); img.src = steps[idx]; return; }
+      img.style.display = "none";
+      document.getElementById("brandLogoFallback").style.display = "inline";
+    };
+
+    function persistAuthState() {
+      const activeView = document.querySelector(".page-view.active")?.id?.replace("view-", "") || "vitrin";
+      authPersist = {
+        view: activeView,
+        hocaLoggedIn: Boolean(hocaLoggedIn),
+        studentId: currentStudent ? currentStudent.id : null
+      };
+      writeAuthPersist(authPersist);
+    }
+
+    function goView(viewName, scrollTop = true) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.go === viewName));
+      document.querySelectorAll(".page-view").forEach((v) => v.classList.toggle("active", v.id === "view-" + viewName));
+      persistAuthState();
+      if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
+      renderAll();
+    }
+
+    document.querySelectorAll("[data-go]").forEach((el) => {
+      el.addEventListener("click", () => goView(el.dataset.go, true));
+    });
+
+    document.getElementById("openMsgFromBannerBtn").addEventListener("click", () => {
+      if (getActiveStudentRecord()) {
+        goView("ogrenci", true);
+        const tab = document.querySelector('[data-stu-tab="pane-stu-odev"]');
+        if (tab) tab.click();
+      } else {
+        goView("hoca", true);
+        const tab = document.querySelector('[data-hoca-tab="pane-hoca-odev"]');
+        if (tab) tab.click();
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY || 0;
+      const orb1 = document.getElementById("ambientOrb1");
+      const orb2 = document.getElementById("ambientOrb2");
+      const orb3 = document.getElementById("ambientOrb3");
+      if (orb1) orb1.style.transform = `translate3d(${Math.sin(y * 0.002) * 24}px, ${y * 0.1}px, 0)`;
+      if (orb2) orb2.style.transform = `translate3d(${Math.cos(y * 0.002) * -28}px, ${-y * 0.08}px, 0)`;
+      if (orb3) orb3.style.transform = `translate3d(${Math.sin(y * 0.0018) * 20}px, ${-y * 0.06}px, 0)`;
+    }, { passive: true });
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("themeIcon").textContent = theme === "dark" ? "☀️" : "🌙";
+      document.getElementById("themeLabel").textContent = theme === "dark" ? "Açık Tema" : "Koyu Tema";
+      try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+    }
+
+    (function initTheme() {
+      let saved = "dark";
+      try { saved = localStorage.getItem(THEME_KEY) || "dark"; } catch (_) {}
+      applyTheme(saved);
+    })();
+
+    document.getElementById("globalThemeBtn").addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        const pre = document.getElementById("preloader");
+        if (pre) pre.classList.add("hide");
+      }, 1350);
+    });
+
+    document.querySelectorAll("[data-stu-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-stu-tab]").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("#studentMemberWorkspace .sub-pane").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        const targetPane = document.getElementById(btn.dataset.stuTab);
+        if (targetPane) targetPane.classList.add("active");
+      });
+    });
+
+    document.querySelectorAll("[data-hoca-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-hoca-tab]").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("#hocaWorkspace .sub-pane").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        const targetPane = document.getElementById(btn.dataset.hocaTab);
+        if (targetPane) targetPane.classList.add("active");
+      });
+    });
 
     function nowDateTimeStr() {
       const now = new Date();
       return `${now.toLocaleDateString("tr-TR", { day: "2-digit", month: "short", year: "numeric" })} • ${now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })}`;
     }
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (!Array.isArray(parsed.schedule)) parsed.schedule = structuredClone(DEFAULT_SCHEDULE);
-          if (!Array.isArray(parsed.messages)) parsed.messages = [];
-          ensureMethodPdfForAllStudents(parsed);
-          return parsed;
-        }
-      } catch (_) {}
-      return structuredClone(defaultState);
-    }
-
-    function saveState() {
-      ensureMethodPdfForAllStudents(state);
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
-      if (portalRef) set(portalRef, state).catch(err => console.error("Firebase kayıt hatası:", err));
-    }
-
-    document.getElementById("saveHocaPinBtn").addEventListener("click", () => {
-      const nextPin = document.getElementById("newHocaPinInput").value.trim();
-      if (!nextPin) return;
-      try { localStorage.setItem(HOCA_PIN_KEY, nextPin); } catch (_) {}
-      document.getElementById("newHocaPinInput").value = "";
-      document.getElementById("hocaPinSaveStatus").textContent = "Yeni eğitmen şifresi kaydedildi ✓";
-      setTimeout(() => { document.getElementById("hocaPinSaveStatus").textContent = ""; }, 2500);
-    });
-
-    window.handlePhotoError = function (img) {
-      if (!img.dataset.retried) { img.dataset.retried = "1"; img.src = "./do%C4%9Fukan.jpg.jpeg"; return; }
-      img.style.display = "none"; document.getElementById("instructorFallback").classList.add("active");
-    };
-    window.handleLogoError = function (img) {
-      const steps = ["./logo.jpg.jpeg", "./logo.png", "./LOGO.JPG"];
-      const idx = parseInt(img.dataset.retryIndex || "0", 10);
-      if (idx < steps.length) { img.dataset.retryIndex = String(idx + 1); img.src = steps[idx]; return; }
-      img.style.display = "none"; document.getElementById("brandLogoFallback").style.display = "inline";
-    };
-
-    function goView(viewName, scrollTop = true) {
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.go === viewName));
-      document.querySelectorAll(".page-view").forEach((v) => v.classList.toggle("active", v.id === "view-" + viewName));
-      persistAuthState(); if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" }); renderAll();
-    }
-    document.querySelectorAll("[data-go]").forEach((el) => { el.addEventListener("click", () => goView(el.dataset.go, true)); });
-    document.getElementById("openMsgFromBannerBtn").addEventListener("click", () => {
-      if (currentStudent) { goView("ogrenci", true); const odevTab = document.querySelector('[data-stu-tab="pane-stu-odev"]'); if (odevTab) odevTab.click(); }
-      else { goView("hoca", true); const hocaOdevTab = document.querySelector('[data-hoca-tab="pane-hoca-odev"]'); if (hocaOdevTab) hocaOdevTab.click(); }
-    });
-
-    let audioCtx = null; let micStream = null; let analyser = null; let tunerRaf = null;
-    function ensureAudioCtx() { const AudioCtx = window.AudioContext || window.webkitAudioContext; if (!AudioCtx) return null; if (!audioCtx) audioCtx = new AudioCtx(); if (audioCtx.state === "suspended") audioCtx.resume(); return audioCtx; }
+    // Akort ve Metronom
+    let audioCtx = null;
+    let micStream = null;
+    let analyser = null;
+    let tunerRaf = null;
     const NOTE_NAMES = ["Do (C)", "Do# (C#)", "Re (D)", "Re# (D#)", "Mi (E)", "Fa (F)", "Fa# (F#)", "Sol (G)", "Sol# (G#)", "La (A)", "Sib (Bb)", "Si (B)"];
+
+    function ensureAudioCtx() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!audioCtx) audioCtx = new AudioCtx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
     function autoCorrelate(buf, sampleRate) {
-      let size = buf.length; let rms = 0;
+      let size = buf.length;
+      let rms = 0;
       for (let i = 0; i < size; i++) rms += buf[i] * buf[i];
       rms = Math.sqrt(rms / size);
       if (rms < 0.015) return -1;
       let r1 = 0, r2 = size - 1, thres = 0.2;
       for (let i = 0; i < size / 2; i++) if (Math.abs(buf[i]) < thres) { r1 = i; break; }
       for (let i = 1; i < size / 2; i++) if (Math.abs(buf[size - i]) < thres) { r2 = size - i; break; }
-      buf = buf.slice(r1, r2); size = buf.length;
+      buf = buf.slice(r1, r2);
+      size = buf.length;
       const c = new Array(size).fill(0);
       for (let i = 0; i < size; i++) for (let j = 0; j < size - i; j++) c[i] += buf[j] * buf[j + i];
-      let d = 0; while (c[d] > c[d + 1]) d++;
+      let d = 0;
+      while (c[d] > c[d + 1]) d++;
       let maxval = -1, maxpos = -1;
       for (let i = d; i < size; i++) if (c[i] > maxval) { maxval = c[i]; maxpos = i; }
       return sampleRate / maxpos;
     }
+
     function updatePitch() {
       if (!analyser) return;
-      const buf = new Float32Array(2048); analyser.getFloatTimeDomainData(buf); const ac = autoCorrelate(buf, audioCtx.sampleRate);
+      const buf = new Float32Array(2048);
+      analyser.getFloatTimeDomainData(buf);
+      const ac = autoCorrelate(buf, audioCtx.sampleRate);
       if (ac !== -1 && ac > 65 && ac < 1000) {
-        const noteNum = 12 * (Math.log(ac / 440) / Math.log(2)) + 69; const rounded = Math.round(noteNum); const cents = Math.floor((noteNum - rounded) * 100); const noteName = NOTE_NAMES[rounded % 12];
+        const noteNum = 12 * (Math.log(ac / 440) / Math.log(2)) + 69;
+        const rounded = Math.round(noteNum);
+        const cents = Math.floor((noteNum - rounded) * 100);
+        const noteName = NOTE_NAMES[rounded % 12];
         document.getElementById("liveTunerNote").textContent = noteName;
         const statusText = Math.abs(cents) <= 6 ? "Tam Akort ✓" : (cents < 0 ? "Pes (Sık)" : "Tiz (Gevşet)");
         document.getElementById("liveTunerFreq").textContent = `${ac.toFixed(1)} Hz • ${statusText}`;
-        const clamped = Math.max(-45, Math.min(45, cents)); document.getElementById("liveTunerNeedle").style.left = `calc(${50 + clamped}% - 9px)`;
+        const clamped = Math.max(-45, Math.min(45, cents));
+        document.getElementById("liveTunerNeedle").style.left = `calc(${50 + clamped}% - 9px)`;
       }
       tunerRaf = requestAnimationFrame(updatePitch);
     }
+
     document.getElementById("micTunerBtn").addEventListener("click", async () => {
       const btn = document.getElementById("micTunerBtn");
       if (micStream) {
-        cancelAnimationFrame(tunerRaf); micStream.getTracks().forEach((t) => t.stop()); micStream = null; analyser = null;
-        btn.textContent = "Mikrofonu Başlat"; document.getElementById("liveTunerNote").textContent = "--"; document.getElementById("liveTunerFreq").textContent = "Mikrofon kapalı"; return;
+        cancelAnimationFrame(tunerRaf);
+        micStream.getTracks().forEach((t) => t.stop());
+        micStream = null;
+        analyser = null;
+        btn.textContent = "Mikrofonu Başlat";
+        document.getElementById("liveTunerNote").textContent = "--";
+        document.getElementById("liveTunerFreq").textContent = "Mikrofon kapalı";
+        return;
       }
       try {
-        const ctx = ensureAudioCtx(); micStream = await navigator.mediaDevices.getUserMedia({ audio: true }); const source = ctx.createMediaStreamSource(micStream); analyser = ctx.createAnalyser();
-        analyser.fftSize = 2048; source.connect(analyser); btn.textContent = "Mikrofonu Kapat"; document.getElementById("liveTunerFreq").textContent = "Teli tınlatın..."; updatePitch();
-      } catch (_) { document.getElementById("liveTunerFreq").textContent = "Mikrofon izni verilmedi."; }
-    });
-    const USUL_PATTERNS = { "4": ["Düm", "Tek", "Tek", "Tek"], "5": ["Düm", "Tek", "Düm", "Tek", "Tek"], "7": ["Düm", "Tek", "Düm", "Tek", "Düm", "Tek", "Tek"], "9": ["Düm", "Tek", "Düm", "Tek", "Düm", "Tek", "Düm", "Tek", "Tek"] };
-    let metroTimer = null; let currentBeatIdx = 0;
-    function renderUsulBeats() {
-      const key = document.getElementById("usulSelect").value; const pattern = USUL_PATTERNS[key] || USUL_PATTERNS["4"];
-      document.getElementById("usulBeatsRow").innerHTML = pattern.map((label, i) => `<div class="beat-dot" id="beat-dot-${i}">${i + 1}. ${label}</div>`).join("");
-    }
-    document.getElementById("usulSelect").addEventListener("change", () => { currentBeatIdx = 0; renderUsulBeats(); });
-    function playUsulBeat() {
-      const ctx = ensureAudioCtx(); if (!ctx) return;
-      const key = document.getElementById("usulSelect").value; const pattern = USUL_PATTERNS[key] || USUL_PATTERNS["4"]; const beatType = pattern[currentBeatIdx % pattern.length];
-      document.querySelectorAll(".beat-dot").forEach((el) => el.classList.remove("active-dum", "active-tek"));
-      const activeEl = document.getElementById(`beat-dot-${currentBeatIdx % pattern.length}`); if (activeEl) { void activeEl.offsetWidth; activeEl.classList.add(beatType === "Düm" ? "active-dum" : "active-tek"); }
-      const osc = ctx.createOscillator(); const gain = ctx.createGain(); osc.type = "triangle"; osc.frequency.value = beatType === "Düm" ? 500 : 860;
-      gain.gain.setValueAtTime(beatType === "Düm" ? 0.2 : 0.11, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.07);
-      osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.075);
-      currentBeatIdx = (currentBeatIdx + 1) % pattern.length;
-    }
-    document.getElementById("metronomeToggleBtn").addEventListener("click", () => {
-      const btn = document.getElementById("metronomeToggleBtn"); const status = document.getElementById("metronomeStatus");
-      if (metroTimer) { clearInterval(metroTimer); metroTimer = null; btn.textContent = "Metronomu Başlat"; status.textContent = "Durduruldu"; document.querySelectorAll(".beat-dot").forEach((el) => el.classList.remove("active-dum", "active-tek")); return; }
-      currentBeatIdx = 0; const bpm = Math.min(220, Math.max(40, parseInt(document.getElementById("bpmInput").value, 10) || 92)); playUsulBeat();
-      metroTimer = setInterval(playUsulBeat, Math.round(60000 / bpm)); btn.textContent = "Metronomu Durdur"; status.textContent = `Çalıyor: ${bpm} BPM`;
+        const ctx = ensureAudioCtx();
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const source = ctx.createMediaStreamSource(micStream);
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 2048;
+        source.connect(analyser);
+        btn.textContent = "Mikrofonu Kapat";
+        document.getElementById("liveTunerFreq").textContent = "Teli tınlatın...";
+        updatePitch();
+      } catch (_) {
+        document.getElementById("liveTunerFreq").textContent = "Mikrofon izni verilmedi.";
+      }
     });
 
+    const USUL_PATTERNS = {
+      "4": ["Düm", "Tek", "Tek", "Tek"],
+      "5": ["Düm", "Tek", "Düm", "Tek", "Tek"],
+      "7": ["Düm", "Tek", "Düm", "Tek", "Düm", "Tek", "Tek"],
+      "9": ["Düm", "Tek", "Düm", "Tek", "Düm", "Tek", "Düm", "Tek", "Tek"]
+    };
+    let metroTimer = null;
+    let currentBeatIdx = 0;
+
+    function renderUsulBeats() {
+      const key = document.getElementById("usulSelect").value;
+      const pattern = USUL_PATTERNS[key] || USUL_PATTERNS["4"];
+      document.getElementById("usulBeatsRow").innerHTML = pattern.map((label, i) => `<div class="beat-dot" id="beat-dot-${i}">${i + 1}. ${label}</div>`).join("");
+    }
+
+    document.getElementById("usulSelect").addEventListener("change", () => {
+      currentBeatIdx = 0;
+      renderUsulBeats();
+    });
+
+    function playUsulBeat() {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const key = document.getElementById("usulSelect").value;
+      const pattern = USUL_PATTERNS[key] || USUL_PATTERNS["4"];
+      const beatType = pattern[currentBeatIdx % pattern.length];
+      document.querySelectorAll(".beat-dot").forEach((el) => el.classList.remove("active-dum", "active-tek"));
+      const activeEl = document.getElementById(`beat-dot-${currentBeatIdx % pattern.length}`);
+      if (activeEl) {
+        void activeEl.offsetWidth;
+        activeEl.classList.add(beatType === "Düm" ? "active-dum" : "active-tek");
+      }
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = beatType === "Düm" ? 500 : 860;
+      gain.gain.setValueAtTime(beatType === "Düm" ? 0.2 : 0.11, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.07);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.075);
+      currentBeatIdx = (currentBeatIdx + 1) % pattern.length;
+    }
+
+    document.getElementById("metronomeToggleBtn").addEventListener("click", () => {
+      const btn = document.getElementById("metronomeToggleBtn");
+      const status = document.getElementById("metronomeStatus");
+      if (metroTimer) {
+        clearInterval(metroTimer);
+        metroTimer = null;
+        btn.textContent = "Metronomu Başlat";
+        status.textContent = "Durduruldu";
+        document.querySelectorAll(".beat-dot").forEach((el) => el.classList.remove("active-dum", "active-tek"));
+        return;
+      }
+      currentBeatIdx = 0;
+      const bpm = Math.min(220, Math.max(40, parseInt(document.getElementById("bpmInput").value, 10) || 92));
+      playUsulBeat();
+      metroTimer = setInterval(playUsulBeat, Math.round(60000 / bpm));
+      btn.textContent = "Metronomu Durdur";
+      status.textContent = `Çalıyor: ${bpm} BPM`;
+    });
+
+    // Öğrenci ve Eğitmen İşlemleri
     function upsertStudent(name, course, phone = "", mode = "", username = "", password = "", pkgTotal = 4) {
       const cleanUser = (username || name).toLowerCase().replace(/[^a-z0-9ğüşıöç]/gi, "");
       const existing = state.students.find((s) => s.name.toLowerCase() === name.toLowerCase() || (s.username && s.username.toLowerCase() === cleanUser));
       if (existing) {
-        existing.course = course || existing.course; if (phone) existing.phone = phone; if (mode) existing.mode = mode; if (username) existing.username = cleanUser; if (password) existing.password = password; return existing;
+        existing.course = course || existing.course;
+        if (phone) existing.phone = phone;
+        if (mode) existing.mode = mode;
+        if (username) existing.username = cleanUser;
+        if (password) existing.password = password;
+        return existing;
       }
       const created = {
-        id: "s_" + Date.now(), name, username: cleanUser, password: password || String(Math.floor(1000 + Math.random() * 9000)),
-        passwordSetByStudent: false, course, phone, mode, nextLesson: "", readyForLesson: false, readyNote: "",
-        rescheduleRequests: [], practiceMins: 0, lessonsDone: 0, lessonsTotal: pkgTotal || 4,
-        liveLink: "", liveActive: false, pdfs: [{ id: "p_main_method", title: MAIN_METHOD_PDF_TITLE, url: MAIN_METHOD_PDF_URL }], videos: [], badges: []
+        id: "s_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        name,
+        username: cleanUser,
+        password: password || String(Math.floor(1000 + Math.random() * 9000)),
+        passwordSetByStudent: false,
+        course,
+        phone,
+        mode,
+        nextLesson: "",
+        readyForLesson: false,
+        readyNote: "",
+        rescheduleRequests: [],
+        practiceMins: 0,
+        lessonsDone: 0,
+        lessonsTotal: pkgTotal || 4,
+        liveLink: "",
+        liveActive: false,
+        pdfs: [{ id: "p_main_method", title: MAIN_METHOD_PDF_TITLE, url: MAIN_METHOD_PDF_URL }],
+        videos: [],
+        badges: []
       };
-      state.students.push(created); return created;
+      state.students.push(created);
+      return created;
     }
 
     function executeDeleteStudent(stuId) {
@@ -1564,71 +1715,121 @@
       if (selectedHocaStudent === target.name) selectedHocaStudent = "ALL";
       if (currentStudent && currentStudent.id === stuId) currentStudent = null;
       confirmDeleteStudentId = null;
-      saveState(); persistAuthState(); renderAll();
+      saveState();
+      persistAuthState();
+      renderAll();
     }
 
     document.getElementById("quickRegisterForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = document.getElementById("regName").value.trim(); const phone = document.getElementById("regPhone").value.trim(); const course = document.getElementById("regCourse").value; const mode = document.getElementById("regMode").value; const note = document.getElementById("regNote").value.trim();
-      state.requests.unshift({ id: "r_" + Date.now(), studentName: name, phone, course, slot: mode, topic: note || course, status: "Onay Bekliyor", time: nowDateTimeStr() });
-      saveState(); renderAll();
+      const name = document.getElementById("regName").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      const course = document.getElementById("regCourse").value;
+      const mode = document.getElementById("regMode").value;
+      const note = document.getElementById("regNote").value.trim();
+      if (!name || !phone) return;
+      state.requests.unshift({
+        id: "r_" + Date.now(),
+        studentName: name,
+        phone,
+        course,
+        slot: mode,
+        topic: note || course,
+        status: "Onay Bekliyor",
+        time: nowDateTimeStr()
+      });
+      saveState();
+      renderAll();
       const waMsg = `Merhaba Doğukan Bozkurt Hocam, ders paketi kaydı ve ödeme bilgisi için başvuruyorum.\n\nAd Soyad: ${name}\nTelefon: ${phone}\nDers Alanı: ${course}\nPaket: ${mode}\nNot: ${note || "-"}`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`, "_blank", "noopener,noreferrer");
     });
 
     document.getElementById("memberLoginForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const userInp = document.getElementById("loginUser").value.trim().toLowerCase(); const passInp = document.getElementById("loginPass").value.trim();
+      const userInp = document.getElementById("loginUser").value.trim().toLowerCase();
+      const passInp = document.getElementById("loginPass").value.trim();
       const found = state.students.find((s) => (s.username && s.username.toLowerCase() === userInp) || s.name.toLowerCase() === userInp);
-      if (!found || String(found.password || "1234") !== passInp) { document.getElementById("memberLoginError").textContent = "Kullanıcı adı veya şifre hatalı."; return; }
-      currentStudent = found; document.getElementById("memberLoginError").textContent = ""; persistAuthState(); renderAll();
+      if (!found || String(found.password || "1234") !== passInp) {
+        document.getElementById("memberLoginError").textContent = "Kullanıcı adı veya şifre hatalı.";
+        return;
+      }
+      currentStudent = found;
+      document.getElementById("memberLoginError").textContent = "";
+      persistAuthState();
+      renderAll();
     });
 
     document.getElementById("firstSetPassBtn").addEventListener("click", () => {
-      if (!currentStudent) return; const newPass = document.getElementById("firstSetPassInput").value.trim(); if (!newPass) return;
-      const st = state.students.find((s) => s.id === currentStudent.id) || currentStudent; st.password = newPass; st.passwordSetByStudent = true; currentStudent = st; document.getElementById("firstSetPassInput").value = "";
-      saveState(); renderAll(); document.getElementById("studentPassStatus").textContent = "Yeni şifreniz ayarlandı ✓"; setTimeout(() => { document.getElementById("studentPassStatus").textContent = ""; }, 2500);
+      const st = getActiveStudentRecord();
+      if (!st) return;
+      const newPass = document.getElementById("firstSetPassInput").value.trim();
+      if (!newPass) return;
+      st.password = newPass;
+      st.passwordSetByStudent = true;
+      document.getElementById("firstSetPassInput").value = "";
+      saveState();
+      renderAll();
+      document.getElementById("studentPassStatus").textContent = "Yeni şifreniz ayarlandı ✓";
+      setTimeout(() => { document.getElementById("studentPassStatus").textContent = ""; }, 2500);
     });
 
     document.getElementById("studentChangePassBtn").addEventListener("click", () => {
-      if (!currentStudent) return; const newPass = document.getElementById("studentChangePassInput").value.trim(); if (!newPass) return;
-      const st = state.students.find((s) => s.id === currentStudent.id) || currentStudent; st.password = newPass; st.passwordSetByStudent = true; currentStudent = st; document.getElementById("studentChangePassInput").value = "";
-      saveState(); renderAll(); document.getElementById("studentPassStatus").textContent = "Şifreniz güncellendi ✓"; setTimeout(() => { document.getElementById("studentPassStatus").textContent = ""; }, 2500);
+      const st = getActiveStudentRecord();
+      if (!st) return;
+      const newPass = document.getElementById("studentChangePassInput").value.trim();
+      if (!newPass) return;
+      st.password = newPass;
+      st.passwordSetByStudent = true;
+      document.getElementById("studentChangePassInput").value = "";
+      saveState();
+      renderAll();
+      document.getElementById("studentPassStatus").textContent = "Şifreniz güncellendi ✓";
+      setTimeout(() => { document.getElementById("studentPassStatus").textContent = ""; }, 2500);
     });
 
-    document.getElementById("studentLogoutBtn").addEventListener("click", () => { currentStudent = null; document.getElementById("loginUser").value = ""; document.getElementById("loginPass").value = ""; persistAuthState(); renderAll(); });
+    document.getElementById("studentLogoutBtn").addEventListener("click", () => {
+      currentStudent = null;
+      document.getElementById("loginUser").value = "";
+      document.getElementById("loginPass").value = "";
+      persistAuthState();
+      renderAll();
+    });
 
     document.getElementById("savePracticeMinsBtn").addEventListener("click", () => {
-      if (!currentStudent) return; const rawVal = parseInt(document.getElementById("studentPracticeInput").value, 10); if (Number.isNaN(rawVal) || rawVal < 0) return;
-      const st = state.students.find((s) => s.id === currentStudent.id) || currentStudent; st.practiceMins = rawVal; currentStudent = st;
-      saveState(); renderAll(); document.getElementById("practiceSaveStatus").textContent = "Çalışma süresi kaydedildi ✓"; setTimeout(() => { document.getElementById("practiceSaveStatus").textContent = ""; }, 2200);
+      const st = getActiveStudentRecord();
+      if (!st) return;
+      const rawVal = parseInt(document.getElementById("studentPracticeInput").value, 10);
+      if (Number.isNaN(rawVal) || rawVal < 0) return;
+      st.practiceMins = rawVal;
+      saveState();
+      renderAll();
+      document.getElementById("practiceSaveStatus").textContent = "Çalışma süresi kaydedildi ✓";
+      setTimeout(() => { document.getElementById("practiceSaveStatus").textContent = ""; }, 2200);
     });
 
     document.getElementById("studentReadinessForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!currentStudent) return;
-      const st = state.students.find((s) => s.id === currentStudent.id) || currentStudent;
+      const st = getActiveStudentRecord();
+      if (!st) return;
       st.readyForLesson = true;
       st.readyNote = document.getElementById("studentReadyNoteInput").value.trim();
-      currentStudent = st;
       saveState();
       renderAll();
     });
 
     document.getElementById("studentClearReadyBtn").addEventListener("click", () => {
-      if (!currentStudent) return;
-      const st = state.students.find((s) => s.id === currentStudent.id) || currentStudent;
+      const st = getActiveStudentRecord();
+      if (!st) return;
       st.readyForLesson = false;
       st.readyNote = "";
-      currentStudent = st;
       saveState();
       renderAll();
     });
 
     document.getElementById("studentRescheduleForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!currentStudent) return;
-      const st = state.students.find((s) => s.id === currentStudent.id) || currentStudent;
+      const st = getActiveStudentRecord();
+      if (!st) return;
       if (!Array.isArray(st.rescheduleRequests)) st.rescheduleRequests = [];
       const reqType = document.getElementById("rescheduleTypeInput").value;
       const suggested = document.getElementById("rescheduleSuggestedInput").value.trim();
@@ -1659,7 +1860,6 @@
         readByStudent: true
       });
 
-      currentStudent = st;
       document.getElementById("rescheduleSuggestedInput").value = "";
       document.getElementById("rescheduleReasonInput").value = "";
       saveState();
@@ -1667,51 +1867,110 @@
     });
 
     document.getElementById("rescheduleWaBtn").addEventListener("click", () => {
-      if (!currentStudent) return;
+      const st = getActiveStudentRecord();
+      if (!st) return;
       const reqType = document.getElementById("rescheduleTypeInput").value;
       const suggested = document.getElementById("rescheduleSuggestedInput").value.trim();
       const reason = document.getElementById("rescheduleReasonInput").value.trim();
-      const msg = `Merhaba Doğukan Hocam, ben ${currentStudent.name}. ${reqType} bildirmek istiyorum.\nÖnerilen Saat: ${suggested || "-"}\nSebep: ${reason || "-"}`;
+      const msg = `Merhaba Doğukan Hocam, ben ${st.name}. ${reqType} bildirmek istiyorum.\nÖnerilen Saat: ${suggested || "-"}\nSebep: ${reason || "-"}`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     });
 
     document.getElementById("studentMsgForm").addEventListener("submit", (e) => {
-      e.preventDefault(); if (!currentStudent) return; const text = document.getElementById("studentMsgInput").value.trim(); if (!text) return;
-      state.messages.unshift({ id: "m_" + Date.now(), sender: "ogrenci", senderName: currentStudent.name, targetStudent: currentStudent.name, course: currentStudent.course, cardType: "Öğrenci Mesajı", link: "", text, time: nowDateTimeStr(), completed: false, readByHoca: false, readByStudent: true });
-      document.getElementById("studentMsgInput").value = ""; saveState(); renderAll();
+      e.preventDefault();
+      const st = getActiveStudentRecord();
+      if (!st) return;
+      const text = document.getElementById("studentMsgInput").value.trim();
+      if (!text) return;
+      state.messages.unshift({
+        id: "m_" + Date.now(),
+        sender: "ogrenci",
+        senderName: st.name,
+        targetStudent: st.name,
+        course: st.course,
+        cardType: "Öğrenci Mesajı",
+        link: "",
+        text,
+        time: nowDateTimeStr(),
+        completed: false,
+        readByHoca: false,
+        readByStudent: true
+      });
+      document.getElementById("studentMsgInput").value = "";
+      saveState();
+      renderAll();
     });
 
     document.getElementById("hocaPinForm").addEventListener("submit", (e) => {
-      e.preventDefault(); const pin = document.getElementById("hocaPinInput").value.trim();
-      if (pin === getHocaPin()) { hocaLoggedIn = true; document.getElementById("hocaLockBox").style.display = "none"; document.getElementById("hocaWorkspace").style.display = "block"; document.getElementById("hocaPinError").textContent = ""; persistAuthState(); renderAll(); }
-      else { document.getElementById("hocaPinError").textContent = "Hatalı eğitmen şifresi."; }
+      e.preventDefault();
+      const pin = document.getElementById("hocaPinInput").value.trim();
+      if (pin === getHocaPin()) {
+        hocaLoggedIn = true;
+        document.getElementById("hocaPinError").textContent = "";
+        persistAuthState();
+        renderAll();
+      } else {
+        document.getElementById("hocaPinError").textContent = "Hatalı eğitmen şifresi.";
+      }
     });
 
-    document.getElementById("hocaLogoutBtn").addEventListener("click", () => { hocaLoggedIn = false; confirmDeleteStudentId = null; document.getElementById("hocaPinInput").value = ""; document.getElementById("hocaWorkspace").style.display = "none"; document.getElementById("hocaLockBox").style.display = "grid"; persistAuthState(); renderAll(); });
+    document.getElementById("hocaLogoutBtn").addEventListener("click", () => {
+      hocaLoggedIn = false;
+      confirmDeleteStudentId = null;
+      document.getElementById("hocaPinInput").value = "";
+      persistAuthState();
+      renderAll();
+    });
 
     document.getElementById("hocaAddStudentForm").addEventListener("submit", (e) => {
-      e.preventDefault(); const name = document.getElementById("newStuName").value.trim(); const phone = document.getElementById("newStuPhone").value.trim(); const username = document.getElementById("newStuUser").value.trim(); const password = document.getElementById("newStuPass").value.trim(); const course = document.getElementById("newStuCourse").value; const pkg = parseInt(document.getElementById("newStuPkg").value, 10) || 4;
-      const created = upsertStudent(name, course, phone, "Aylık Paket", username, password, pkg); selectedHocaStudent = created.name; confirmDeleteStudentId = null; saveState(); renderAll();
-      document.getElementById("newStuName").value = ""; document.getElementById("newStuPhone").value = ""; document.getElementById("newStuUser").value = ""; document.getElementById("newStuPass").value = "";
-      document.getElementById("hocaAddStuStatus").textContent = `${name} başarıyla eklendi ✓`; setTimeout(() => { document.getElementById("hocaAddStuStatus").textContent = ""; }, 3000);
+      e.preventDefault();
+      const name = document.getElementById("newStuName").value.trim();
+      const phone = document.getElementById("newStuPhone").value.trim();
+      const username = document.getElementById("newStuUser").value.trim();
+      const password = document.getElementById("newStuPass").value.trim();
+      const course = document.getElementById("newStuCourse").value;
+      const pkg = parseInt(document.getElementById("newStuPkg").value, 10) || 4;
+      if (!name || !username || !password) return;
+      const created = upsertStudent(name, course, phone, "Aylık Paket", username, password, pkg);
+      selectedHocaStudent = created.name;
+      confirmDeleteStudentId = null;
+      saveState();
+      renderAll();
+      document.getElementById("newStuName").value = "";
+      document.getElementById("newStuPhone").value = "";
+      document.getElementById("newStuUser").value = "";
+      document.getElementById("newStuPass").value = "";
+      document.getElementById("hocaAddStuStatus").textContent = `${name} başarıyla eklendi ✓`;
+      setTimeout(() => { document.getElementById("hocaAddStuStatus").textContent = ""; }, 3000);
+    });
+
+    document.getElementById("saveHocaPinBtn").addEventListener("click", () => {
+      const nextPin = document.getElementById("newHocaPinInput").value.trim();
+      if (!nextPin) return;
+      try { localStorage.setItem(HOCA_PIN_KEY, nextPin); } catch (_) {}
+      document.getElementById("newHocaPinInput").value = "";
+      document.getElementById("hocaPinSaveStatus").textContent = "Yeni eğitmen şifresi kaydedildi ✓";
+      setTimeout(() => { document.getElementById("hocaPinSaveStatus").textContent = ""; }, 2500);
     });
 
     document.getElementById("hocaDeleteSelectedStudentBtn").addEventListener("click", () => {
-      const found = state.students.find((s) => s.name === selectedHocaStudent);
+      const found = getSelectedHocaStudentRecord();
       if (!found) return;
       confirmDeleteStudentId = found.id;
       renderAll();
     });
+
     document.getElementById("hocaCancelDeleteBtn").addEventListener("click", () => {
       confirmDeleteStudentId = null;
       renderAll();
     });
+
     document.getElementById("hocaConfirmDeleteBtn").addEventListener("click", () => {
       if (confirmDeleteStudentId) executeDeleteStudent(confirmDeleteStudentId);
     });
 
     document.getElementById("hocaSaveNextLessonBtn").addEventListener("click", () => {
-      const stu = state.students.find((s) => s.name === selectedHocaStudent);
+      const stu = getSelectedHocaStudentRecord();
       if (!stu) return;
       stu.nextLesson = document.getElementById("hocaNextLessonInput").value.trim();
       saveState();
@@ -1719,54 +1978,152 @@
     });
 
     document.getElementById("hocaQuickSelectDropdown").addEventListener("change", (e) => {
-      if (!e.target.value) return;
-      selectedHocaStudent = e.target.value;
+      selectedHocaStudent = e.target.value || "ALL";
       confirmDeleteStudentId = null;
       renderAll();
     });
 
     document.getElementById("saveStuMetaBtn").addEventListener("click", () => {
-      const stu = state.students.find((s) => s.name === selectedHocaStudent); if (!stu) return;
-      stu.course = document.getElementById("editStuCourseSelect").value; stu.lessonsTotal = Math.max(1, parseInt(document.getElementById("editStuPkgInput").value, 10) || 4);
-      if ((stu.lessonsDone || 0) > stu.lessonsTotal) stu.lessonsDone = stu.lessonsTotal; saveState(); renderAll();
+      const stu = getSelectedHocaStudentRecord();
+      if (!stu) return;
+      stu.course = document.getElementById("editStuCourseSelect").value;
+      stu.lessonsTotal = Math.max(1, parseInt(document.getElementById("editStuPkgInput").value, 10) || 4);
+      if ((stu.lessonsDone || 0) > stu.lessonsTotal) stu.lessonsDone = stu.lessonsTotal;
+      saveState();
+      renderAll();
     });
 
     document.getElementById("hocaAddPdfForm").addEventListener("submit", (e) => {
-      e.preventDefault(); const title = document.getElementById("hocaPdfTitle").value.trim(); const url = document.getElementById("hocaPdfUrl").value.trim(); if (!title || !url) return;
+      e.preventDefault();
+      const title = document.getElementById("hocaPdfTitle").value.trim();
+      const url = document.getElementById("hocaPdfUrl").value.trim();
+      if (!title || !url) return;
       const targets = selectedHocaStudent === "ALL" ? state.students : state.students.filter((s) => s.name === selectedHocaStudent);
-      targets.forEach((stu) => { if (!Array.isArray(stu.pdfs)) stu.pdfs = []; stu.pdfs.push({ id: "pdf_" + Date.now() + Math.random(), title, url }); });
-      document.getElementById("hocaPdfTitle").value = ""; document.getElementById("hocaPdfUrl").value = ""; saveState(); renderAll();
+      targets.forEach((stu) => {
+        if (!Array.isArray(stu.pdfs)) stu.pdfs = [];
+        stu.pdfs.push({ id: "pdf_" + Date.now() + "_" + Math.random(), title, url });
+      });
+      document.getElementById("hocaPdfTitle").value = "";
+      document.getElementById("hocaPdfUrl").value = "";
+      saveState();
+      renderAll();
     });
 
     document.getElementById("hocaAddVideoForm").addEventListener("submit", (e) => {
-      e.preventDefault(); const title = document.getElementById("hocaVideoTitle").value.trim(); const url = document.getElementById("hocaVideoUrl").value.trim(); if (!title || !url) return;
+      e.preventDefault();
+      const title = document.getElementById("hocaVideoTitle").value.trim();
+      const url = document.getElementById("hocaVideoUrl").value.trim();
+      if (!title || !url) return;
       const targets = selectedHocaStudent === "ALL" ? state.students : state.students.filter((s) => s.name === selectedHocaStudent);
-      targets.forEach((stu) => { if (!Array.isArray(stu.videos)) stu.videos = []; stu.videos.push({ id: "vid_" + Date.now() + Math.random(), title, url }); });
-      document.getElementById("hocaVideoTitle").value = ""; document.getElementById("hocaVideoUrl").value = ""; saveState(); renderAll();
+      targets.forEach((stu) => {
+        if (!Array.isArray(stu.videos)) stu.videos = [];
+        stu.videos.push({ id: "vid_" + Date.now() + "_" + Math.random(), title, url });
+      });
+      document.getElementById("hocaVideoTitle").value = "";
+      document.getElementById("hocaVideoUrl").value = "";
+      saveState();
+      renderAll();
     });
 
     document.getElementById("hocaReplyForm").addEventListener("submit", (e) => {
-      e.preventDefault(); const text = document.getElementById("hocaReplyInput").value.trim(); const cardType = document.getElementById("hocaCardType").value; const link = document.getElementById("hocaResourceLink").value.trim(); if (!text) return;
-      const found = state.students.find((s) => s.name === selectedHocaStudent);
-      state.messages.unshift({ id: "m_" + Date.now(), sender: "hoca", senderName: "Doğukan Bozkurt", targetStudent: selectedHocaStudent, course: found ? found.course : "Genel", cardType, link, text, time: nowDateTimeStr(), completed: false, readByHoca: true, readByStudent: false });
-      document.getElementById("hocaReplyInput").value = ""; document.getElementById("hocaResourceLink").value = ""; saveState(); renderAll();
+      e.preventDefault();
+      const text = document.getElementById("hocaReplyInput").value.trim();
+      const cardType = document.getElementById("hocaCardType").value;
+      const link = document.getElementById("hocaResourceLink").value.trim();
+      if (!text) return;
+      const found = getSelectedHocaStudentRecord();
+      state.messages.unshift({
+        id: "m_" + Date.now(),
+        sender: "hoca",
+        senderName: "Doğukan Bozkurt",
+        targetStudent: selectedHocaStudent,
+        course: found ? found.course : "Genel",
+        cardType,
+        link,
+        text,
+        time: nowDateTimeStr(),
+        completed: false,
+        readByHoca: true,
+        readByStudent: false
+      });
+      document.getElementById("hocaReplyInput").value = "";
+      document.getElementById("hocaResourceLink").value = "";
+      saveState();
+      renderAll();
     });
 
     document.getElementById("hocaAddSlotForm").addEventListener("submit", (e) => {
-      e.preventDefault(); const dayName = document.getElementById("slotDaySelect").value; const timeVal = document.getElementById("slotTimeInput").value.trim(); if (!timeVal) return;
-      const dayObj = state.schedule.find((d) => d.day === dayName); if (!dayObj) return;
-      if (!dayObj.slots.some((s) => s.time === timeVal)) { dayObj.slots.push({ time: timeVal, busy: false }); dayObj.slots.sort((a, b) => a.time.localeCompare(b.time)); saveState(); renderSchedules(); }
+      e.preventDefault();
+      const dayName = document.getElementById("slotDaySelect").value;
+      const timeVal = document.getElementById("slotTimeInput").value.trim();
+      if (!timeVal) return;
+      const dayObj = state.schedule.find((d) => d.day === dayName);
+      if (!dayObj) return;
+      if (!dayObj.slots.some((s) => s.time === timeVal)) {
+        dayObj.slots.push({ time: timeVal, busy: false });
+        dayObj.slots.sort((a, b) => a.time.localeCompare(b.time));
+        saveState();
+        renderSchedules();
+      }
     });
 
-    document.getElementById("hocaIncLessonBtn").addEventListener("click", () => { const stu = state.students.find((s) => s.name === selectedHocaStudent); if (!stu) return; stu.lessonsTotal = stu.lessonsTotal || 4; stu.lessonsDone = Math.min(stu.lessonsTotal, (stu.lessonsDone || 0) + 1); saveState(); renderAll(); });
-    document.getElementById("hocaDecLessonBtn").addEventListener("click", () => { const stu = state.students.find((s) => s.name === selectedHocaStudent); if (!stu) return; stu.lessonsDone = Math.max(0, (stu.lessonsDone || 0) - 1); saveState(); renderAll(); });
-    document.getElementById("hocaResetCourseBtn").addEventListener("click", () => { const stu = state.students.find((s) => s.name === selectedHocaStudent); if (!stu) return; stu.lessonsDone = 0; saveState(); renderAll(); });
-    document.getElementById("hocaActivateLiveBtn").addEventListener("click", () => { const stu = state.students.find((s) => s.name === selectedHocaStudent); if (!stu) return; const url = document.getElementById("hocaLiveLinkInput").value.trim(); if (!url) return; stu.liveLink = url; stu.liveActive = true; saveState(); renderAll(); });
-    document.getElementById("hocaCloseLiveBtn").addEventListener("click", () => { const stu = state.students.find((s) => s.name === selectedHocaStudent); if (!stu) return; stu.liveActive = false; saveState(); renderAll(); });
-    document.getElementById("exportDataBtn").addEventListener("click", () => { const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = "dogukan-bozkurt-yedek.json"; a.click(); URL.revokeObjectURL(url); });
+    document.getElementById("hocaIncLessonBtn").addEventListener("click", () => {
+      const stu = getSelectedHocaStudentRecord();
+      if (!stu) return;
+      stu.lessonsTotal = stu.lessonsTotal || 4;
+      stu.lessonsDone = Math.min(stu.lessonsTotal, (stu.lessonsDone || 0) + 1);
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("hocaDecLessonBtn").addEventListener("click", () => {
+      const stu = getSelectedHocaStudentRecord();
+      if (!stu) return;
+      stu.lessonsDone = Math.max(0, (stu.lessonsDone || 0) - 1);
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("hocaResetCourseBtn").addEventListener("click", () => {
+      const stu = getSelectedHocaStudentRecord();
+      if (!stu) return;
+      stu.lessonsDone = 0;
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("hocaActivateLiveBtn").addEventListener("click", () => {
+      const stu = getSelectedHocaStudentRecord();
+      if (!stu) return;
+      const url = document.getElementById("hocaLiveLinkInput").value.trim();
+      if (!url) return;
+      stu.liveLink = url;
+      stu.liveActive = true;
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("hocaCloseLiveBtn").addEventListener("click", () => {
+      const stu = getSelectedHocaStudentRecord();
+      if (!stu) return;
+      stu.liveActive = false;
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("exportDataBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "dogukan-bozkurt-yedek.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
 
     function renderSchedules() {
-      const pubGrid = document.getElementById("publicScheduleGrid"); const hocaGrid = document.getElementById("hocaScheduleGrid");
+      const pubGrid = document.getElementById("publicScheduleGrid");
+      const hocaGrid = document.getElementById("hocaScheduleGrid");
       pubGrid.innerHTML = state.schedule.map((d) => `
         <div class="day-col">
           <h4>${escapeHtml(d.day)}</h4>
@@ -1777,7 +2134,14 @@
           `).join("")}
         </div>
       `).join("");
-      pubGrid.querySelectorAll("[data-pick-slot]").forEach((el) => { el.addEventListener("click", () => { if (el.dataset.busy === "1") return; document.getElementById("regNote").value = `Talep edilen ders saati: ${el.dataset.pickSlot}`; document.getElementById("basvuru-bolumu").scrollIntoView({ behavior: "smooth" }); }); });
+
+      pubGrid.querySelectorAll("[data-pick-slot]").forEach((el) => {
+        el.addEventListener("click", () => {
+          if (el.dataset.busy === "1") return;
+          document.getElementById("regNote").value = `Talep edilen ders saati: ${el.dataset.pickSlot}`;
+          document.getElementById("basvuru-bolumu").scrollIntoView({ behavior: "smooth" });
+        });
+      });
 
       if (hocaGrid) {
         hocaGrid.innerHTML = state.schedule.map((d, dIdx) => `
@@ -1786,43 +2150,101 @@
             ${d.slots.map((s, sIdx) => `
               <div class="slot-pill ${s.busy ? "busy" : "free"}" style="cursor:pointer;" data-toggle-day="${dIdx}" data-toggle-slot="${sIdx}">
                 <span>${escapeHtml(s.time)}</span>
-                <div style="display:flex; align-items:center; gap:5px;"><span>${s.busy ? "Dolu" : "Müsait"}</span><button type="button" class="slot-del-btn" title="Saati Sil" data-del-day="${dIdx}" data-del-slot="${sIdx}">×</button></div>
+                <div style="display:flex; align-items:center; gap:5px;">
+                  <span>${s.busy ? "Dolu" : "Müsait"}</span>
+                  <button type="button" class="slot-del-btn" title="Saati Sil" data-del-day="${dIdx}" data-del-slot="${sIdx}">×</button>
+                </div>
               </div>
             `).join("")}
           </div>
         `).join("");
-        hocaGrid.querySelectorAll("[data-toggle-day]").forEach((el) => { el.addEventListener("click", (e) => { if (e.target.closest("[data-del-day]")) return; const dIdx = parseInt(el.dataset.toggleDay, 10); const sIdx = parseInt(el.dataset.toggleSlot, 10); state.schedule[dIdx].slots[sIdx].busy = !state.schedule[dIdx].slots[sIdx].busy; saveState(); renderSchedules(); }); });
-        hocaGrid.querySelectorAll("[data-del-day]").forEach((btn) => { btn.addEventListener("click", (e) => { e.stopPropagation(); const dIdx = parseInt(btn.dataset.delDay, 10); const sIdx = parseInt(btn.dataset.delSlot, 10); state.schedule[dIdx].slots.splice(sIdx, 1); saveState(); renderSchedules(); }); });
+
+        hocaGrid.querySelectorAll("[data-toggle-day]").forEach((el) => {
+          el.addEventListener("click", (e) => {
+            if (e.target.closest("[data-del-day]")) return;
+            const dIdx = parseInt(el.dataset.toggleDay, 10);
+            const sIdx = parseInt(el.dataset.toggleSlot, 10);
+            state.schedule[dIdx].slots[sIdx].busy = !state.schedule[dIdx].slots[sIdx].busy;
+            saveState();
+            renderSchedules();
+          });
+        });
+
+        hocaGrid.querySelectorAll("[data-del-day]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const dIdx = parseInt(btn.dataset.delDay, 10);
+            const sIdx = parseInt(btn.dataset.delSlot, 10);
+            state.schedule[dIdx].slots.splice(sIdx, 1);
+            saveState();
+            renderSchedules();
+          });
+        });
       }
     }
 
     function updateMessageNotifications() {
-      const hocaBadge = document.getElementById("hocaNavBadge"); const stuBadge = document.getElementById("stuNavBadge"); const banner = document.getElementById("incomingMsgBanner"); const bannerText = document.getElementById("incomingMsgText");
+      const hocaBadge = document.getElementById("hocaNavBadge");
+      const stuBadge = document.getElementById("stuNavBadge");
+      const banner = document.getElementById("incomingMsgBanner");
+      const bannerText = document.getElementById("incomingMsgText");
+      const activeStu = getActiveStudentRecord();
+
       const unreadFromStudents = state.messages.filter((m) => m.sender === "ogrenci" && !m.readByHoca);
-      if (unreadFromStudents.length > 0) { hocaBadge.textContent = String(unreadFromStudents.length); hocaBadge.classList.add("show"); } else { hocaBadge.classList.remove("show"); }
+      if (unreadFromStudents.length > 0) {
+        hocaBadge.textContent = String(unreadFromStudents.length);
+        hocaBadge.classList.add("show");
+      } else {
+        hocaBadge.classList.remove("show");
+      }
 
       let unreadForCurrentStudent = [];
-      if (currentStudent) {
-        unreadForCurrentStudent = state.messages.filter((m) => m.sender === "hoca" && !m.readByStudent && (m.targetStudent === "ALL" || m.targetStudent.toLowerCase() === currentStudent.name.toLowerCase()));
-        if (unreadForCurrentStudent.length > 0) { stuBadge.textContent = String(unreadForCurrentStudent.length); stuBadge.classList.add("show"); } else { stuBadge.classList.remove("show"); }
-      } else { stuBadge.classList.remove("show"); }
+      if (activeStu) {
+        unreadForCurrentStudent = state.messages.filter((m) => m.sender === "hoca" && !m.readByStudent && (m.targetStudent === "ALL" || m.targetStudent.toLowerCase() === activeStu.name.toLowerCase()));
+        if (unreadForCurrentStudent.length > 0) {
+          stuBadge.textContent = String(unreadForCurrentStudent.length);
+          stuBadge.classList.add("show");
+        } else {
+          stuBadge.classList.remove("show");
+        }
+      } else {
+        stuBadge.classList.remove("show");
+      }
 
-      if (currentStudent && unreadForCurrentStudent.length > 0) {
-        const latest = unreadForCurrentStudent[0]; bannerText.textContent = `Doğukan Bozkurt hocanızdan ${unreadForCurrentStudent.length} yeni mesaj var: "${latest.text.slice(0, 75)}"`; banner.classList.add("show");
-      } else if (!currentStudent && unreadFromStudents.length > 0) {
-        const senders = [...new Set(unreadFromStudents.map((m) => m.senderName))]; bannerText.textContent = `${senders.join(", ")} adlı öğrenciden ${unreadFromStudents.length} yeni mesaj var!`; banner.classList.add("show");
-      } else { banner.classList.remove("show"); }
+      if (activeStu && unreadForCurrentStudent.length > 0) {
+        const latest = unreadForCurrentStudent[0];
+        bannerText.textContent = `Doğukan Bozkurt hocanızdan ${unreadForCurrentStudent.length} yeni mesaj var: "${latest.text.slice(0, 75)}"`;
+        banner.classList.add("show");
+      } else if (!activeStu && unreadFromStudents.length > 0) {
+        const senders = [...new Set(unreadFromStudents.map((m) => m.senderName))];
+        bannerText.textContent = `${senders.join(", ")} adlı öğrenciden ${unreadFromStudents.length} yeni mesaj var!`;
+        banner.classList.add("show");
+      } else {
+        banner.classList.remove("show");
+      }
     }
 
     function renderAll() {
-      ensureMethodPdfForAllStudents(state); renderUsulBeats(); renderSchedules(); updateMessageNotifications();
-      if (hocaLoggedIn) { document.getElementById("hocaLockBox").style.display = "none"; document.getElementById("hocaWorkspace").style.display = "block"; } else { document.getElementById("hocaLockBox").style.display = "grid"; document.getElementById("hocaWorkspace").style.display = "none"; }
+      ensureMethodPdfForAllStudents(state);
+      renderUsulBeats();
+      renderSchedules();
+      updateMessageNotifications();
 
-      const authScreen = document.getElementById("studentAuthScreen"); const memberWorkspace = document.getElementById("studentMemberWorkspace");
+      if (hocaLoggedIn) {
+        document.getElementById("hocaLockBox").style.display = "none";
+        document.getElementById("hocaWorkspace").style.display = "block";
+      } else {
+        document.getElementById("hocaLockBox").style.display = "grid";
+        document.getElementById("hocaWorkspace").style.display = "none";
+      }
 
-      if (currentStudent) {
-        authScreen.style.display = "none"; memberWorkspace.style.display = "block";
-        const stObj = state.students.find((s) => s.id === currentStudent.id || s.name.toLowerCase() === currentStudent.name.toLowerCase()) || currentStudent; currentStudent = stObj;
+      const authScreen = document.getElementById("studentAuthScreen");
+      const memberWorkspace = document.getElementById("studentMemberWorkspace");
+      const stObj = getActiveStudentRecord();
+
+      if (stObj) {
+        authScreen.style.display = "none";
+        memberWorkspace.style.display = "block";
         document.getElementById("firstLoginSetupCard").style.display = stObj.passwordSetByStudent ? "none" : "block";
         document.getElementById("memberWelcomeTitle").textContent = `${stObj.name} - ${stObj.course}`;
         document.getElementById("memberCourseInfo").textContent = `Kullanıcı Adı: ${stObj.username || "-"}`;
@@ -1844,6 +2266,7 @@
           readyBadge.className = "status-pill warn";
           clearReadyBtn.style.display = "none";
         }
+
         const readyNoteInp = document.getElementById("studentReadyNoteInput");
         if (document.activeElement !== readyNoteInp) {
           readyNoteInp.value = stObj.readyNote || "";
@@ -1865,18 +2288,40 @@
             `).join("")
           : `<p style="color:var(--muted); font-size:0.84rem;">Henüz iptal veya erteleme talebi yok.</p>`;
 
-        const pdfList = Array.isArray(stObj.pdfs) ? stObj.pdfs : []; const videoList = Array.isArray(stObj.videos) ? stObj.videos : []; const earnedList = Array.isArray(stObj.badges) ? stObj.badges : [];
+        const pdfList = Array.isArray(stObj.pdfs) ? stObj.pdfs : [];
+        const videoList = Array.isArray(stObj.videos) ? stObj.videos : [];
+        const earnedList = Array.isArray(stObj.badges) ? stObj.badges : [];
+
         const liveCard = document.getElementById("studentLiveRoomCard");
-        if (stObj.liveActive && stObj.liveLink) { liveCard.style.display = "block"; document.getElementById("studentLiveRoomLink").href = stObj.liveLink; } else { liveCard.style.display = "none"; }
-        const done = stObj.lessonsDone || 0; const total = stObj.lessonsTotal || 4; const rem = Math.max(0, total - done);
+        if (stObj.liveActive && stObj.liveLink) {
+          liveCard.style.display = "block";
+          document.getElementById("studentLiveRoomLink").href = stObj.liveLink;
+        } else {
+          liveCard.style.display = "none";
+        }
+
+        const done = stObj.lessonsDone || 0;
+        const total = stObj.lessonsTotal || 4;
+        const rem = Math.max(0, total - done);
         document.getElementById("studentCourseLessonBar").style.width = Math.min(100, Math.round((done / total) * 100)) + "%";
         document.getElementById("studentCourseLessonText").textContent = `${done} / ${total} Ders`;
         document.getElementById("studentCourseRemainingBadge").textContent = rem === 0 ? "Kur Doldu" : `${rem} Ders Kaldı`;
+
         const renewalAlert = document.getElementById("studentRenewalAlert");
-        if (done >= total) { renewalAlert.style.display = "flex"; const waMsg = `Merhaba Doğukan Hocam, ben ${stObj.name}. ${total}/${total} derslik kurum tamamlandı, yeni kur ödemesi için yazıyorum.`; document.getElementById("studentRenewalWaBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`; } else { renewalAlert.style.display = "none"; }
+        if (done >= total) {
+          renewalAlert.style.display = "flex";
+          const waMsg = `Merhaba Doğukan Hocam, ben ${stObj.name}. ${total}/${total} derslik kurum tamamlandı, yeni kur ödemesi için yazıyorum.`;
+          document.getElementById("studentRenewalWaBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+        } else {
+          renewalAlert.style.display = "none";
+        }
+
         const mins = stObj.practiceMins || 0;
-        document.getElementById("studentPracticeBar").style.width = Math.min(100, Math.round((mins / 180) * 100)) + "%"; document.getElementById("studentPracticeText").textContent = `${mins} / 180 dk`;
-        const pInput = document.getElementById("studentPracticeInput"); if (document.activeElement !== pInput) { pInput.value = String(mins); }
+        document.getElementById("studentPracticeBar").style.width = Math.min(100, Math.round((mins / 180) * 100)) + "%";
+        document.getElementById("studentPracticeText").textContent = `${mins} / 180 dk`;
+        const pInput = document.getElementById("studentPracticeInput");
+        if (document.activeElement !== pInput) pInput.value = String(mins);
+
         document.getElementById("studentPdfDrawer").innerHTML = pdfList.map((p) => `
           <div class="pdf-link-card">
             <strong style="font-size:0.94rem; color:var(--gold-light);">📘 ${escapeHtml(p.title)}</strong>
@@ -1886,37 +2331,60 @@
             </div>
           </div>
         `).join("");
-        document.getElementById("studentVideoDrawer").innerHTML = videoList.length > 0 ? videoList.map((v) => `
-          <div class="pdf-link-card">
-            <strong style="font-size:0.94rem; color:var(--gold-light);">🎬 ${escapeHtml(v.title)}</strong>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="background:var(--danger); color:#fff; border:none;">Videoyu İzle →</a>
-            </div>
-          </div>
-        `).join("") : `<p style="font-size:0.88rem; color:var(--muted);">Henüz eklenmiş video ders bulunmuyor.</p>`;
+
+        document.getElementById("studentVideoDrawer").innerHTML = videoList.length > 0
+          ? videoList.map((v) => `
+              <div class="pdf-link-card">
+                <strong style="font-size:0.94rem; color:var(--gold-light);">🎬 ${escapeHtml(v.title)}</strong>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="background:var(--danger); color:#fff; border:none;">Videoyu İzle →</a>
+                </div>
+              </div>
+            `).join("")
+          : `<p style="font-size:0.88rem; color:var(--muted);">Henüz eklenmiş video ders bulunmuyor.</p>`;
+
         document.getElementById("studentBadgesGrid").innerHTML = SKILL_BADGES.map((b) => {
           const earned = earnedList.includes(b.id);
           return `<div class="skill-badge ${earned ? "earned" : ""}"><span>${escapeHtml(b.title)}</span><span>${earned ? "✓ Onaylandı" : "Çalışılıyor"}</span></div>`;
         }).join("");
-      } else { authScreen.style.display = "grid"; memberWorkspace.style.display = "none"; }
+      } else {
+        authScreen.style.display = "grid";
+        memberWorkspace.style.display = "none";
+      }
 
       const studentFeed = document.getElementById("studentFeed");
-      const visibleForStudent = state.messages.filter((m) => { if (!currentStudent) return false; return (m.targetStudent === "ALL" || m.targetStudent.toLowerCase() === currentStudent.name.toLowerCase() || m.senderName.toLowerCase() === currentStudent.name.toLowerCase()); });
-      studentFeed.innerHTML = visibleForStudent.length ? visibleForStudent.map((m) => `
-          <div class="msg-item ${m.sender === "hoca" ? "from-hoca" : "from-ogrenci"}">
-            <div class="msg-meta"><strong>${escapeHtml(m.senderName)} • ${escapeHtml(m.cardType || "")}</strong><span class="date-chip">${escapeHtml(m.time)}</span></div>
-            <div class="msg-body">${escapeHtml(m.text)}</div>
-            ${m.link ? `<div style="margin-top:8px;"><a href="${escapeHtml(m.link)}" target="_blank" rel="noopener noreferrer" style="color:var(--gold); font-weight:700; font-size:0.88rem;">Bağlantıyı Aç →</a></div>` : ""}
-            ${m.sender === "hoca" ? `<div style="margin-top:10px;"><button type="button" class="btn btn-ghost btn-sm" data-toggle-done="${escapeHtml(m.id)}">${m.completed ? "Tamamlandı ✓" : "Çalıştım / Tamamla"}</button></div>` : ""}
-          </div>
-        `).join("") : `<p style="color:var(--muted); font-size:0.84rem;">Henüz mesaj veya ödev kaydı bulunmuyor.</p>`;
-      studentFeed.querySelectorAll("[data-toggle-done]").forEach((btn) => { btn.addEventListener("click", () => { const item = state.messages.find((x) => x.id === btn.dataset.toggleDone); if (item) { item.completed = !item.completed; item.readByStudent = true; saveState(); renderAll(); } }); });
+      const visibleForStudent = stObj
+        ? state.messages.filter((m) => m.targetStudent === "ALL" || m.targetStudent.toLowerCase() === stObj.name.toLowerCase() || m.senderName.toLowerCase() === stObj.name.toLowerCase())
+        : [];
+      studentFeed.innerHTML = visibleForStudent.length
+        ? visibleForStudent.map((m) => `
+            <div class="msg-item ${m.sender === "hoca" ? "from-hoca" : "from-ogrenci"}">
+              <div class="msg-meta"><strong>${escapeHtml(m.senderName)} • ${escapeHtml(m.cardType || "")}</strong><span class="date-chip">${escapeHtml(m.time)}</span></div>
+              <div class="msg-body">${escapeHtml(m.text)}</div>
+              ${m.link ? `<div style="margin-top:8px;"><a href="${escapeHtml(m.link)}" target="_blank" rel="noopener noreferrer" style="color:var(--gold); font-weight:700; font-size:0.88rem;">Bağlantıyı Aç →</a></div>` : ""}
+              ${m.sender === "hoca" ? `<div style="margin-top:10px;"><button type="button" class="btn btn-ghost btn-sm" data-toggle-done="${escapeHtml(m.id)}">${m.completed ? "Tamamlandı ✓" : "Çalıştım / Tamamla"}</button></div>` : ""}
+            </div>
+          `).join("")
+        : `<p style="color:var(--muted); font-size:0.84rem;">Henüz mesaj veya ödev kaydı bulunmuyor.</p>`;
+
+      studentFeed.querySelectorAll("[data-toggle-done]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = state.messages.find((x) => x.id === btn.dataset.toggleDone);
+          if (item) {
+            item.completed = !item.completed;
+            item.readByStudent = true;
+            saveState();
+            renderAll();
+          }
+        });
+      });
 
       const sList = document.getElementById("hocaStudentList");
       sList.innerHTML = [
         `<div class="student-pill ${selectedHocaStudent === "ALL" ? "active" : ""}" data-select-s="ALL"><span>Tüm Öğrenciler</span><span class="status-pill">Genel</span></div>`,
         ...state.students.map((s) => {
-          const d = s.lessonsDone || 0; const t = s.lessonsTotal || 4;
+          const d = s.lessonsDone || 0;
+          const t = s.lessonsTotal || 4;
           const stuUnread = state.messages.filter((m) => m.sender === "ogrenci" && !m.readByHoca && m.senderName.toLowerCase() === s.name.toLowerCase()).length;
           const pendingReqCount = (Array.isArray(s.rescheduleRequests) ? s.rescheduleRequests : []).filter((r) => r.status === "Onay Bekliyor").length;
           return `
@@ -1930,7 +2398,20 @@
           `;
         })
       ].join("");
-      sList.querySelectorAll("[data-select-s]").forEach((el) => { el.addEventListener("click", () => { selectedHocaStudent = el.dataset.selectS; confirmDeleteStudentId = null; state.messages.forEach((m) => { if (m.sender === "ogrenci" && (selectedHocaStudent === "ALL" || m.senderName.toLowerCase() === selectedHocaStudent.toLowerCase())) { m.readByHoca = true; } }); saveState(); renderAll(); }); });
+
+      sList.querySelectorAll("[data-select-s]").forEach((el) => {
+        el.addEventListener("click", () => {
+          selectedHocaStudent = el.dataset.selectS;
+          confirmDeleteStudentId = null;
+          state.messages.forEach((m) => {
+            if (m.sender === "ogrenci" && (selectedHocaStudent === "ALL" || m.senderName.toLowerCase() === selectedHocaStudent.toLowerCase())) {
+              m.readByHoca = true;
+            }
+          });
+          saveState();
+          renderAll();
+        });
+      });
 
       const quickSelect = document.getElementById("hocaQuickSelectDropdown");
       if (quickSelect) {
@@ -1938,15 +2419,21 @@
       }
 
       document.getElementById("selectedStudentTitle").textContent = selectedHocaStudent === "ALL" ? "Tüm Öğrenciler" : selectedHocaStudent;
-      const foundStudent = state.students.find((s) => s.name === selectedHocaStudent);
+      const foundStudent = getSelectedHocaStudentRecord();
       document.getElementById("selectedStudentCourse").textContent = foundStudent ? `${foundStudent.course} (${foundStudent.lessonsDone || 0}/${foundStudent.lessonsTotal || 4})` : "Genel";
 
-      const toolsCard = document.getElementById("hocaStudentToolsCard"); const warnBox = document.getElementById("hocaNoStudentWarn"); const badgeControlGrid = document.getElementById("hocaBadgesControlGrid");
+      const toolsCard = document.getElementById("hocaStudentToolsCard");
+      const warnBox = document.getElementById("hocaNoStudentWarn");
+      const badgeControlGrid = document.getElementById("hocaBadgesControlGrid");
+
       if (foundStudent) {
-        warnBox.style.display = "none"; toolsCard.style.display = "grid";
-        const d = foundStudent.lessonsDone || 0; const t = foundStudent.lessonsTotal || 4;
+        warnBox.style.display = "none";
+        toolsCard.style.display = "grid";
+        const d = foundStudent.lessonsDone || 0;
+        const t = foundStudent.lessonsTotal || 4;
         document.getElementById("hocaToolsStudentName").textContent = `${foundStudent.name}`;
         document.getElementById("hocaStuPhonePill").textContent = `Tel: ${foundStudent.phone || "Belirtilmemiş"}`;
+
         const readyPill = document.getElementById("hocaStuReadyPill");
         if (foundStudent.readyForLesson) {
           readyPill.textContent = foundStudent.readyNote ? `✓ Hazır: ${foundStudent.readyNote}` : "✓ Derse Hazır";
@@ -1965,9 +2452,7 @@
         }
 
         const nextLesInp = document.getElementById("hocaNextLessonInput");
-        if (document.activeElement !== nextLesInp) {
-          nextLesInp.value = foundStudent.nextLesson || "";
-        }
+        if (document.activeElement !== nextLesInp) nextLesInp.value = foundStudent.nextLesson || "";
 
         const reqs = Array.isArray(foundStudent.rescheduleRequests) ? foundStudent.rescheduleRequests : [];
         const hocaReqContainer = document.getElementById("hocaStudentRescheduleList");
@@ -2014,37 +2499,91 @@
           });
         });
 
-        document.getElementById("hocaCourseCounterLabel").textContent = `${d} / ${t} Ders İşlendi`; document.getElementById("hocaLiveLinkInput").value = foundStudent.liveLink || ""; document.getElementById("editStuCourseSelect").value = foundStudent.course || "Bağlama Düzeni"; document.getElementById("editStuPkgInput").value = t;
+        document.getElementById("hocaCourseCounterLabel").textContent = `${d} / ${t} Ders İşlendi`;
+        const liveInp = document.getElementById("hocaLiveLinkInput");
+        if (document.activeElement !== liveInp) liveInp.value = foundStudent.liveLink || "";
+        document.getElementById("editStuCourseSelect").value = foundStudent.course || "Bağlama Düzeni";
+        const pkgInp = document.getElementById("editStuPkgInput");
+        if (document.activeElement !== pkgInp) pkgInp.value = t;
+
         if (!Array.isArray(foundStudent.badges)) foundStudent.badges = [];
         badgeControlGrid.innerHTML = SKILL_BADGES.map((b) => {
           const earned = foundStudent.badges.includes(b.id);
           return `<div class="skill-badge ${earned ? "earned" : ""}" style="cursor:pointer;" data-hoca-badge="${b.id}"><span>${escapeHtml(b.title)}</span><span>${earned ? "✓ Onaylandı" : "+ Onayla"}</span></div>`;
         }).join("");
-        badgeControlGrid.querySelectorAll("[data-hoca-badge]").forEach((el) => { el.addEventListener("click", () => { const bId = el.dataset.hocaBadge; const idx = foundStudent.badges.indexOf(bId); if (idx >= 0) { foundStudent.badges.splice(idx, 1); justUnlockedBadgeId = null; } else { foundStudent.badges.push(bId); justUnlockedBadgeId = bId; setTimeout(() => { justUnlockedBadgeId = null; }, 900); } saveState(); renderAll(); }); });
-      } else { warnBox.style.display = "block"; toolsCard.style.display = "none"; }
+
+        badgeControlGrid.querySelectorAll("[data-hoca-badge]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const bId = el.dataset.hocaBadge;
+            const idx = foundStudent.badges.indexOf(bId);
+            if (idx >= 0) foundStudent.badges.splice(idx, 1);
+            else foundStudent.badges.push(bId);
+            saveState();
+            renderAll();
+          });
+        });
+      } else {
+        warnBox.style.display = "block";
+        toolsCard.style.display = "none";
+      }
 
       const hocaFeed = document.getElementById("hocaFeed");
-      const visibleForHoca = state.messages.filter((m) => { if (selectedHocaStudent === "ALL") return true; return (m.targetStudent === "ALL" || m.targetStudent.toLowerCase() === selectedHocaStudent.toLowerCase() || m.senderName.toLowerCase() === selectedHocaStudent.toLowerCase()); });
-      hocaFeed.innerHTML = visibleForHoca.length ? visibleForHoca.map((m) => `
-          <div class="msg-item ${m.sender === "hoca" ? "from-hoca" : "from-ogrenci"}">
-            <div class="msg-meta"><strong>${escapeHtml(m.senderName)} → ${escapeHtml(m.targetStudent === "ALL" ? "Tüm Öğrenciler" : m.targetStudent)} • ${escapeHtml(m.cardType || "")}</strong>
-            <div style="display:flex; align-items:center; gap:8px;"><span class="date-chip">${m.completed ? "Tamamlandı ✓ • " : ""}${escapeHtml(m.time)}</span><button type="button" class="slot-del-btn" title="Kaydı Sil" data-del-msg="${escapeHtml(m.id)}">×</button></div></div>
-            <div class="msg-body">${escapeHtml(m.text)}</div>
-          </div>
-        `).join("") : `<p style="color:var(--muted); font-size:0.84rem;">Henüz mesaj veya ödev kaydı yok.</p>`;
-      hocaFeed.querySelectorAll("[data-del-msg]").forEach((btn) => { btn.addEventListener("click", () => { state.messages = state.messages.filter((x) => x.id !== btn.dataset.delMsg); saveState(); renderAll(); }); });
+      const visibleForHoca = state.messages.filter((m) => {
+        if (selectedHocaStudent === "ALL") return true;
+        return m.targetStudent === "ALL" || m.targetStudent.toLowerCase() === selectedHocaStudent.toLowerCase() || m.senderName.toLowerCase() === selectedHocaStudent.toLowerCase();
+      });
+
+      hocaFeed.innerHTML = visibleForHoca.length
+        ? visibleForHoca.map((m) => `
+            <div class="msg-item ${m.sender === "hoca" ? "from-hoca" : "from-ogrenci"}">
+              <div class="msg-meta"><strong>${escapeHtml(m.senderName)} → ${escapeHtml(m.targetStudent === "ALL" ? "Tüm Öğrenciler" : m.targetStudent)} • ${escapeHtml(m.cardType || "")}</strong>
+              <div style="display:flex; align-items:center; gap:8px;"><span class="date-chip">${m.completed ? "Tamamlandı ✓ • " : ""}${escapeHtml(m.time)}</span><button type="button" class="slot-del-btn" title="Kaydı Sil" data-del-msg="${escapeHtml(m.id)}">×</button></div></div>
+              <div class="msg-body">${escapeHtml(m.text)}</div>
+            </div>
+          `).join("")
+        : `<p style="color:var(--muted); font-size:0.84rem;">Henüz mesaj veya ödev kaydı yok.</p>`;
+
+      hocaFeed.querySelectorAll("[data-del-msg]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.messages = state.messages.filter((x) => x.id !== btn.dataset.delMsg);
+          saveState();
+          renderAll();
+        });
+      });
 
       const reqFeed = document.getElementById("hocaRequestsFeed");
-      reqFeed.innerHTML = state.requests.length ? state.requests.map((r) => `
-          <div class="msg-item"><div class="msg-meta"><strong>${escapeHtml(r.studentName)} ${r.phone ? "(" + escapeHtml(r.phone) + ")" : ""} • ${escapeHtml(r.course)}</strong><span class="status-pill ${r.status === "Onaylandı" ? "done" : ""}">${escapeHtml(r.status)}</span></div>
-            <div class="msg-body">${escapeHtml(r.slot)} — ${escapeHtml(r.topic)}</div><div style="margin-top:8px;"><button type="button" class="btn btn-sm" data-approve="${escapeHtml(r.id)}">Kaydı Onayla & Ekle</button></div>
-          </div>
-        `).join("") : `<p style="color:var(--muted); font-size:0.84rem;">Henüz başvuru yok.</p>`;
-      reqFeed.querySelectorAll("[data-approve]").forEach((btn) => { btn.addEventListener("click", () => { const item = state.requests.find((x) => x.id === btn.dataset.approve); if (item) { item.status = "Onaylandı"; const stu = upsertStudent(item.studentName, item.course, item.phone || "", item.slot); selectedHocaStudent = stu.name; saveState(); renderAll(); } }); });
+      reqFeed.innerHTML = state.requests.length
+        ? state.requests.map((r) => `
+            <div class="msg-item"><div class="msg-meta"><strong>${escapeHtml(r.studentName)} ${r.phone ? "(" + escapeHtml(r.phone) + ")" : ""} • ${escapeHtml(r.course)}</strong><span class="status-pill ${r.status === "Onaylandı" ? "done" : ""}">${escapeHtml(r.status)}</span></div>
+              <div class="msg-body">${escapeHtml(r.slot)} — ${escapeHtml(r.topic)}</div><div style="margin-top:8px;"><button type="button" class="btn btn-sm" data-approve="${escapeHtml(r.id)}">Kaydı Onayla & Ekle</button></div>
+            </div>
+          `).join("")
+        : `<p style="color:var(--muted); font-size:0.84rem;">Henüz başvuru yok.</p>`;
+
+      reqFeed.querySelectorAll("[data-approve]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = state.requests.find((x) => x.id === btn.dataset.approve);
+          if (item) {
+            item.status = "Onaylandı";
+            const stu = upsertStudent(item.studentName, item.course, item.phone || "", item.slot);
+            selectedHocaStudent = stu.name;
+            saveState();
+            renderAll();
+          }
+        });
+      });
     }
 
-    function escapeHtml(str) { return String(str || "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;"); }
-    (function restoreInitialView() { const targetView = authPersist.view || "vitrin"; document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.go === targetView)); document.querySelectorAll(".page-view").forEach((v) => v.classList.toggle("active", v.id === "view-" + targetView)); })();
+    function escapeHtml(str) {
+      return String(str || "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+    }
+
+    (function restoreInitialView() {
+      const targetView = authPersist.view || "vitrin";
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.go === targetView));
+      document.querySelectorAll(".page-view").forEach((v) => v.classList.toggle("active", v.id === "view-" + targetView));
+    })();
+
     renderAll();
   </script>
 </body>
