@@ -309,6 +309,7 @@
     .slot-del-btn { background: transparent; border: none; color: var(--muted); font-weight: 800; font-size: 0.78rem; cursor: pointer; padding: 0 3px; line-height: 1; }
     .slot-del-btn:hover { color: var(--danger); }
 
+    /* TEMİZ KATEGORİ ŞERİDİ & DÜZENLİ PANEL BÖLÜMLERİ */
     .portal-banner {
       display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
       background: var(--wood-grad); border: 1px solid var(--border-strong); border-radius: 16px; padding: 16px 20px; margin-bottom: 18px;
@@ -326,20 +327,38 @@
     .hoca-summary-box strong { display: block; font-size: 1.15rem; color: var(--gold-light); }
     .hoca-summary-box span { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
 
-    .portal-grid { display: grid; grid-template-columns: 310px 1fr; gap: 20px; align-items: start; }
+    .portal-grid { display: grid; grid-template-columns: 300px 1fr; gap: 20px; align-items: start; }
 
-    .sub-nav {
-      display: flex; gap: 8px; flex-wrap: wrap; background: var(--surface);
-      padding: 8px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 18px;
+    .category-bar {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 6px; margin-bottom: 18px;
     }
-    .sub-tab-btn {
-      flex: 1; text-align: center; min-width: 140px;
+    .cat-pill-btn {
+      flex: 1; min-width: 145px;
       padding: 10px 14px; border-radius: 10px; border: 1px solid transparent;
-      background: transparent; color: var(--muted); font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.2s ease;
+      background: transparent; color: var(--muted);
+      font-weight: 700; font-size: 0.84rem; cursor: pointer;
+      transition: all 0.2s ease; text-align: center;
     }
-    .sub-tab-btn.active { background: var(--gold-glow); color: var(--gold-light); border-color: var(--border-strong); }
+    .cat-pill-btn:hover { color: var(--text); background: var(--surface-2); }
+    .cat-pill-btn.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #fff; box-shadow: 0 4px 12px rgba(212, 148, 76, 0.28);
+    }
+
     .sub-pane { display: none; }
-    .sub-pane.active { display: block; animation: fadeUp 0.25s ease; }
+    .sub-pane.active { display: block; animation: fadeUp 0.24s ease; }
+
+    .panel-section {
+      padding-top: 18px; margin-top: 18px; border-top: 1px solid var(--border);
+      display: grid; gap: 12px;
+    }
+    .panel-section:first-child { padding-top: 0; margin-top: 0; border-top: none; }
+    .panel-section-title {
+      font-size: 0.98rem; font-weight: 800; color: var(--gold-light);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
 
     .live-stage-card {
       background: radial-gradient(circle at 12% 20%, rgba(46, 184, 114, 0.2), transparent 55%), var(--wood-grad);
@@ -367,10 +386,10 @@
       width: 100%; height: 480px; border: 0; display: block; background: #090604;
     }
 
-    .pdf-link-list { display: grid; gap: 10px; margin-top: 8px; }
+    .pdf-link-list { display: grid; gap: 10px; }
     .pdf-link-card {
       display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-      padding: 14px 16px; border-radius: 13px; background: var(--surface-2); border: 1px solid var(--border);
+      padding: 13px 16px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);
     }
 
     .renewal-alert-card {
@@ -379,7 +398,7 @@
       display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
 
-    .badge-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px; }
+    .badge-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .skill-badge {
       padding: 12px 15px; border-radius: 11px; border: 1px solid var(--border);
       background: var(--surface-2); font-size: 0.86rem; display: flex; justify-content: space-between; align-items: center; opacity: 0.65;
@@ -408,10 +427,10 @@
     }
 
     .timeline-feed {
-      display: grid; gap: 12px; max-height: 420px; overflow-y: auto; padding-right: 4px;
+      display: grid; gap: 10px; max-height: 400px; overflow-y: auto; padding-right: 4px;
     }
     .msg-item {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 13px; padding: 14px 16px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px;
     }
     .msg-item.from-hoca { border-left: 4px solid var(--gold); }
     .msg-item.from-ogrenci { border-left: 4px solid var(--ok); }
@@ -443,7 +462,7 @@
     @media (max-width: 980px) {
       .hero, .portal-grid, .grid-2, .grid-3, .badge-grid, .prep-checklist, .method-card, .visitor-highlights, .hoca-summary-strip { grid-template-columns: 1fr; }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
-      .sub-tab-btn { min-width: 100%; }
+      .cat-pill-btn { min-width: 100%; }
     }
     @media (max-width: 560px) {
       .grid-4, .field-row { grid-template-columns: 1fr; }
@@ -455,7 +474,6 @@
   <div class="ambient-orb orb-1" aria-hidden="true"></div>
   <div class="ambient-orb orb-2" aria-hidden="true"></div>
 
-  <!-- ÇALAN OZAN BAŞLANGIÇ ANİMASYONU -->
   <div id="preloader">
     <div class="ozan-scene">
       <span class="sound-wave-ring"></span>
@@ -779,7 +797,7 @@
       </div>
     </section>
 
-    <!-- ÖĞRENCİ PANELİ -->
+    <!-- DÜZENLENMİŞ ÖĞRENCİ PANELİ -->
     <section id="view-ogrenci" class="page-view">
       <div id="studentAuthScreen" class="card ribbon-card form-stack" style="max-width: 420px; margin: 24px auto;">
         <span class="tag" style="width:fit-content;">Öğrenci Portalı</span>
@@ -886,88 +904,103 @@
           </div>
         </div>
 
-        <div class="sub-nav">
-          <button type="button" class="sub-tab-btn active" data-stu-tab="pane-stu-pdf">📘 Ders & Materyal</button>
-          <button type="button" class="sub-tab-btn" data-stu-tab="pane-stu-odev">💬 Mesaj & Ders Talebi</button>
-          <button type="button" class="sub-tab-btn" data-stu-tab="pane-stu-rozet">🏅 Gelişim & Ayarlar</button>
+        <div class="category-bar" role="tablist">
+          <button type="button" class="cat-pill-btn active" data-stu-tab="pane-stu-pdf">Materyal & Ders</button>
+          <button type="button" class="cat-pill-btn" data-stu-tab="pane-stu-odev">İletişim & Talep</button>
+          <button type="button" class="cat-pill-btn" data-stu-tab="pane-stu-rozet">Gelişim & Profil</button>
         </div>
 
         <div id="pane-stu-pdf" class="sub-pane active">
-          <div class="card form-stack">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding-bottom:12px; border-bottom:1px solid var(--border);">
-              <div>
-                <span class="status-pill" id="stuNextLessonBadge">Saat Belirlenmedi</span>
-                <p id="stuNextLessonText" style="font-size:0.86rem; margin-top:6px;">Sıradaki ders saatiniz güncellendiğinde burada görünür.</p>
+          <div class="card">
+            <div class="panel-section">
+              <div class="panel-section-title">
+                <span>Sıradaki Ders & Hazırlık</span>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <span class="status-pill" id="stuNextLessonBadge">Saat Belirlenmedi</span>
+                  <span id="stuReadyStatusBadge" class="status-pill warn">Henüz Hazır İşaretlenmedi</span>
+                </div>
               </div>
-              <span id="stuReadyStatusBadge" class="status-pill warn">Henüz Hazır İşaretlenmedi</span>
+              <p id="stuNextLessonText" style="font-size:0.86rem; color:var(--muted);">Sıradaki ders saatiniz güncellendiğinde burada görünür.</p>
+              <form id="studentReadinessForm" class="form-stack" style="gap:8px;">
+                <input type="text" id="studentReadyNoteInput" placeholder="Derse hazırlık notu (örn: Etüt 1 hazır, tezene hızlandı)" />
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="submit" class="btn btn-ok btn-sm">✓ Derse Hazırım</button>
+                  <button type="button" id="studentClearReadyBtn" class="btn btn-ghost btn-sm" style="display:none;">Hazırlığı Kaldır</button>
+                </div>
+              </form>
             </div>
 
-            <form id="studentReadinessForm" class="form-stack" style="gap:8px;">
-              <input type="text" id="studentReadyNoteInput" placeholder="Derse hazırlık notu (örn: Etüt 1 hazır, tezene hızlandı)" />
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="submit" class="btn btn-ok btn-sm">✓ Derse Hazırım</button>
-                <button type="button" id="studentClearReadyBtn" class="btn btn-ghost btn-sm" style="display:none;">Hazırlığı Kaldır</button>
-              </div>
-            </form>
+            <div class="panel-section">
+              <div class="panel-section-title"><span>PDF Nota & Metotlar</span></div>
+              <div class="pdf-link-list" id="studentPdfDrawer"></div>
+            </div>
 
-            <h3>PDF Nota & Metot Bağlantıları</h3>
-            <div class="pdf-link-list" id="studentPdfDrawer"></div>
-
-            <h3 style="margin-top:6px;">Video Ders Arşivi</h3>
-            <div class="pdf-link-list" id="studentVideoDrawer"></div>
+            <div class="panel-section">
+              <div class="panel-section-title"><span>Video Ders Arşivi</span></div>
+              <div class="pdf-link-list" id="studentVideoDrawer"></div>
+            </div>
           </div>
         </div>
 
         <div id="pane-stu-odev" class="sub-pane">
-          <div class="card form-stack">
-            <h3>Hocaya Mesaj veya Ödev Notu Gönder</h3>
-            <form id="studentMsgForm" class="form-stack">
-              <textarea id="studentMsgInput" rows="3" placeholder="Hocam verdiğiniz ödevi çalıştım, bir sorum var..." required></textarea>
-              <button type="submit" class="btn btn-sm" style="width:fit-content;">Mesaj Gönder</button>
-            </form>
+          <div class="card">
+            <div class="panel-section">
+              <div class="panel-section-title"><span>Hocaya Mesaj Gönder</span></div>
+              <form id="studentMsgForm" class="form-stack">
+                <textarea id="studentMsgInput" rows="3" placeholder="Hocam verdiğiniz ödevi çalıştım, bir sorum var..." required></textarea>
+                <button type="submit" class="btn btn-sm" style="width:fit-content;">Mesaj Gönder</button>
+              </form>
+            </div>
 
-            <h3>Ders İptal / Erteleme Talebi</h3>
-            <form id="studentRescheduleForm" class="form-stack" style="gap:10px;">
-              <div class="field-row">
-                <select id="rescheduleTypeInput">
-                  <option value="Saat Erteleme Talebi">Saat Erteleme Talebi</option>
-                  <option value="Ders İptal Talebi">Ders İptal Talebi</option>
-                </select>
-                <input type="text" id="rescheduleSuggestedInput" placeholder="Yeni gün / saat önerisi (opsiyonel)" />
-              </div>
-              <input type="text" id="rescheduleReasonInput" placeholder="İptal veya erteleme sebebiniz..." required />
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="submit" class="btn btn-warn btn-sm">Talebi Gönder</button>
-                <button type="button" id="rescheduleWaBtn" class="btn btn-ghost btn-sm">WhatsApp'tan Bildir</button>
-              </div>
-            </form>
-            <div class="timeline-feed" id="studentRescheduleFeed" style="max-height:190px;"></div>
+            <div class="panel-section">
+              <div class="panel-section-title"><span>Ders İptal / Erteleme Talebi</span></div>
+              <form id="studentRescheduleForm" class="form-stack" style="gap:10px;">
+                <div class="field-row">
+                  <select id="rescheduleTypeInput">
+                    <option value="Saat Erteleme Talebi">Saat Erteleme Talebi</option>
+                    <option value="Ders İptal Talebi">Ders İptal Talebi</option>
+                  </select>
+                  <input type="text" id="rescheduleSuggestedInput" placeholder="Yeni gün / saat önerisi (opsiyonel)" />
+                </div>
+                <input type="text" id="rescheduleReasonInput" placeholder="İptal veya erteleme sebebiniz..." required />
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="submit" class="btn btn-warn btn-sm">Talebi Gönder</button>
+                  <button type="button" id="rescheduleWaBtn" class="btn btn-ghost btn-sm">WhatsApp'tan Bildir</button>
+                </div>
+              </form>
+              <div class="timeline-feed" id="studentRescheduleFeed" style="max-height:190px;"></div>
+            </div>
 
-            <h3>Mesaj & Ödev Geçmişi</h3>
-            <div class="timeline-feed" id="studentFeed"></div>
+            <div class="panel-section">
+              <div class="panel-section-title"><span>Mesaj & Ödev Geçmişi</span></div>
+              <div class="timeline-feed" id="studentFeed"></div>
+            </div>
           </div>
         </div>
 
         <div id="pane-stu-rozet" class="sub-pane">
-          <div class="card form-stack">
-            <h3>Gelişim Tablosu</h3>
-            <div class="badge-grid" id="studentBadgesGrid"></div>
-
-            <h3>Şifre Değiştir</h3>
-            <div style="display:flex; gap:10px; flex-wrap:wrap; max-width:440px;">
-              <div class="password-wrapper" style="flex:1;">
-                <input type="password" id="studentChangePassInput" placeholder="Yeni şifreniz" />
-                <button type="button" class="eye-btn" onclick="togglePassword('studentChangePassInput')">👁️</button>
-              </div>
-              <button type="button" id="studentChangePassBtn" class="btn btn-sm">Güncelle</button>
+          <div class="card">
+            <div class="panel-section">
+              <div class="panel-section-title"><span>Gelişim Tablosu</span></div>
+              <div class="badge-grid" id="studentBadgesGrid"></div>
             </div>
-            <span id="studentPassStatus" style="font-size:0.84rem; color:var(--ok); font-weight:700;"></span>
+
+            <div class="panel-section">
+              <div class="panel-section-title"><span>Şifre Değiştir</span></div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; max-width:440px;">
+                <div class="password-wrapper" style="flex:1;">
+                  <input type="password" id="studentChangePassInput" placeholder="Yeni şifreniz" />
+                  <button type="button" class="eye-btn" onclick="togglePassword('studentChangePassInput')">👁️</button>
+                </div>
+                <button type="button" id="studentChangePassBtn" class="btn btn-sm">Güncelle</button>
+              </div>
+              <span id="studentPassStatus" style="font-size:0.84rem; color:var(--ok); font-weight:700;"></span>
+            </div>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- EĞİTMEN PANELİ -->
+    <!-- DÜZENLENMİŞ EĞİTMEN PANELİ -->
     <section id="view-hoca" class="page-view">
       <div id="hocaLockBox" class="card ribbon-card form-stack" style="max-width: 400px; margin: 24px auto;">
         <span class="tag" style="width:fit-content;">Eğitmen Girişi</span>
@@ -1030,101 +1063,205 @@
           </div>
 
           <div>
-            <div class="sub-nav">
-              <button type="button" class="sub-tab-btn active" data-hoca-tab="pane-hoca-odev">💬 Mesaj & Materyal</button>
-              <button type="button" class="sub-tab-btn" data-hoca-tab="pane-hoca-kur">🎯 Ders & Öğrenci</button>
-              <button type="button" class="sub-tab-btn" data-hoca-tab="pane-hoca-takvim">📅 Başvuru & Takvim</button>
-              <button type="button" class="sub-tab-btn" data-hoca-tab="pane-hoca-ekle">⚙️ Kayıt & Ayar</button>
+            <div class="category-bar" role="tablist">
+              <button type="button" class="cat-pill-btn active" data-hoca-tab="pane-hoca-kur">Öğrenci & Ders</button>
+              <button type="button" class="cat-pill-btn" data-hoca-tab="pane-hoca-odev">İletişim & Materyal</button>
+              <button type="button" class="cat-pill-btn" data-hoca-tab="pane-hoca-takvim">Takvim & Başvuru</button>
+              <button type="button" class="cat-pill-btn" data-hoca-tab="pane-hoca-ekle">Kayıt & Ayarlar</button>
             </div>
 
-            <div id="pane-hoca-odev" class="sub-pane active">
-              <div class="card form-stack">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                  <h3>Seçili: <span id="selectedStudentTitle" style="color:var(--gold);">Tüm Öğrenciler</span></h3>
-                  <span class="status-pill" id="selectedStudentCourse">Genel</span>
-                </div>
-
-                <form id="hocaReplyForm" class="form-stack">
-                  <div class="field-row">
-                    <select id="hocaCardType">
-                      <option value="Hoca Mesajı / Ödev">Hoca Mesajı / Ödev</option>
-                      <option value="Ders Notu">Ders Notu</option>
-                      <option value="Genel Duyuru">Genel Duyuru</option>
-                    </select>
-                    <input type="text" id="hocaResourceLink" placeholder="Ek Link (opsiyonel)" />
-                  </div>
-                  <textarea id="hocaReplyInput" rows="4" placeholder="Seçili öğrenciye mesaj veya ödev yazın..." required></textarea>
-                  <button type="submit" class="btn btn-ok btn-sm" style="width:fit-content;">Mesaj Gönder</button>
-                </form>
-
-                <div class="grid-2">
-                  <form id="hocaAddPdfForm" class="msg-item form-stack" style="gap:8px;">
-                    <strong>📘 PDF Materyal Ekle</strong>
-                    <input type="text" id="hocaPdfTitle" placeholder="PDF Başlığı" required />
-                    <input type="text" id="hocaPdfUrl" placeholder="PDF Linki veya ./dosya.pdf" required />
-                    <button type="submit" class="btn btn-sm">Ekle</button>
-                  </form>
-                  <form id="hocaAddVideoForm" class="msg-item form-stack" style="gap:8px;">
-                    <strong>🎬 Video Ders Ekle</strong>
-                    <input type="text" id="hocaVideoTitle" placeholder="Video Başlığı" required />
-                    <input type="url" id="hocaVideoUrl" placeholder="YouTube Linki" required />
-                    <button type="submit" class="btn btn-sm">Ekle</button>
-                  </form>
-                </div>
-
-                <h3>Mesaj & Ödev Arşivi</h3>
-                <div class="timeline-feed" id="hocaFeed"></div>
-              </div>
-            </div>
-
-            <div id="pane-hoca-kur" class="sub-pane">
-              <div class="card form-stack">
-                <div id="hocaNoStudentWarn" class="msg-item" style="border-color:var(--warn);">
-                  <strong>Öğrenci seçilmedi:</strong> İşlem yapmak için sol listeden bir öğrenci seçin.
-                  <div style="margin-top:10px; max-width:320px;">
+            <div id="pane-hoca-kur" class="sub-pane active">
+              <div class="card">
+                <div id="hocaNoStudentWarn" class="panel-section">
+                  <div class="panel-section-title"><span>Öğrenci Seçimi</span></div>
+                  <p style="font-size:0.86rem; color:var(--muted);">Ders sayacı, canlı ders odası veya talep yönetimi için bir öğrenci seçin:</p>
+                  <div style="max-width:320px;">
                     <select id="hocaQuickSelectDropdown">
                       <option value="">— Öğrenci seçin —</option>
                     </select>
                   </div>
                 </div>
 
-                <div id="hocaStudentToolsCard" style="display:none;" class="form-stack">
-                  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-                    <div>
-                      <h3 id="hocaToolsStudentName" style="font-size:1.25rem;">Öğrenci</h3>
-                      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
-                        <span class="status-pill" id="hocaStuPhonePill">Tel: -</span>
-                        <span class="status-pill" id="hocaStuReadyPill">Hazırlık: Bekleniyor</span>
+                <div id="hocaStudentToolsCard" style="display:none;">
+                  <div class="panel-section">
+                    <div class="panel-section-title">
+                      <span id="hocaToolsStudentName" style="font-size:1.2rem;">Öğrenci</span>
+                      <button type="button" id="hocaDeleteSelectedStudentBtn" class="btn btn-danger btn-sm">Öğrenciyi Sil</button>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                      <span class="status-pill" id="hocaStuPhonePill">Tel: -</span>
+                      <span class="status-pill" id="hocaStuReadyPill">Hazırlık: Bekleniyor</span>
+                    </div>
+
+                    <div id="hocaDeleteConfirmBox" class="confirm-delete-box" style="display:none;">
+                      <p id="hocaDeleteConfirmText" style="font-size:0.88rem; font-weight:700; margin-bottom:10px;"></p>
+                      <div style="display:flex; gap:8px;">
+                        <button type="button" id="hocaConfirmDeleteBtn" class="btn btn-danger btn-sm">Evet, Sil</button>
+                        <button type="button" id="hocaCancelDeleteBtn" class="btn btn-ghost btn-sm">Vazgeç</button>
                       </div>
                     </div>
-                    <button type="button" id="hocaDeleteSelectedStudentBtn" class="btn btn-danger btn-sm">Öğrenciyi Sil</button>
                   </div>
 
-                  <div id="hocaDeleteConfirmBox" class="confirm-delete-box" style="display:none;">
-                    <p id="hocaDeleteConfirmText" style="font-size:0.88rem; font-weight:700; margin-bottom:10px;"></p>
+                  <div class="panel-section">
+                    <div class="panel-section-title"><span>Ders Planı & Kur Sayacı</span></div>
+                    <div class="field-row">
+                      <div class="field">
+                        <label for="hocaNextLessonInput">Sıradaki Ders Saati</label>
+                        <div style="display:flex; gap:8px;">
+                          <input type="text" id="hocaNextLessonInput" placeholder="Örn: Çarşamba 19:00" />
+                          <button type="button" id="hocaSaveNextLessonBtn" class="btn btn-sm">Kaydet</button>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label>Kur Sayacı</label>
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                          <span id="hocaCourseCounterLabel" style="font-size:0.95rem; font-weight:700; color:var(--gold);">0 / 4 Ders İşlendi</span>
+                          <button type="button" id="hocaIncLessonBtn" class="btn btn-sm">+1 Ders</button>
+                          <button type="button" id="hocaDecLessonBtn" class="btn btn-ghost btn-sm">-1</button>
+                          <button type="button" id="hocaResetCourseBtn" class="btn btn-ghost btn-sm">Yeni Kur</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="field-row">
+                      <div class="field">
+                        <label for="editStuCourseSelect">Branş</label>
+                        <select id="editStuCourseSelect">
+                          <option>Bağlama Düzeni</option>
+                          <option>Bağlama Bozuk Düzen</option>
+                          <option>Nota</option>
+                          <option>Solfej</option>
+                          <option>Şelpe</option>
+                          <option>Çalıp Söyleme</option>
+                          <option>Güzel Sanatlara Hazırlık</option>
+                          <option>Konservatuara Hazırlık</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="editStuPkgInput">Toplam Kur Ders Sayısı</label>
+                        <div style="display:flex; gap:8px;">
+                          <input type="number" id="editStuPkgInput" min="1" max="24" />
+                          <button type="button" id="saveStuMetaBtn" class="btn btn-sm">Kaydet</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="panel-section">
+                    <div class="panel-section-title"><span>Canlı Ders Odası</span></div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                      <input type="text" id="hocaLiveLinkInput" placeholder="Oda adı veya https://meet.jit.si/..." style="flex:1; min-width:220px;" />
+                      <button type="button" id="hocaActivateLiveBtn" class="btn btn-ok btn-sm">Başlat</button>
+                      <button type="button" id="hocaCloseLiveBtn" class="btn btn-ghost btn-sm">Kapat</button>
+                    </div>
+                  </div>
+
+                  <div class="panel-section">
+                    <div class="panel-section-title"><span>İptal & Erteleme Talepleri</span></div>
+                    <div id="hocaStudentRescheduleList" style="display:grid; gap:8px;"></div>
+                  </div>
+
+                  <div class="panel-section">
+                    <div class="panel-section-title"><span>Gelişim Onayı</span></div>
+                    <div class="badge-grid" id="hocaBadgesControlGrid"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="pane-hoca-odev" class="sub-pane">
+              <div class="card">
+                <div class="panel-section">
+                  <div class="panel-section-title">
+                    <span>Hedef: <span id="selectedStudentTitle" style="color:var(--gold);">Tüm Öğrenciler</span></span>
+                    <span class="status-pill" id="selectedStudentCourse">Genel</span>
+                  </div>
+                  <form id="hocaReplyForm" class="form-stack">
+                    <div class="field-row">
+                      <select id="hocaCardType">
+                        <option value="Hoca Mesajı / Ödev">Hoca Mesajı / Ödev</option>
+                        <option value="Ders Notu">Ders Notu</option>
+                        <option value="Genel Duyuru">Genel Duyuru</option>
+                      </select>
+                      <input type="text" id="hocaResourceLink" placeholder="Ek Link (opsiyonel)" />
+                    </div>
+                    <textarea id="hocaReplyInput" rows="4" placeholder="Seçili öğrenciye mesaj veya ödev yazın..." required></textarea>
+                    <button type="submit" class="btn btn-ok btn-sm" style="width:fit-content;">Mesaj Gönder</button>
+                  </form>
+                </div>
+
+                <div class="panel-section">
+                  <div class="panel-section-title"><span>PDF & Video Materyal Ekle</span></div>
+                  <div class="grid-2">
+                    <form id="hocaAddPdfForm" class="msg-item form-stack" style="gap:8px;">
+                      <strong>PDF Materyal</strong>
+                      <input type="text" id="hocaPdfTitle" placeholder="PDF Başlığı" required />
+                      <input type="text" id="hocaPdfUrl" placeholder="PDF Linki veya ./dosya.pdf" required />
+                      <button type="submit" class="btn btn-sm">Ekle</button>
+                    </form>
+                    <form id="hocaAddVideoForm" class="msg-item form-stack" style="gap:8px;">
+                      <strong>Video Ders</strong>
+                      <input type="text" id="hocaVideoTitle" placeholder="Video Başlığı" required />
+                      <input type="url" id="hocaVideoUrl" placeholder="YouTube Linki" required />
+                      <button type="submit" class="btn btn-sm">Ekle</button>
+                    </form>
+                  </div>
+                </div>
+
+                <div class="panel-section">
+                  <div class="panel-section-title"><span>Mesaj & Ödev Arşivi</span></div>
+                  <div class="timeline-feed" id="hocaFeed"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="pane-hoca-takvim" class="sub-pane">
+              <div class="card">
+                <div class="panel-section">
+                  <div class="panel-section-title"><span>Gelen Ders Başvuruları</span></div>
+                  <div class="timeline-feed" id="hocaRequestsFeed" style="max-height:220px;"></div>
+                </div>
+
+                <div class="panel-section">
+                  <div class="panel-section-title"><span>Haftalık Ders Saatleri</span></div>
+                  <form id="hocaAddSlotForm" class="field-row">
+                    <select id="slotDaySelect">
+                      <option>Pazartesi</option>
+                      <option>Salı</option>
+                      <option>Çarşamba</option>
+                      <option>Perşembe</option>
+                      <option>Cuma</option>
+                      <option>Cumartesi</option>
+                      <option>Pazar</option>
+                    </select>
                     <div style="display:flex; gap:8px;">
-                      <button type="button" id="hocaConfirmDeleteBtn" class="btn btn-danger btn-sm">Evet, Sil</button>
-                      <button type="button" id="hocaCancelDeleteBtn" class="btn btn-ghost btn-sm">Vazgeç</button>
+                      <input type="time" id="slotTimeInput" value="20:00" required />
+                      <button type="submit" class="btn btn-sm">Saat Ekle</button>
                     </div>
-                  </div>
+                  </form>
+                  <div class="schedule-grid" id="hocaScheduleGrid"></div>
+                </div>
+              </div>
+            </div>
 
-                  <div class="msg-item">
-                    <strong>Sıradaki Ders Saati</strong>
-                    <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
-                      <input type="text" id="hocaNextLessonInput" placeholder="Örn: Çarşamba 19:00" style="flex:1; min-width:180px;" />
-                      <button type="button" id="hocaSaveNextLessonBtn" class="btn btn-sm">Kaydet</button>
+            <div id="pane-hoca-ekle" class="sub-pane">
+              <div class="card">
+                <div class="panel-section">
+                  <div class="panel-section-title"><span>Yeni Öğrenci Kaydı</span></div>
+                  <form id="hocaAddStudentForm" class="form-stack">
+                    <div class="field-row">
+                      <input type="text" id="newStuName" placeholder="Ad Soyad" required />
+                      <input type="tel" id="newStuPhone" placeholder="Telefon (05XX...)" />
                     </div>
-                  </div>
-
-                  <div class="msg-item">
-                    <strong>İptal & Erteleme Talepleri</strong>
-                    <div id="hocaStudentRescheduleList" style="display:grid; gap:8px; margin-top:8px;"></div>
-                  </div>
-
-                  <div class="msg-item">
-                    <strong>Branş & Kur Paketi</strong>
-                    <div class="field-row" style="margin-top:8px;">
-                      <select id="editStuCourseSelect">
+                    <div class="field-row">
+                      <input type="text" id="newStuUser" placeholder="Kullanıcı Adı" required />
+                      <div class="password-wrapper">
+                        <input type="password" id="newStuPass" placeholder="Şifre" required />
+                        <button type="button" class="eye-btn" onclick="togglePassword('newStuPass')">👁️</button>
+                      </div>
+                    </div>
+                    <div class="field-row">
+                      <select id="newStuCourse">
                         <option>Bağlama Düzeni</option>
                         <option>Bağlama Bozuk Düzen</option>
                         <option>Nota</option>
@@ -1134,107 +1271,24 @@
                         <option>Güzel Sanatlara Hazırlık</option>
                         <option>Konservatuara Hazırlık</option>
                       </select>
-                      <div style="display:flex; gap:8px;">
-                        <input type="number" id="editStuPkgInput" min="1" max="24" />
-                        <button type="button" id="saveStuMetaBtn" class="btn btn-sm">Kaydet</button>
-                      </div>
+                      <input type="number" id="newStuPkg" min="1" max="24" value="4" placeholder="Kur Ders Sayısı" />
                     </div>
-                  </div>
-
-                  <div class="grid-2">
-                    <div class="msg-item">
-                      <strong>Kur Sayacı</strong>
-                      <p id="hocaCourseCounterLabel" style="font-size:1rem; margin:8px 0; font-weight:700; color:var(--gold);">0 / 4 Ders İşlendi</p>
-                      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                        <button type="button" id="hocaIncLessonBtn" class="btn btn-sm">+1 Ders</button>
-                        <button type="button" id="hocaDecLessonBtn" class="btn btn-ghost btn-sm">-1</button>
-                        <button type="button" id="hocaResetCourseBtn" class="btn btn-ghost btn-sm">Yeni Kur</button>
-                      </div>
-                    </div>
-                    <div class="msg-item">
-                      <strong>Canlı Ders Odası (Jitsi / Bağlantı)</strong>
-                      <input type="text" id="hocaLiveLinkInput" placeholder="Oda adı veya https://meet.jit.si/..." style="margin-top:8px;" />
-                      <div style="display:flex; gap:8px; margin-top:10px;">
-                        <button type="button" id="hocaActivateLiveBtn" class="btn btn-ok btn-sm">Başlat</button>
-                        <button type="button" id="hocaCloseLiveBtn" class="btn btn-ghost btn-sm">Kapat</button>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="msg-item">
-                    <strong>Gelişim Onayı</strong>
-                    <div class="badge-grid" id="hocaBadgesControlGrid"></div>
-                  </div>
+                    <button type="submit" class="btn btn-sm" style="width:fit-content;">Öğrenciyi Ekle</button>
+                    <span id="hocaAddStuStatus" style="font-size:0.86rem; font-weight:700; color:var(--ok);"></span>
+                  </form>
                 </div>
-              </div>
-            </div>
 
-            <div id="pane-hoca-takvim" class="sub-pane">
-              <div class="card form-stack">
-                <h3>Gelen Başvurular</h3>
-                <div class="timeline-feed" id="hocaRequestsFeed" style="max-height:220px;"></div>
-
-                <h3>Haftalık Ders Saatleri</h3>
-                <form id="hocaAddSlotForm" class="field-row">
-                  <select id="slotDaySelect">
-                    <option>Pazartesi</option>
-                    <option>Salı</option>
-                    <option>Çarşamba</option>
-                    <option>Perşembe</option>
-                    <option>Cuma</option>
-                    <option>Cumartesi</option>
-                    <option>Pazar</option>
-                  </select>
-                  <div style="display:flex; gap:8px;">
-                    <input type="time" id="slotTimeInput" value="20:00" required />
-                    <button type="submit" class="btn btn-sm">Saat Ekle</button>
-                  </div>
-                </form>
-                <div class="schedule-grid" id="hocaScheduleGrid"></div>
-              </div>
-            </div>
-
-            <div id="pane-hoca-ekle" class="sub-pane">
-              <div class="card form-stack">
-                <h3>Yeni Öğrenci Kaydı</h3>
-                <form id="hocaAddStudentForm" class="form-stack">
-                  <div class="field-row">
-                    <input type="text" id="newStuName" placeholder="Ad Soyad" required />
-                    <input type="tel" id="newStuPhone" placeholder="Telefon (05XX...)" />
-                  </div>
-                  <div class="field-row">
-                    <input type="text" id="newStuUser" placeholder="Kullanıcı Adı" required />
-                    <div class="password-wrapper">
-                      <input type="password" id="newStuPass" placeholder="Şifre" required />
-                      <button type="button" class="eye-btn" onclick="togglePassword('newStuPass')">👁️</button>
+                <div class="panel-section">
+                  <div class="panel-section-title"><span>Eğitmen Şifresini Güncelle</span></div>
+                  <div style="display:flex; gap:10px; flex-wrap:wrap; max-width:440px;">
+                    <div class="password-wrapper" style="flex:1;">
+                      <input type="password" id="newHocaPinInput" placeholder="Yeni eğitmen şifresi" />
+                      <button type="button" class="eye-btn" onclick="togglePassword('newHocaPinInput')">👁️</button>
                     </div>
+                    <button type="button" id="saveHocaPinBtn" class="btn btn-sm">Kaydet</button>
                   </div>
-                  <div class="field-row">
-                    <select id="newStuCourse">
-                      <option>Bağlama Düzeni</option>
-                      <option>Bağlama Bozuk Düzen</option>
-                      <option>Nota</option>
-                      <option>Solfej</option>
-                      <option>Şelpe</option>
-                      <option>Çalıp Söyleme</option>
-                      <option>Güzel Sanatlara Hazırlık</option>
-                      <option>Konservatuara Hazırlık</option>
-                    </select>
-                    <input type="number" id="newStuPkg" min="1" max="24" value="4" placeholder="Kur Ders Sayısı" />
-                  </div>
-                  <button type="submit" class="btn btn-sm" style="width:fit-content;">Öğrenciyi Ekle</button>
-                  <span id="hocaAddStuStatus" style="font-size:0.86rem; font-weight:700; color:var(--ok);"></span>
-                </form>
-
-                <h3>Eğitmen Şifresini Güncelle</h3>
-                <div style="display:flex; gap:10px; flex-wrap:wrap; max-width:440px;">
-                  <div class="password-wrapper" style="flex:1;">
-                    <input type="password" id="newHocaPinInput" placeholder="Yeni eğitmen şifresi" />
-                    <button type="button" class="eye-btn" onclick="togglePassword('newHocaPinInput')">👁️</button>
-                  </div>
-                  <button type="button" id="saveHocaPinBtn" class="btn btn-sm">Kaydet</button>
+                  <span id="hocaPinSaveStatus" style="font-size:0.84rem; color:var(--ok); font-weight:700;"></span>
                 </div>
-                <span id="hocaPinSaveStatus" style="font-size:0.84rem; color:var(--ok); font-weight:700;"></span>
               </div>
             </div>
           </div>
@@ -2544,7 +2598,7 @@
 
       if (foundStudent) {
         warnBox.style.display = "none";
-        toolsCard.style.display = "grid";
+        toolsCard.style.display = "block";
         const d = foundStudent.lessonsDone || 0;
         const t = foundStudent.lessonsTotal || 4;
         document.getElementById("hocaToolsStudentName").textContent = `${foundStudent.name}`;
