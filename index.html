@@ -19,11 +19,11 @@
     :root,
     html[data-theme="dark"] {
       --bg: #0b0806;
-      --surface: rgba(26, 19, 14, 0.82);
+      --surface: rgba(26, 19, 14, 0.84);
       --surface-solid: #18120e;
-      --surface-2: rgba(38, 28, 21, 0.88);
+      --surface-2: rgba(38, 28, 21, 0.9);
       --surface-3: #2e221a;
-      --wood-grad: linear-gradient(145deg, rgba(42, 29, 20, 0.9), rgba(20, 14, 10, 0.94));
+      --wood-grad: linear-gradient(145deg, rgba(42, 29, 20, 0.92), rgba(20, 14, 10, 0.95));
       --gold: #d4944c;
       --gold-light: #f3c48b;
       --gold-dark: #9c5d1e;
@@ -35,14 +35,14 @@
       --muted: #b6a594;
       --border: rgba(243, 196, 139, 0.15);
       --border-strong: rgba(212, 148, 76, 0.42);
-      --header-bg: rgba(11, 8, 6, 0.9);
-      --shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
-      --card-hover-glow: 0 22px 48px rgba(212, 148, 76, 0.15);
+      --header-bg: rgba(11, 8, 6, 0.92);
+      --shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+      --card-hover-glow: 0 20px 44px rgba(212, 148, 76, 0.14);
     }
 
     html[data-theme="light"] {
       --bg: #f3ece1;
-      --surface: rgba(255, 252, 247, 0.88);
+      --surface: rgba(255, 252, 247, 0.9);
       --surface-solid: #ffffff;
       --surface-2: rgba(238, 229, 216, 0.92);
       --surface-3: #e1d3be;
@@ -58,9 +58,9 @@
       --muted: #614e3e;
       --border: rgba(120, 72, 32, 0.15);
       --border-strong: rgba(154, 82, 22, 0.38);
-      --header-bg: rgba(243, 236, 225, 0.92);
-      --shadow: 0 14px 34px rgba(38, 24, 12, 0.08);
-      --card-hover-glow: 0 18px 40px rgba(154, 82, 22, 0.13);
+      --header-bg: rgba(243, 236, 225, 0.94);
+      --shadow: 0 12px 30px rgba(38, 24, 12, 0.08);
+      --card-hover-glow: 0 16px 36px rgba(154, 82, 22, 0.12);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -70,28 +70,20 @@
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
       background-image:
-        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c88a4b' stroke-width='0.6' stroke-opacity='0.09'%3E%3Cpath d='M40 0L80 40L40 80L0 40Z'/%3E%3Cpath d='M40 14L66 40L40 66L14 40Z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");
+        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c88a4b' stroke-width='0.6' stroke-opacity='0.08'%3E%3Cpath d='M40 0L80 40L40 80L0 40Z'/%3E%3Cpath d='M40 14L66 40L40 66L14 40Z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");
       background-attachment: fixed;
       color: var(--text);
       line-height: 1.62;
       min-height: 100vh;
-      position: relative;
       overflow-x: hidden;
-      transition: background-color 0.45s ease, color 0.35s ease;
+      transition: background-color 0.4s ease, color 0.3s ease;
     }
 
-    .stage-ambient-layer {
-      position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden;
-    }
     .ambient-orb {
-      position: absolute; border-radius: 50%; filter: blur(92px); will-change: transform;
+      position: fixed; border-radius: 50%; filter: blur(96px); pointer-events: none; z-index: -1;
     }
-    .ambient-orb.orb-1 { width: 500px; height: 500px; top: -100px; left: 5%; background: radial-gradient(circle, rgba(212, 148, 76, 0.2), transparent 70%); animation: orbDrift1 18s ease-in-out infinite alternate; }
-    .ambient-orb.orb-2 { width: 560px; height: 560px; top: 40%; right: -120px; background: radial-gradient(circle, rgba(156, 93, 30, 0.15), transparent 72%); animation: orbDrift2 22s ease-in-out infinite alternate; }
-    .ambient-orb.orb-3 { width: 440px; height: 440px; bottom: -90px; left: 25%; background: radial-gradient(circle, rgba(243, 196, 139, 0.12), transparent 70%); animation: orbDrift3 20s ease-in-out infinite alternate; }
-    @keyframes orbDrift1 { 0% { margin-left: 0; margin-top: 0; } 100% { margin-left: 42px; margin-top: 30px; } }
-    @keyframes orbDrift2 { 0% { margin-right: 0; margin-top: 0; } 100% { margin-right: 48px; margin-top: -32px; } }
-    @keyframes orbDrift3 { 0% { margin-left: 0; margin-bottom: 0; } 100% { margin-left: -36px; margin-bottom: 26px; } }
+    .ambient-orb.orb-1 { width: 460px; height: 460px; top: -110px; left: 6%; background: radial-gradient(circle, rgba(212, 148, 76, 0.18), transparent 70%); }
+    .ambient-orb.orb-2 { width: 520px; height: 520px; bottom: -120px; right: -100px; background: radial-gradient(circle, rgba(156, 93, 30, 0.14), transparent 72%); }
 
     h1, h2, .serif-title { font-family: "Cormorant Garamond", Georgia, serif; }
 
@@ -100,7 +92,7 @@
       background: radial-gradient(circle at center, #22150c 0%, #080504 100%);
       color: #f5e6d3;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-      transition: opacity 0.48s ease, visibility 0.48s ease;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
     }
     #preloader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
     .ozan-scene { position: relative; width: 205px; height: 205px; display: grid; place-items: center; }
@@ -129,7 +121,7 @@
 
     header {
       position: sticky; top: 0; z-index: 100; background: var(--header-bg);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border);
     }
     .nav { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 14px; flex-wrap: wrap; padding: 8px 0; }
 
@@ -225,16 +217,7 @@
     .pill-wa { border-color: rgba(46, 184, 114, 0.4); color: var(--ok); background: rgba(46, 184, 114, 0.08); }
     .pill-wa:hover { border-color: var(--ok); color: #fff; background: var(--ok); }
 
-    .section-block { margin-top: 50px; padding-top: 40px; position: relative; }
-    .section-block::before {
-      content: "❖ ── ✦ ── ❖"; position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
-      background: var(--bg); padding: 0 14px; color: var(--gold); font-size: 0.8rem; letter-spacing: 3px; z-index: 2;
-    }
-    .section-block::after {
-      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
-      background: linear-gradient(90deg, transparent, var(--border-strong), var(--gold), var(--border-strong), transparent);
-    }
-
+    .section-block { margin-top: 48px; padding-top: 38px; border-top: 1px solid var(--border); }
     .section-head { margin-bottom: 20px; }
     .section-title { font-size: clamp(1.6rem, 2.7vw, 2.1rem); line-height: 1.15; }
     .section-sub { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
@@ -277,6 +260,12 @@
     .method-box-side {
       padding: 18px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border);
       display: flex; flex-direction: column; gap: 10px;
+    }
+
+    .practice-focus-bar {
+      margin-top: 14px; padding: 12px 15px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
 
     .faq-list { display: grid; gap: 10px; }
@@ -322,8 +311,20 @@
 
     .portal-banner {
       display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
-      background: var(--wood-grad); border: 1px solid var(--border-strong); border-radius: 16px; padding: 16px 20px; margin-bottom: 20px;
+      background: var(--wood-grad); border: 1px solid var(--border-strong); border-radius: 16px; padding: 16px 20px; margin-bottom: 18px;
     }
+
+    .hoca-summary-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px;
+    }
+    .hoca-summary-box {
+      padding: 13px 16px; border-radius: 14px; background: var(--wood-grad); border: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .hoca-summary-box:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .hoca-summary-box strong { display: block; font-size: 1.15rem; color: var(--gold-light); }
+    .hoca-summary-box span { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
 
     .portal-grid { display: grid; grid-template-columns: 310px 1fr; gap: 20px; align-items: start; }
 
@@ -353,7 +354,20 @@
     }
     .prep-item input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--ok); cursor: pointer; }
 
-    .pdf-link-list { display: grid; gap: 10px; margin-top: 12px; }
+    .embedded-room-wrap {
+      display: none; margin-top: 14px; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border-strong); background: #090604;
+    }
+    .embedded-room-wrap.open { display: block; }
+    .embedded-room-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 10px 14px; background: var(--surface-2); border-bottom: 1px solid var(--border); font-size: 0.82rem; font-weight: 700;
+    }
+    .embedded-room-frame {
+      width: 100%; height: 480px; border: 0; display: block; background: #090604;
+    }
+
+    .pdf-link-list { display: grid; gap: 10px; margin-top: 8px; }
     .pdf-link-card {
       display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
       padding: 14px 16px; border-radius: 13px; background: var(--surface-2); border: 1px solid var(--border);
@@ -365,7 +379,7 @@
       display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
 
-    .badge-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+    .badge-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px; }
     .skill-badge {
       padding: 12px 15px; border-radius: 11px; border: 1px solid var(--border);
       background: var(--surface-2); font-size: 0.86rem; display: flex; justify-content: space-between; align-items: center; opacity: 0.65;
@@ -394,7 +408,7 @@
     }
 
     .timeline-feed {
-      display: grid; gap: 12px; max-height: 440px; overflow-y: auto; padding-right: 4px;
+      display: grid; gap: 12px; max-height: 420px; overflow-y: auto; padding-right: 4px;
     }
     .msg-item {
       background: var(--surface-2); border: 1px solid var(--border); border-radius: 13px; padding: 14px 16px;
@@ -406,7 +420,7 @@
     .msg-body { font-size: 0.9rem; color: var(--text); white-space: pre-wrap; line-height: 1.55; }
 
     .hoca-sidebar { display: flex; flex-direction: column; gap: 14px; }
-    .student-list-container { max-height: 560px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+    .student-list-container { max-height: 540px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
     .student-pill {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       padding: 12px 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); cursor: pointer; font-size: 0.88rem;
@@ -427,7 +441,7 @@
     footer { border-top: 1px solid var(--border); padding: 36px 0 54px; color: var(--muted); font-size: 0.88rem; background: var(--header-bg); }
 
     @media (max-width: 980px) {
-      .hero, .portal-grid, .grid-2, .grid-3, .badge-grid, .prep-checklist, .method-card, .visitor-highlights { grid-template-columns: 1fr; }
+      .hero, .portal-grid, .grid-2, .grid-3, .badge-grid, .prep-checklist, .method-card, .visitor-highlights, .hoca-summary-strip { grid-template-columns: 1fr; }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
       .sub-tab-btn { min-width: 100%; }
     }
@@ -438,11 +452,8 @@
 </head>
 <body>
 
-  <div class="stage-ambient-layer" aria-hidden="true">
-    <div class="ambient-orb orb-1" id="ambientOrb1"></div>
-    <div class="ambient-orb orb-2" id="ambientOrb2"></div>
-    <div class="ambient-orb orb-3" id="ambientOrb3"></div>
-  </div>
+  <div class="ambient-orb orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb orb-2" aria-hidden="true"></div>
 
   <!-- ÇALAN OZAN BAŞLANGIÇ ANİMASYONU -->
   <div id="preloader">
@@ -540,7 +551,7 @@
             </div>
             <div class="visitor-mini-box">
               <strong>Özel Öğrenci Paneli</strong>
-              <span>PDF metot, ödev takibi ve ders hatırlatma</span>
+              <span>PDF metot, ödev takibi ve canlı ders</span>
             </div>
           </div>
         </div>
@@ -650,7 +661,10 @@
               </div>
             </div>
             <div class="usul-beats" id="usulBeatsRow"></div>
-            <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="practice-focus-bar">
+              <span id="usulFocusNote" style="font-size: 0.78rem; color: var(--muted);">Odak: Düm ve tek vuruş dengesini bozmadan sabit tempoda ilerleyin.</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top: 12px;">
               <button type="button" id="metronomeToggleBtn" class="btn btn-sm">Metronomu Başlat</button>
               <span id="metronomeStatus" style="font-size: 0.82rem; font-weight: 700; color: var(--gold);">Durduruldu</span>
             </div>
@@ -748,7 +762,7 @@
             </div>
             <div class="field">
               <label for="regNote">Seçtiğiniz Gün / Saat veya Notunuz</label>
-              <textarea id="regNote" rows="2" placeholder="Aşağıdaki haftalık programdan seçtiğiniz saat veya notunuz..."></textarea>
+              <textarea id="regNote" rows="2" placeholder="En alttaki haftalık programdan seçtiğiniz saat veya notunuz..."></textarea>
             </div>
             <button type="submit" class="btn btn-lg">WhatsApp ile Ödeme & Kayıt Onayına Geç →</button>
           </form>
@@ -816,12 +830,27 @@
               <span class="tag" style="color:var(--ok);"><span class="live-pulse-dot"></span>Canlı Online Ders Sahnesi Aktif</span>
               <h3>Doğukan Bozkurt ile Canlı Dersiniz Hazır</h3>
             </div>
-            <a id="studentLiveRoomLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ok btn-sm">Canlı Derse Katıl →</a>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="toggleEmbeddedRoomBtn" class="btn btn-ok btn-sm">Sayfa İçi Odayı Aç</button>
+              <a id="studentLiveRoomLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Yeni Sekmede Aç →</a>
+            </div>
           </div>
           <div class="prep-checklist">
             <label class="prep-item"><input type="checkbox" /> Bağlama akordu kontrol edildi</label>
             <label class="prep-item"><input type="checkbox" /> PDF nota hazır</label>
             <label class="prep-item"><input type="checkbox" /> Kamera & ses hazır</label>
+          </div>
+          <div id="embeddedRoomWrap" class="embedded-room-wrap">
+            <div class="embedded-room-bar">
+              <span id="embeddedRoomTitle">Canlı Ders Odası</span>
+              <button type="button" id="closeEmbeddedRoomBtn" class="btn btn-ghost btn-sm">Odayı Gizle</button>
+            </div>
+            <iframe
+              id="embeddedRoomIframe"
+              class="embedded-room-frame"
+              allow="camera; microphone; fullscreen; display-capture; autoplay"
+              allowfullscreen
+            ></iframe>
           </div>
         </div>
 
@@ -881,12 +910,10 @@
               </div>
             </form>
 
-            <hr style="border:none; border-top:1px solid var(--border);" />
-
             <h3>PDF Nota & Metot Bağlantıları</h3>
             <div class="pdf-link-list" id="studentPdfDrawer"></div>
 
-            <h3 style="margin-top:8px;">Video Ders Arşivi</h3>
+            <h3 style="margin-top:6px;">Video Ders Arşivi</h3>
             <div class="pdf-link-list" id="studentVideoDrawer"></div>
           </div>
         </div>
@@ -898,8 +925,6 @@
               <textarea id="studentMsgInput" rows="3" placeholder="Hocam verdiğiniz ödevi çalıştım, bir sorum var..." required></textarea>
               <button type="submit" class="btn btn-sm" style="width:fit-content;">Mesaj Gönder</button>
             </form>
-
-            <hr style="border:none; border-top:1px solid var(--border);" />
 
             <h3>Ders İptal / Erteleme Talebi</h3>
             <form id="studentRescheduleForm" class="form-stack" style="gap:10px;">
@@ -918,8 +943,6 @@
             </form>
             <div class="timeline-feed" id="studentRescheduleFeed" style="max-height:190px;"></div>
 
-            <hr style="border:none; border-top:1px solid var(--border);" />
-
             <h3>Mesaj & Ödev Geçmişi</h3>
             <div class="timeline-feed" id="studentFeed"></div>
           </div>
@@ -929,8 +952,6 @@
           <div class="card form-stack">
             <h3>Gelişim Tablosu</h3>
             <div class="badge-grid" id="studentBadgesGrid"></div>
-
-            <hr style="border:none; border-top:1px solid var(--border); margin: 10px 0;" />
 
             <h3>Şifre Değiştir</h3>
             <div style="display:flex; gap:10px; flex-wrap:wrap; max-width:440px;">
@@ -976,6 +997,30 @@
           </div>
         </div>
 
+        <div class="hoca-summary-strip">
+          <div class="hoca-summary-box" data-jump-hoca-tab="pane-hoca-kur">
+            <div>
+              <span>Derse Hazır Öğrenci</span>
+              <strong id="hocaReadyCountStat">0</strong>
+            </div>
+            <span class="status-pill done">Hazır</span>
+          </div>
+          <div class="hoca-summary-box" data-jump-hoca-tab="pane-hoca-kur">
+            <div>
+              <span>Bekleyen İptal / Erteleme</span>
+              <strong id="hocaPendingReqStat">0</strong>
+            </div>
+            <span class="status-pill warn">Talep</span>
+          </div>
+          <div class="hoca-summary-box" data-jump-hoca-tab="pane-hoca-takvim">
+            <div>
+              <span>Bekleyen Başvuru</span>
+              <strong id="hocaPendingAppStat">0</strong>
+            </div>
+            <span class="status-pill">Başvuru</span>
+          </div>
+        </div>
+
         <div class="portal-grid">
           <div class="hoca-sidebar">
             <div class="card form-stack">
@@ -1012,8 +1057,6 @@
                   <button type="submit" class="btn btn-ok btn-sm" style="width:fit-content;">Mesaj Gönder</button>
                 </form>
 
-                <hr style="border:none; border-top:1px solid var(--border);" />
-
                 <div class="grid-2">
                   <form id="hocaAddPdfForm" class="msg-item form-stack" style="gap:8px;">
                     <strong>📘 PDF Materyal Ekle</strong>
@@ -1028,8 +1071,6 @@
                     <button type="submit" class="btn btn-sm">Ekle</button>
                   </form>
                 </div>
-
-                <hr style="border:none; border-top:1px solid var(--border);" />
 
                 <h3>Mesaj & Ödev Arşivi</h3>
                 <div class="timeline-feed" id="hocaFeed"></div>
@@ -1111,8 +1152,8 @@
                       </div>
                     </div>
                     <div class="msg-item">
-                      <strong>Canlı Ders Bağlantısı</strong>
-                      <input type="url" id="hocaLiveLinkInput" placeholder="https://meet.jit.si/DogukanBozkurtDers" style="margin-top:8px;" />
+                      <strong>Canlı Ders Odası (Jitsi / Bağlantı)</strong>
+                      <input type="text" id="hocaLiveLinkInput" placeholder="Oda adı veya https://meet.jit.si/..." style="margin-top:8px;" />
                       <div style="display:flex; gap:8px; margin-top:10px;">
                         <button type="button" id="hocaActivateLiveBtn" class="btn btn-ok btn-sm">Başlat</button>
                         <button type="button" id="hocaCloseLiveBtn" class="btn btn-ghost btn-sm">Kapat</button>
@@ -1132,8 +1173,6 @@
               <div class="card form-stack">
                 <h3>Gelen Başvurular</h3>
                 <div class="timeline-feed" id="hocaRequestsFeed" style="max-height:220px;"></div>
-
-                <hr style="border:none; border-top:1px solid var(--border);" />
 
                 <h3>Haftalık Ders Saatleri</h3>
                 <form id="hocaAddSlotForm" class="field-row">
@@ -1186,8 +1225,6 @@
                   <button type="submit" class="btn btn-sm" style="width:fit-content;">Öğrenciyi Ekle</button>
                   <span id="hocaAddStuStatus" style="font-size:0.86rem; font-weight:700; color:var(--ok);"></span>
                 </form>
-
-                <hr style="border:none; border-top:1px solid var(--border);" />
 
                 <h3>Eğitmen Şifresini Güncelle</h3>
                 <div style="display:flex; gap:10px; flex-wrap:wrap; max-width:440px;">
@@ -1252,6 +1289,20 @@
       { id: "b_selpe", title: "Şelpe Teknik Hakimiyeti" },
       { id: "b_sinav", title: "Solfej & Sınav Hazırlık" }
     ];
+
+    const USUL_PATTERNS = {
+      "4": ["Düm", "Tek", "Tek", "Tek"],
+      "5": ["Düm", "Tek", "Düm", "Tek", "Tek"],
+      "7": ["Düm", "Tek", "Düm", "Tek", "Düm", "Tek", "Tek"],
+      "9": ["Düm", "Tek", "Düm", "Tek", "Düm", "Tek", "Düm", "Tek", "Tek"]
+    };
+
+    const USUL_FOCUS_NOTES = {
+      "4": "Odak: Düm ve tek vuruş dengesini bozmadan sabit tempoda ilerleyin.",
+      "5": "Odak: 2+3 gruplamasında ilk Düm vuruşunu net duyurup akıcılığı koruyun.",
+      "7": "Odak: 2+2+3 kalıbında Karadeniz hareketliliğini tezene yönüyle destekleyin.",
+      "9": "Odak: 2+2+2+3 aksak ölçüsünde her öbeğin başına temiz Düm yerleştirin."
+    };
 
     const DEFAULT_SCHEDULE = [
       { day: "Pazartesi", slots: [{ time: "15:00", busy: false }, { time: "17:00", busy: true }, { time: "19:00", busy: false }] },
@@ -1321,6 +1372,26 @@
       });
     }
 
+    function normalizeLiveRoomUrl(rawVal) {
+      const trimmed = String(rawVal || "").trim();
+      if (!trimmed) return "";
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      const cleanRoom = trimmed.replace(/[^a-zA-Z0-9_-]/g, "");
+      return cleanRoom ? `https://meet.jit.si/${cleanRoom}` : "";
+    }
+
+    function toEmbeddableRoomUrl(rawUrl) {
+      const normalized = normalizeLiveRoomUrl(rawUrl);
+      if (!normalized) return "";
+      try {
+        const parsed = new URL(normalized);
+        if (parsed.hostname.includes("meet.jit.si")) {
+          return parsed.toString();
+        }
+      } catch (_) {}
+      return "";
+    }
+
     function getHocaPin() {
       try { return localStorage.getItem(HOCA_PIN_KEY) || DEFAULT_HOCA_PIN; } catch (_) { return DEFAULT_HOCA_PIN; }
     }
@@ -1364,6 +1435,7 @@
     let hocaLoggedIn = Boolean(authPersist.hocaLoggedIn);
     let selectedHocaStudent = "ALL";
     let confirmDeleteStudentId = null;
+    let embeddedRoomOpen = false;
     let portalRef = null;
 
     function getActiveStudentRecord() {
@@ -1465,16 +1537,6 @@
       }
     });
 
-    window.addEventListener("scroll", () => {
-      const y = window.scrollY || 0;
-      const orb1 = document.getElementById("ambientOrb1");
-      const orb2 = document.getElementById("ambientOrb2");
-      const orb3 = document.getElementById("ambientOrb3");
-      if (orb1) orb1.style.transform = `translate3d(${Math.sin(y * 0.002) * 24}px, ${y * 0.1}px, 0)`;
-      if (orb2) orb2.style.transform = `translate3d(${Math.cos(y * 0.002) * -28}px, ${-y * 0.08}px, 0)`;
-      if (orb3) orb3.style.transform = `translate3d(${Math.sin(y * 0.0018) * 20}px, ${-y * 0.06}px, 0)`;
-    }, { passive: true });
-
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
       document.getElementById("themeIcon").textContent = theme === "dark" ? "☀️" : "🌙";
@@ -1500,6 +1562,11 @@
       }, 1350);
     });
 
+    function activateHocaSubTab(tabId) {
+      document.querySelectorAll("[data-hoca-tab]").forEach((b) => b.classList.toggle("active", b.dataset.hocaTab === tabId));
+      document.querySelectorAll("#hocaWorkspace .sub-pane").forEach((p) => p.classList.toggle("active", p.id === tabId));
+    }
+
     document.querySelectorAll("[data-stu-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("[data-stu-tab]").forEach((b) => b.classList.remove("active"));
@@ -1511,13 +1578,11 @@
     });
 
     document.querySelectorAll("[data-hoca-tab]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-hoca-tab]").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll("#hocaWorkspace .sub-pane").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        const targetPane = document.getElementById(btn.dataset.hocaTab);
-        if (targetPane) targetPane.classList.add("active");
-      });
+      btn.addEventListener("click", () => activateHocaSubTab(btn.dataset.hocaTab));
+    });
+
+    document.querySelectorAll("[data-jump-hoca-tab]").forEach((box) => {
+      box.addEventListener("click", () => activateHocaSubTab(box.dataset.jumpHocaTab));
     });
 
     function nowDateTimeStr() {
@@ -1606,12 +1671,6 @@
       }
     });
 
-    const USUL_PATTERNS = {
-      "4": ["Düm", "Tek", "Tek", "Tek"],
-      "5": ["Düm", "Tek", "Düm", "Tek", "Tek"],
-      "7": ["Düm", "Tek", "Düm", "Tek", "Düm", "Tek", "Tek"],
-      "9": ["Düm", "Tek", "Düm", "Tek", "Düm", "Tek", "Düm", "Tek", "Tek"]
-    };
     let metroTimer = null;
     let currentBeatIdx = 0;
 
@@ -1619,6 +1678,8 @@
       const key = document.getElementById("usulSelect").value;
       const pattern = USUL_PATTERNS[key] || USUL_PATTERNS["4"];
       document.getElementById("usulBeatsRow").innerHTML = pattern.map((label, i) => `<div class="beat-dot" id="beat-dot-${i}">${i + 1}. ${label}</div>`).join("");
+      const focusEl = document.getElementById("usulFocusNote");
+      if (focusEl) focusEl.textContent = USUL_FOCUS_NOTES[key] || USUL_FOCUS_NOTES["4"];
     }
 
     document.getElementById("usulSelect").addEventListener("change", () => {
@@ -1668,6 +1729,32 @@
       metroTimer = setInterval(playUsulBeat, Math.round(60000 / bpm));
       btn.textContent = "Metronomu Durdur";
       status.textContent = `Çalıyor: ${bpm} BPM`;
+    });
+
+    // Gömülü Canlı Ders Odası Kontrolleri
+    document.getElementById("toggleEmbeddedRoomBtn").addEventListener("click", () => {
+      const st = getActiveStudentRecord();
+      if (!st || !st.liveActive || !st.liveLink) return;
+      const embedUrl = toEmbeddableRoomUrl(st.liveLink);
+      const wrap = document.getElementById("embeddedRoomWrap");
+      const frame = document.getElementById("embeddedRoomIframe");
+      const titleEl = document.getElementById("embeddedRoomTitle");
+      if (embedUrl) {
+        embeddedRoomOpen = true;
+        frame.src = embedUrl;
+        titleEl.textContent = `Gömülü Ders Odası • ${embedUrl}`;
+        wrap.classList.add("open");
+      } else {
+        window.open(st.liveLink, "_blank", "noopener,noreferrer");
+      }
+    });
+
+    document.getElementById("closeEmbeddedRoomBtn").addEventListener("click", () => {
+      embeddedRoomOpen = false;
+      const wrap = document.getElementById("embeddedRoomWrap");
+      const frame = document.getElementById("embeddedRoomIframe");
+      frame.src = "";
+      wrap.classList.remove("open");
     });
 
     // Öğrenci ve Eğitmen İşlemleri
@@ -1789,6 +1876,7 @@
 
     document.getElementById("studentLogoutBtn").addEventListener("click", () => {
       currentStudent = null;
+      embeddedRoomOpen = false;
       document.getElementById("loginUser").value = "";
       document.getElementById("loginPass").value = "";
       persistAuthState();
@@ -2095,9 +2183,9 @@
     document.getElementById("hocaActivateLiveBtn").addEventListener("click", () => {
       const stu = getSelectedHocaStudentRecord();
       if (!stu) return;
-      const url = document.getElementById("hocaLiveLinkInput").value.trim();
-      if (!url) return;
-      stu.liveLink = url;
+      const normalized = normalizeLiveRoomUrl(document.getElementById("hocaLiveLinkInput").value);
+      if (!normalized) return;
+      stu.liveLink = normalized;
       stu.liveActive = true;
       saveState();
       renderAll();
@@ -2183,6 +2271,22 @@
       }
     }
 
+    function updateHocaStats() {
+      const readyCount = state.students.filter((s) => Boolean(s.readyForLesson)).length;
+      const pendingRescheduleCount = state.students.reduce((acc, s) => {
+        const list = Array.isArray(s.rescheduleRequests) ? s.rescheduleRequests : [];
+        return acc + list.filter((r) => r.status === "Onay Bekliyor").length;
+      }, 0);
+      const pendingAppCount = state.requests.filter((r) => r.status !== "Onaylandı").length;
+
+      const rEl = document.getElementById("hocaReadyCountStat");
+      const reqEl = document.getElementById("hocaPendingReqStat");
+      const appEl = document.getElementById("hocaPendingAppStat");
+      if (rEl) rEl.textContent = String(readyCount);
+      if (reqEl) reqEl.textContent = String(pendingRescheduleCount);
+      if (appEl) appEl.textContent = String(pendingAppCount);
+    }
+
     function updateMessageNotifications() {
       const hocaBadge = document.getElementById("hocaNavBadge");
       const stuBadge = document.getElementById("stuNavBadge");
@@ -2228,6 +2332,7 @@
       ensureMethodPdfForAllStudents(state);
       renderUsulBeats();
       renderSchedules();
+      updateHocaStats();
       updateMessageNotifications();
 
       if (hocaLoggedIn) {
@@ -2268,9 +2373,7 @@
         }
 
         const readyNoteInp = document.getElementById("studentReadyNoteInput");
-        if (document.activeElement !== readyNoteInp) {
-          readyNoteInp.value = stObj.readyNote || "";
-        }
+        if (document.activeElement !== readyNoteInp) readyNoteInp.value = stObj.readyNote || "";
 
         const stuReqList = Array.isArray(stObj.rescheduleRequests) ? stObj.rescheduleRequests : [];
         document.getElementById("studentRescheduleFeed").innerHTML = stuReqList.length
@@ -2293,11 +2396,24 @@
         const earnedList = Array.isArray(stObj.badges) ? stObj.badges : [];
 
         const liveCard = document.getElementById("studentLiveRoomCard");
+        const embedWrap = document.getElementById("embeddedRoomWrap");
+        const embedFrame = document.getElementById("embeddedRoomIframe");
+        const embedBtn = document.getElementById("toggleEmbeddedRoomBtn");
+
         if (stObj.liveActive && stObj.liveLink) {
           liveCard.style.display = "block";
           document.getElementById("studentLiveRoomLink").href = stObj.liveLink;
+          const canEmbed = Boolean(toEmbeddableRoomUrl(stObj.liveLink));
+          embedBtn.textContent = canEmbed ? "Sayfa İçi Odayı Aç" : "Odayı Aç";
+          if (!canEmbed || !embeddedRoomOpen) {
+            embedWrap.classList.remove("open");
+            if (!embeddedRoomOpen) embedFrame.src = "";
+          }
         } else {
           liveCard.style.display = "none";
+          embedWrap.classList.remove("open");
+          embedFrame.src = "";
+          embeddedRoomOpen = false;
         }
 
         const done = stObj.lessonsDone || 0;
